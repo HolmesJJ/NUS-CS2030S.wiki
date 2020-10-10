@@ -1,6 +1,6 @@
 ```
 /**
- * Java8 Functional Interface -- Single Abstract Method (SAM)
+ * Single Abstract Method (SAM)
  * When a method with SAM as a parameter is called, a Lambda expression can be used as this parameter.
  * From the principle of SAM, in this interface, only one method needs to be implemented,
  * but there are exceptions as below:
