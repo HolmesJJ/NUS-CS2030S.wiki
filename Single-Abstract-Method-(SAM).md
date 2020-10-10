@@ -1,6 +1,6 @@
+## Single Abstract Method (SAM)
 ```
 /**
- * Single Abstract Method (SAM)
  * When a method with SAM as a parameter is called, a Lambda expression can be used as this parameter.
  * From the principle of SAM, in this interface, only one method needs to be implemented,
  * but there are exceptions as below:
@@ -10,18 +10,18 @@
  */
 
 @FunctionalInterface
-public interface FITest {
+public interface FITest<T> {
 
-    int test(int param);
+    void test(T t);
 
     // this is a static method
     static void test1() {
-        
+
     }
-    
+
     // this is a private method
     private void test2() {
-        
+
     }
 
     // this is a private method
@@ -39,10 +39,69 @@ public interface FITest {
 
     }
 
+    // Imitate Consumer class
+    default FITest<T> andThen(FITest<T> after) {
+        Objects.requireNonNull(after);
+        return (T t) -> {
+            test(t);
+            after.test(t);
+        };
+    }
+
     String toString();
-    
+
     boolean equals(Object object);
-    
+
     int hashCode();
 }
+```
+
+## Implement:
+```
+FITest<Integer> fITest1 = x -> {
+    System.out.println("1: " + x);
+};
+FITest<Integer> fITest2 = x -> {
+    System.out.println("2: " + (x + 1));
+};
+FITest<Integer> fITest3 = x -> {
+    System.out.println("3: " + (x + 2));
+};
+FITest<Integer> fITest4 = x -> {
+    System.out.println("4: " + (x + 3));
+};
+
+// Case 1 == Case 2
+// Case 1:
+FITest<Integer> f2 = fITest1.andThen(fITest2);
+FITest<Integer> f3 = f2.andThen(fITest3);
+FITest<Integer> f4 = f3.andThen(fITest4);
+f4.test(1);
+
+// Case 2:
+fITest1.andThen(fITest2).andThen(fITest3).andThen(fITest4).test(2);
+
+// Case 3:
+fITest1.andThen(fITest1).andThen(fITest1).andThen(fITest1).test(3);
+```
+
+## Output:
+```
+// Case 1:
+1: 1
+2: 2
+3: 3
+4: 4
+
+// Case 2:
+1: 2
+2: 3
+3: 4
+4: 5
+
+// Case 3:
+1: 3
+1: 3
+1: 3
+1: 3
 ```
