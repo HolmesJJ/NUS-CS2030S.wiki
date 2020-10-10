@@ -43,7 +43,9 @@ public interface FITest<T> {
     default FITest<T> andThen(FITest<T> after) {
         Objects.requireNonNull(after);
         return (T t) -> {
+            // Call the accept method of current Consumer object
             test(t);
+            // Call the accept method of next Consumer object
             after.test(t);
         };
     }
