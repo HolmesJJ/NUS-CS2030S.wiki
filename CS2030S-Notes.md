@@ -1,0 +1,73 @@
+# CS2030 Notes
+
+<details>
+<summary><strong>Lecture 1 </strong> </summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/nus-cs2030/2021-s1/wiki/Lecture-1-Summary">Lecture 1 Summary</a>
+</details>
+
+<details>
+<summary><strong>Lecture 2 </strong> </summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/nus-cs2030/2021-s1/wiki/Compile-time-vs-Run-time-Summary">Compile-time Vs Run-time</a>
+</details>
+
+<details>
+<summary><strong>Lecture 3 </strong> </summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/nus-cs2030/2021-s1/wiki/Quick-Guide-To-Abstraction">Quick Guide to Abstraction</a>
+<br/>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/nus-cs2030/2021-s1/wiki/Interfaces">Interfaces</a>
+</details>
+
+<details>
+<summary><strong>Lecture 4 </strong> </summary>
+<a href="https://github.com/nus-cs2030/2021-s1/wiki/Generics-and-Variance-of-Types"   target="_blank">Generics and Variance of Types</a><br/>
+</details>
+
+<details>
+<summary><strong>Lecture 5 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 6 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 7 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 8 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 9 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 10 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 11</strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 12 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Lecture 13 </strong> </summary>
+
+</details>
+
+<details>
+<summary><strong>Others </strong> </summary>
+
+</details>
