@@ -6,7 +6,7 @@
  * but there are exceptions as below:
  *     1. private methods, default methods and static methods do not affect the contract of the 
  *        functional interface, feel free to use them.
- *     2. Methods Object can be overrided, such as equals, toString, hashcode, etc.
+ *     2. Object Methods can be overrided, such as equals, toString, hashcode, etc.
  */
 
 @FunctionalInterface
