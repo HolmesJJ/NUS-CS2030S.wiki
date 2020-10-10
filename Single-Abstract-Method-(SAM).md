@@ -2,7 +2,7 @@
 ```
 /**
  * When a method with SAM as a parameter is called, a Lambda expression can be used as this parameter.
- * From the principle of SAM, in this interface, only one method needs to be implemented,
+ * According to the principle of SAM, in this interface, only one method needs to be implemented,
  * but there are exceptions as below:
  *     1. private methods, default methods and static methods do not affect the contract of the 
  *        functional interface, feel free to use them.
