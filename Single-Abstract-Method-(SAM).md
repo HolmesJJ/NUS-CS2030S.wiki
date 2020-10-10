@@ -74,6 +74,7 @@ FITest<Integer> fITest4 = x -> {
 };
 
 // Case 1 == Case 2
+// test(1) and test(2) are the sign of the beginning, then call FITest object from left to right, fITest1 -> fITest2 -> fITest3 -> fITest4
 // Case 1:
 FITest<Integer> f2 = fITest1.andThen(fITest2);
 FITest<Integer> f3 = f2.andThen(fITest3);
