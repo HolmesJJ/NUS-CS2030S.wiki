@@ -191,3 +191,124 @@ Name: Liam, Gender: Male
 Name: Emma, Gender: Female
 Name: Noah, Gender: Male
 ```
+
+## Function
+```
+/* Function source code */
+@FunctionalInterface
+public interface Function<T, R> {
+
+    R apply(T t);
+
+    default <V> Function<V, R> compose(Function<? super V, ? extends T> before) {
+        Objects.requireNonNull(before);
+        return (V v) -> apply(before.apply(v));
+    }
+
+    default <V> Function<T, V> andThen(Function<? super R, ? extends V> after) {
+        Objects.requireNonNull(after);
+        return (T t) -> after.apply(apply(t));
+    }
+
+    static <T> Function<T, T> identity() {
+        return t -> t;
+    }
+}
+```
+
+To define a Consumer object, the traditional way is as follows:
+```
+Function f = new Function() {
+    @Override
+    public Object apply(Object o) {
+        return o;
+    }
+};
+
+// The first is parameter type, the second is return type
+Function<Integer, Boolean> f2 = new Function<Integer, Boolean>() {
+    @Override
+    public Boolean apply(Integer i) {
+        return i >= 0;
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+Function f = (Object o) -> {
+    return o;
+};
+
+Function<Integer, Boolean> f2 = (Integer x) -> {
+    return x >= 0;
+};
+```
+
+Further simplify:
+```
+Function f = (o) -> {
+    return o;
+};
+
+Function<Integer, Boolean> f2 = (x) -> {
+    return x >= 0;
+};
+```
+
+Further simplify:
+```
+Function f = o -> {
+    return o;
+};
+
+Function<Integer, Boolean> f2 = x -> {
+    return x >= 0;
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+Function f = o -> o;
+
+Function<Integer, Boolean> f2 = x -> x >= 0;
+```
+
+#### Example 1
+```
+public static void functionExample1() {
+     Function<Integer, Integer> f = s -> s + 1;
+     Function<Integer, Integer> g = s -> s * 2;
+
+    /**
+     * Indicates that execute g before f, and use the return of g as the parameter of f
+     * fog(x) = f(g(x))
+     * fog(1) = f(g(1)) = f(2) = 3
+     * It is equivalent to the following code:
+     * Integer a = g.apply(1);
+     * System.out.println(f.apply(a));
+     */
+    System.out.println(f.compose(g).apply(1));
+
+    /**
+     * Indicates that after executing f, the return value is used as the parameter to execute g
+     * gof(x) = g(f(x))
+     * gof(1) = g(f(1)) = g(2) = 4
+     * It is equivalent to the following code:
+     * Integer a = f.apply(1);
+     * System.out.println(g.apply(a));
+     */
+    System.out.println(f.andThen(g).apply(1));
+
+    /**
+     * The identity method returns a Function without any processing, that is, the parameter is equal to the return
+     */
+    System.out.println(Function.identity().apply("a"));
+}
+
+/* Output */
+3
+4
+a
+```
+
