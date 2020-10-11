@@ -1,4 +1,6 @@
-## Single Abstract Method (SAM)
+# @FunctionalInterface
+This annotation can be used for the definition of an interface. Once the annotation is used to define the interface, the compiler will force to check whether the interface has one and only abstract method, otherwise an error will be reported. But this annotation is not necessary, as long as it conforms to the definition of a functional interface, then this interface is a functional interface.
+
 ```
 /**
  * When a method with SAM as a parameter is called, a Lambda expression can be used as this parameter.
