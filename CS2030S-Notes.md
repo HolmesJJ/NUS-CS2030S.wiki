@@ -41,7 +41,7 @@
 
 <details>
 <summary><strong>Lecture 8 </strong> </summary>
-
+<a href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Functional-Programming"   target="_blank">Functional Programming</a><br/>
 </details>
 
 <details>
