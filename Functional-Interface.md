@@ -37,3 +37,54 @@ public interface Consumer<T> {
     }
 }
 ```
+
+To define a Consumer object, the traditional way is as follows:
+```
+Consumer c = new Consumer() {
+    @Override
+    public void accept(Object o) {
+        System.out.println(o);
+    }
+};
+
+Consumer<Integer> c2 = new Consumer<Integer>() {
+    @Override
+    public void accept(Integer x) {
+        x = x + 1;
+        System.out.println(x);
+    }
+};
+```
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+Consumer c = (Object o) -> {
+    System.out.println(o);
+};
+
+Consumer<Integer> c2 = (Integer x) -> {
+    x = x + 1;
+    System.out.println(x);
+};
+```
+Further simplify:
+```
+Consumer c = (o) -> {
+    System.out.println(o);
+};
+
+Consumer<Integer> c2 = (x) -> {
+    x = x + 1;
+    System.out.println(x);
+};
+```
+Further simplify:
+```
+Consumer c = o -> {
+    System.out.println(o);
+};
+
+Consumer<Integer> c2 = x -> {
+    x = x + 1;
+    System.out.println(x);
+};
+```
