@@ -38,6 +38,8 @@ public interface Consumer<T> {
 }
 ```
 
+### accept
+
 To define a Consumer object, the traditional way is as follows:
 ```
 Consumer c = new Consumer() {
@@ -93,3 +95,60 @@ Consumer<Integer> c2 = x -> {
 ```
 
 As explained above, functional interface has **single (one and only) abstract method**. So the compiler will automatically implement this abstract method. If the interface has multiple abstract methods, the compiler does not know which method should be implemented. Therefore, the body of the function after = can be regarded as the implementation of the accept method.
+
+* Input: The part before -> surrounded by (). Consumer has only one input parameter, and the number of input parameters is determined by different functional interfaces. For example, functional interface with two parameters are written as: (a, b), no parameter is written as: ().
+* Function body: The part after -> is surrounded by {}. It can be a piece of code.
+* Output: Functional programming can have return value or no return value.
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+Consumer c = o -> System.out.println(o);
+
+Consumer<Integer> c2 = x -> System.out.println(x + 1);
+```
+
+However, this is not the simplest, here is just calling the println static method in System.out class to directly print the parameter, so it can be further simplified as follow:
+```
+/** 
+ * Call the static method println in System.out to print the parameter
+ * 1. System.out is class
+ * 2. println is a method in System.out class
+ * The parameter of System.out.println o exactly matches the type of the return o, which can be simplified:
+ */
+
+Consumer c = System.out::println;
+
+// The type of parameter and return matches, but the return is x + 1,
+// so the simplification cannot be continued
+```
+
+Through the last piece of code, we can simply understand functional programming. The Consumer interface can be directly regarded as a function. This function receives an parameter and processes it. In essence, it is still an object, but we have omitted the object definition process in the old way, and directly use a piece of code to assign values to the functional interface object.
+And most importantly, because this functional object is still an object, it can be used as a parameter or return value of other methods.
+
+### andThen
+
+Definition: Whether to call another Consumer after calling the current Consumer.
+
+```
+private static void consumerAndThen() {
+    Consumer f1 = System.out::println;
+    Consumer f2 = n -> System.out.println(n + "-f2");
+    Consumer f3 = n -> System.out.println(n + "-f3");
+
+    // Execute: f1.accept("test1"); -> f2.accept("test1" + "-f2"); -> f3.accept("test1" + "-f3");
+    f1.andThen(f2).andThen(f3).accept("test1");
+
+    // Execute: f1.accept("test2"); -> f1.accept("test2"); -> f1.accept("test2"); -> f1.accept("test2");
+    f1.andThen(f1).andThen(f1).andThen(f1).accept("test2");
+}
+
+/* Output */
+test1
+test1-f2
+test1-f3
+
+test2
+test2
+test2
+test2
+```
