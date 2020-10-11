@@ -8,7 +8,8 @@ This annotation can be used for the definition of an interface. Once the annotat
  * but there are exceptions as below:
  *     1. default methods and static methods do not affect the contract of the 
  *        functional interface, feel free to use them.
- *     2. Object public methods can be overrided, such as equals, toString, hashcode, etc.
+ *     2. Object public methods can be overrided, such as equals, toString, hashcode, etc. 
+ *        clone method is protected, so it cannot be overrided.
  */
 
 @FunctionalInterface
