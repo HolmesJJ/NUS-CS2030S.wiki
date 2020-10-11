@@ -16,7 +16,8 @@ public interface IFITest {
 
     void test(String s);
 
-    // The class that implements the interface and sub-interface will not inherit the static methods in the interface
+    // The class that implements the interface and sub-interface will not 
+    // inherit the static methods in the interface
     // this is a static method
     static void test1() {
         System.out.println("test1");
