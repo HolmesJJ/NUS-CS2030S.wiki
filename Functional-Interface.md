@@ -55,6 +55,7 @@ Consumer<Integer> c2 = new Consumer<Integer>() {
     }
 };
 ```
+
 In Java 8, for functional programming interface, it can be defined as follows:
 ```
 Consumer c = (Object o) -> {
@@ -66,6 +67,7 @@ Consumer<Integer> c2 = (Integer x) -> {
     System.out.println(x);
 };
 ```
+
 Further simplify:
 ```
 Consumer c = (o) -> {
@@ -77,6 +79,7 @@ Consumer<Integer> c2 = (x) -> {
     System.out.println(x);
 };
 ```
+
 Further simplify:
 ```
 Consumer c = o -> {
@@ -88,3 +91,4 @@ Consumer<Integer> c2 = x -> {
     System.out.println(x);
 };
 ```
+
