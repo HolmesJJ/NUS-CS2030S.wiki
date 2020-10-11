@@ -52,9 +52,27 @@ public class FITest {
         iFITest.test(text);
     }
 }
+
+/* Output */
+Hello World
 ```
 
-### Output:
+### Inheritance of functional interfaces
 ```
+@FunctionalInterface
+public interface IFITest2 {
+
+    // Must be the same as the abstract method of IFITest
+    void test(String s);
+}
+
+@FunctionalInterface
+public interface IFITest3 extends IFITest, IFITest2 {
+
+    // Must be the same as the abstract method of IFITest and IFITest2
+    void test(String s);
+}
+
+/* Output */
 Hello World
 ```
