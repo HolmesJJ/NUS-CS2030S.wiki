@@ -16,3 +16,24 @@ JAVA is object-oriented, but for the convenience of writing, it needs to "pass" 
 | ```Function<T, R>``` | R apply(T t) | T | R | Accept an input parameter, return a result |
 | ```Predicate<T>``` | boolean test(T t) | T | boolean | Accepts an input parameter, returns a boolean result |
 | ```Supplier<T>``` | T get() | None | T | No parameter, return a result |
+
+## Consumer
+```
+/* Consumer source code */
+
+@FunctionalInterface
+public interface Consumer<T> {
+
+    void accept(T t);
+
+    default Consumer<T> andThen(Consumer<? super T> after) {
+        Objects.requireNonNull(after);
+        return (T t) -> { 
+            // Call the accept method of current Consumer object
+            accept(t);
+            // Call the accept method of next Consumer object
+            after.accept(t); 
+        };
+    }
+}
+```
