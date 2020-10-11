@@ -9,3 +9,10 @@ JAVA is object-oriented, but for the convenience of writing, it needs to "pass" 
 * [Single Abstract Method (SAM)](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Single-Abstract-Method-(SAM))
 * [Method Reference](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Method-Reference)
 
+# Functional Interface List
+| Functional Interface | Method | Parameter Type | Return Type | Description |
+| :----: | :----: | :----: | :----: | :----: |
+| ```Consumer<T>``` | void accept(T t) | T | void | Accepts an input parameter, no return |
+| ```Function<T, R>``` | R apply(T t) | T | R | Accept an input parameter, return a result |
+| ```Predicate<T>``` | boolean test(T t) | T | boolean | Accepts an input parameter, returns a boolean result |
+| ```Supplier<T>``` | T get() | None | T | No parameter, return a result |
