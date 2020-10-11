@@ -92,3 +92,4 @@ Consumer<Integer> c2 = x -> {
 };
 ```
 
+As explained above, functional interface has **single (one and only) abstract method**.so the compiler will automatically implement this abstract method. If the interface has multiple abstract methods, the compiler does not know which method should be implemented. Therefore, the body of the function after = can be regarded as the implementation of the accept method.
