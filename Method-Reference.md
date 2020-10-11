@@ -1,7 +1,7 @@
-## Definition
+# Definition
 Simplify **existing** methods in lambda expressions through method reference. The method reference is a Lambda expression, where the operator of the method reference is the double colon "::".
 
-### Brief Introdction
+## Brief Introdction
 Print each element in the ArrayList
 ```
 List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
@@ -22,3 +22,5 @@ list.forEach(System.out::println);
 ### Note:
 1. System.out::println is different from System.out.println()
 2. System.out::println can be regarded as a short form of lambda expression e -> System.out.println(e)
+
+## Detail Introdction
