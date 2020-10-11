@@ -29,10 +29,13 @@ public interface IFITest {
         System.out.println("test2");
     }
 
+    @Override
     String toString();
 
+    @Override
     boolean equals(Object object);
 
+    @Override
     int hashCode();
 }
 ```
