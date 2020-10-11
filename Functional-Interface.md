@@ -152,3 +152,42 @@ test2
 test2
 test2
 ```
+
+#### Example 1
+```
+private static void consumerExample1(Consumer<String> one, Consumer<String> two) {
+    one.andThen(two).accept("Hello");
+}
+
+public static void main(String[] args) {
+    consumerExample1(
+        s -> System.out.println(s.toUpperCase()),
+        s -> System.out.println(s.toLowerCase()));
+}
+
+/* Output */
+HELLO
+hello
+```
+
+#### Example 2: Formatted print information
+```
+private static void formatPrint(Consumer<String> one, Consumer<String> two, String[] array) {
+    for (String info : array) {
+        one.andThen(two).accept(info);
+    }
+}
+
+public static void main(String[] args) {
+    String[] array = {"Liam,Male", "Emma,Female", "Noah,Male"};
+    formatPrint(
+        s -> System.out.print("Name: " + s.split(",")[0]),
+        s -> System.out.println(", Gender: " + s.split(",")[1]),
+        array);
+}
+
+/* Output */
+Name: Liam, Gender: Male
+Name: Emma, Gender: Female
+Name: Noah, Gender: Male
+```
