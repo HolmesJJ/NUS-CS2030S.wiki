@@ -14,7 +14,8 @@ for (Integer e : list) {
 /* From Java 8 */
 list.forEach(e -> System.out.println(e));
 
-// The content of the lambda expression just passes the parameter e to the println() method, so it can be further simplified
+// The content of the lambda expression just passes the parameter e to the println() method,
+// so it can be further simplified
 list.forEach(System.out::println);
 ```
 
