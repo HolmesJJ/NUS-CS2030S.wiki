@@ -72,6 +72,20 @@ public interface IFITest3 extends IFITest, IFITest2 {
     // Must be the same as the abstract method of IFITest and IFITest2
     void test(String s);
 }
+```
+
+### Implement:
+```
+public class FITest {
+    public static void main(String[] args) {
+        String text = "Hello World";
+        printString(text, System.out::print);
+    }
+
+    private static void printString(String text, IFITest3 iFITest3) {
+        iFITest3.test(text);
+    }
+}
 
 /* Output */
 Hello World
