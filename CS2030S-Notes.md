@@ -35,6 +35,7 @@
 <details>
 <summary><strong>Lecture 7 </strong> </summary>
 <a href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Single-Abstract-Method-(SAM)"   target="_blank">Single Abstract Method (SAM)</a><br/>
+<a href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Method-Reference-(MR)"   target="_blank">Method Reference (MR)</a><br/>
 </details>
 
 <details>
