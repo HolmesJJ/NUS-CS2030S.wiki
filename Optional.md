@@ -79,8 +79,8 @@ public final class Optional<T> {
 }
 ```
 From the Optional source code:
-The two constructor methods are private, so it is impossible to create Optional objects with ```new Optional()```.
-The Optional class provides three static methods ```empty()```, ```of(T value)```, ```ofNullable(T value)``` to create an Optional object.
+* The two constructor methods are private, so it is impossible to create Optional objects with ```new Optional()```.
+* The Optional class provides three static methods ```empty()```, ```of(T value)```, ```ofNullable(T value)``` to create an Optional object.
 
 1. Create an empty Optional object
 ```
