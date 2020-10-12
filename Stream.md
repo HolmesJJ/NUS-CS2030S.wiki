@@ -251,6 +251,7 @@ IntStream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
 9
 ```
 #### Example: Filter out passing students and print:
+```
 public class Person {
 
     private String name;
