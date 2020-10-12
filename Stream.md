@@ -61,8 +61,8 @@ w
 * For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence to a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted to a finite sequence, then call forEach() or count() on this finite sequence.
 
 ```
+/* Randomly generate integers in the interval [0,10) and print */
 /**
- * Randomly generate integers in the interval [0,10) and print
  * 
  * Stream<Integer> randomStream = Stream.generate(new Supplier<Integer>() {
  *     @Override
