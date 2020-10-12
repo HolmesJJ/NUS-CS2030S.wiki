@@ -25,6 +25,8 @@ D
 3. Create Stream based on array or collection
 
 Prerequisite: [Serial Stream VS Parallel Stream](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Serial-Stream-VS-Parallel-Stream)
+* For array, Stream can be obtained by directly calling the Arrays.stream() method.
+* For Collection (List, Set, Queue, etc.), Stream can be obtained by directly calling the stream() method.
 ```
 // Get the serial Stream object
 Stream<String> arrayStream = Arrays.stream(new String[] { "A", "B", "C", "D" });
@@ -53,3 +55,6 @@ z
 x
 w
 ```
+
+**The above methods to create a Stream are all by converting an existing sequence into a Stream, so its elements are fixed.**
+
