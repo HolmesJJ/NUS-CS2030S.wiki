@@ -87,13 +87,13 @@ From the Optional source code:
 Optional optional = Optional.empty();
 ```
 
-2. Create an Optional object based on a non-null value
+2. Create an Optional object with a non-null value
 * The value must be non-null, otherwise NullPointerException will be thrown.
 ```
 Optional optional = Optional.of("optional"); 
 ```
 
-3. Create an Optional object based on a nullable value
+3. Create an Optional object with a nullable value
 * The value can be null. If the value is null, the returned result is the same as Optional.empty().
 ```
 Optional optional = Optional.ofNullable(null);
