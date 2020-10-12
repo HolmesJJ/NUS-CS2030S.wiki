@@ -54,11 +54,11 @@ x
 w
 ```
 
-**Creating a Stream by Method 2 and method 3 are all by converting an existing sequence into a Stream, so its elements are fixed.**
+**Creating a Stream by method 2 and 3 are all by converting an existing sequence to a Stream, so its elements are fixed.**
 
 4. Based on Supplier
 * The Stream created based on Supplier will continuously call the Supplier.get() method to generate the element. This kind of Stream does not save any elements, but **algorithms**, which can be used to represent infinite sequences. Therefore, Stream almost not takes up space, each element is calculated in real time when it is used.
-* For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence into a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted into a finite sequence, then call forEach() or count() on this finite sequence.
+* For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence to a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted to a finite sequence, then call forEach() or count() on this finite sequence.
 
 ```
 /* Randomly generate integers in the interval [0,10) and print */
@@ -75,12 +75,15 @@ randomStream.limit(5).forEach(System.out::println);
 ```
 
 5. Primitive Types
+* Generics in Java does not support primitive types, so cannot write like ```Stream<int>```, compilation errors will occur.
+* In order to convert to int Stream, only ```Stream<Integer>``` can be used, but this will cause frequent autoboxing and unboxing operations.
+* In order to improve operating efficiency, Java library provides IntStream, LongStream and DoubleStream, which are similar to Stream.
 ```
-// Convert int[] array into IntStream:
+// Convert int[] array to IntStream:
 IntStream is = Arrays.stream(new int[] { 1, 2, 3 });
-// Convert double[] array into DoubleStream:
+// Convert double[] array to DoubleStream:
 DoubleStream ds = Arrays.stream(new double[] { 1, 2, 3 });
-// Convert long[] array into LongStream:
+// Convert long[] array to LongStream:
 LongStream ls = Arrays.stream(new long[] { 1, 2, 3 });
 
 is.forEach(System.out::println);
