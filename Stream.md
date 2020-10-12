@@ -9,9 +9,11 @@ Stream stream = Stream.empty();
 * Usage: Easy to test the code
 ```
 Stream<String> stream = Stream.of("A", "B", "C", "D");
-// forEach() method is equivalent to inner loop
-// Can pass in a method reference that conforms to the 
-// void accept(T t) of the Consumer interface:
+/** 
+ * forEach() method is equivalent to inner loop
+ * Can pass in a method reference that conforms to the 
+ * void accept(T t) of the Consumer interface:
+ */
 stream.forEach(System.out::println);
 
 /* Output */
@@ -194,7 +196,7 @@ d
 * One-to-one mapping of Stream elements.
 * Convert a Stream to another Stream via mapping.
 * Map an operation (function) to each element of a sequence. For example, when using the function ```f(x) = x * x``` to calculate the square of x, this function will be mapped to a sequence 1, 2, 3, 4, 5, and get another sequence 1, 4, 9, 16, 25.
-* The object received by the map() method is the Function interface object, which is accepting an input parameter, return a result
+* The object received by the map() method is the Function interface object, which accepts an input parameter and returns a result
 ```
 /* Map source code */
 <R> Stream<R> map(Function<? super T, ? extends R> mapper);
@@ -213,11 +215,13 @@ stream2.forEach(System.out::println);
 ```
 #### Example: Batch operations on String List
 ```
-List.of("  Apple ", " pear ", " ORANGE", " BaNaNa ")
-        .stream()
-        .map(String::trim)             // Remove spaces
-        .map(String::toLowerCase)      // Convert to lowercase
-        .forEach(System.out::println); // Print
+public static void mapExample() {
+    List.of("  Apple ", " pear ", " ORANGE", " BaNaNa ")
+            .stream()
+            .map(String::trim)             // Remove spaces
+            .map(String::toLowerCase)      // Convert to lowercase
+            .forEach(System.out::println); // Print
+}
 
 /* Output */
 apple
@@ -227,7 +231,9 @@ banana
 ```
 
 ## Filter
-* Filter the elements in the Stream and return a filtered Stream. For example, using the function ```f(x) = x % 2 != 0``` to determine whether the element is odd to filter out all the even elements to get another sequence 1, 3, 5:
+* Filter the elements in the Stream and return a filtered Stream. For example, using the function ```f(x) = x % 2 != 0``` to determine whether the element is odd to filter out all the even elements to get another sequence 1, 3, 5.
+* The stream generated after filter() may have fewer elements than the original Stream.
+* The object received by the filter() method is the Predicate interface object to determine whether the element meets the conditions.
 ```
 /* Filter source code */
 Stream<T> filter(Predicate<? super T> predicate);
@@ -243,4 +249,50 @@ IntStream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
 5
 7
 9
+```
+#### Example: Filter out passing students and print:
+public class Person {
+
+    private String name;
+    private int score;
+
+    Person(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getScore() {
+        return score;
+    }
+}
+
+public static void filterExample() {
+    List<Person> persons = List.of(new Person("Oliver", 88), new Person("George", 52), new Person("Harry", 35),
+            new Person("Jack", 78), new Person("Jacob", 99), new Person("Noah", 48));
+    /**
+     * persons.stream().filter(new Predicate<Person>() {
+     *     @Override
+     *     public boolean test(Person person) {
+     *         return person.getScore() >= 50;
+     *     }
+     * }).forEach(new Consumer<Person>() {
+     *     @Override
+     *     public void accept(Person person) {
+     *        System.out.println(person.getName() + ": " + person.getScore());
+     *    }
+     * });
+     */
+    // Further simplify
+    persons.stream().filter(person -> person.getScore() >= 50).forEach(person -> System.out.println(person.getName() + ": " + person.getScore()));
+}
+
+/* Output */
+Oliver: 88
+George: 52
+Jack: 78
+Jacob: 99
 ```
