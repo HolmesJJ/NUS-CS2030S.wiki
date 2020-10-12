@@ -1,6 +1,6 @@
 # Definition
 * Simplify the judgment processing of null value in Java to prevent NPE (NullPointerException).
-* Optional encapsulates a variable and this class contains an attribute value, which is the value of this variable.
+* Optional actually encapsulates a variable and it contains an attribute value, which is the value of this variable.
 ```
 /* Optional source code */
 public final class Optional<T> {
