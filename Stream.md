@@ -326,4 +326,47 @@ System.out.println(product);
 ```
 #### Example: 
 ```
+public static void reduceExample() {
+    List<String> transcripts = List.of("Oliver,88", "George,52", "Harry,35", "Jack,78", "Jacob,99", "Noah,48");
+    /**
+     * Map<String, Integer> map = transcripts.stream()
+     *         // Convert k, v to Map[k] = v:
+     *         .map(new Function<String, Map<String, Integer>>() {
+     *             @Override
+     *             public Map<String, Integer> apply(String s) {
+     *                 String[] ss = s.split(",", 2);
+     *                 return Map.of(ss[0], Integer.valueOf(ss[1]));
+     *             }
+     *         })
+     *         // Aggregate all Maps into one Map:
+     *         .reduce(new HashMap<String, Integer>(), new BinaryOperator<Map<String, Integer>>() {
+     *             @Override
+     *             public Map<String, Integer> apply(Map<String, Integer> transcriptMap1, Map<String, Integer> transcriptMap2) {
+     *                 transcriptMap1.putAll(transcriptMap2);
+     *                 return transcriptMap1;
+     *             }
+     *         });
+     */
+    // Further simplify
+    Map<String, Integer> map = transcripts.stream()
+            .map(s -> {
+                String[] ss = s.split(",", 2);
+                return Map.of(ss[0], Integer.valueOf(ss[1]));
+            })
+            .reduce(new HashMap<String, Integer>(), (transcriptMap1, transcriptMap2) -> {
+                transcriptMap1.putAll(transcriptMap2);
+                return transcriptMap1;
+            });
+    map.forEach((k, v) -> System.out.println(k + ": " + v));
+}
+
+/* Output */
+George: 52
+Harry: 35
+Jack: 78
+Oliver: 88
+Noah: 48
+Jacob: 99
 ```
+
+## To be continued
