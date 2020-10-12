@@ -193,7 +193,7 @@ d
 ## Map
 * One-to-one mapping of Stream elements.
 * Convert a Stream to another Stream via mapping.
-* Map an operation (function) to each element of a sequence. For example, when using the function f(x) = x * x to calculate the square of x, this function will be mapped to a sequence 1, 2, 3, 4, 5, and get another sequence 1, 4, 9, 16, 25.
+* Map an operation (function) to each element of a sequence. For example, when using the function ```f(x) = x * x``` to calculate the square of x, this function will be mapped to a sequence 1, 2, 3, 4, 5, and get another sequence 1, 4, 9, 16, 25.
 * The object received by the map() method is the Function interface object, which is accepting an input parameter, return a result
 ```
 /* Map source code */
@@ -202,4 +202,45 @@ d
 ```
 Stream<Integer> stream = Stream.of(1, 2, 3, 4, 5);
 Stream<Integer> stream2 = stream.map(n -> n * n);
+stream2.forEach(System.out::println);
+
+/* Output */
+1
+4
+9
+16
+25
+```
+#### Example: Batch operations on String List
+```
+List.of("  Apple ", " pear ", " ORANGE", " BaNaNa ")
+        .stream()
+        .map(String::trim)             // Remove spaces
+        .map(String::toLowerCase)      // Convert to lowercase
+        .forEach(System.out::println); // Print
+
+/* Output */
+apple
+pear
+orange
+banana
+```
+
+## Filter
+* Filter the elements in the Stream and return a filtered Stream. For example, using the function ```f(x) = x % 2 != 0``` to determine whether the element is odd to filter out all the even elements to get another sequence 1, 3, 5:
+```
+/* Filter source code */
+Stream<T> filter(Predicate<? super T> predicate);
+```
+```
+IntStream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
+        .filter(n -> n % 2 != 0)
+        .forEach(System.out::println);
+
+/* Output */
+1
+3
+5
+7
+9
 ```
