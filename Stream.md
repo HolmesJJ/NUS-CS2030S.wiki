@@ -120,6 +120,8 @@ ls.forEach(System.out::println);
  * 
  * 1st parameter: First element, which is 1
  * 2rd parameter: Iteration condition, wihch is i + 1
+ * 
+ * Note: This method is generally used together with limit() to get the first few elements.
  */
 /**
  * Stream.iterate(1, 
@@ -143,10 +145,10 @@ Stream.iterate(1, n -> n + 1).limit(5).forEach(System.out::println);
 ```
 /**
  * Create a finite sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
- * the third is 2 + 1, which is 3; ...; and it stops at 10;
+ * the third is 2 + 1, which is 3; ...; and it stops at 5;
  * 
  * 1st parameter: First element, which is 1
- * 2nd parameter: Termination condition, which is i <= 10
+ * 2nd parameter: Termination condition, which is i <= 5
  * 3rd parameter: Iteration condition, wihch is i + 1
  */
 /**
@@ -154,7 +156,7 @@ Stream.iterate(1, n -> n + 1).limit(5).forEach(System.out::println);
  *         new Predicate<Integer>() {
  *             @Override
  *             public boolean test(Integer i) {
- *                 return i <= 10;
+ *                 return i <= 5;
  *             }
  *         },
  *         new UnaryOperator<Integer>() {
@@ -165,5 +167,17 @@ Stream.iterate(1, n -> n + 1).limit(5).forEach(System.out::println);
  *         }).forEach(System.out::println);
  */
 // Further simplify
-Stream.iterate(1, n -> n <= 10, n -> n + 1).forEach(System.out::println);
+Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
+
+/* Output */
+1
+2
+3
+4
+5
+```
+```
+Stream<String> stream1 = Stream.of("a", "b");
+Stream<String> stream1 = Stream.of("c", "d");
+Stream.concat(stream1, stream2).forEach(System.out::println);
 ```
