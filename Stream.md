@@ -177,7 +177,7 @@ Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
 5
 ```
 
-7. Concatenate two Stream objects through the concat method in Stream to generate a new Stream object
+7. Concatenate two Stream objects via the concat method in Stream to generate a new Stream object
 ```
 Stream<String> stream1 = Stream.of("a", "b");
 Stream<String> stream1 = Stream.of("c", "d");
@@ -188,4 +188,18 @@ a
 b
 c
 d
+```
+
+## Map
+* One-to-one mapping of Stream elements.
+* Convert a Stream to another Stream via mapping.
+* Map an operation (function) to each element of a sequence. For example, when using the function f(x) = x * x to calculate the square of x, this function will be mapped to a sequence 1, 2, 3, 4, 5, and get another sequence 1, 4, 9, 16, 25.
+* The object received by the map() method is the Function interface object, which is accepting an input parameter, return a result
+```
+/* Map source code */
+<R> Stream<R> map(Function<? super T, ? extends R> mapper);
+```
+```
+Stream<Integer> stream = Stream.of(1, 2, 3, 4, 5);
+Stream<Integer> stream2 = stream.map(n -> n * n);
 ```
