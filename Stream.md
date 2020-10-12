@@ -288,7 +288,8 @@ public static void filterExample() {
      * });
      */
     // Further simplify
-    persons.stream().filter(person -> person.getScore() >= 50).forEach(person -> System.out.println(person.getName() + ": " + person.getScore()));
+    persons.stream().filter(person -> person.getScore() >= 50)
+            .forEach(person -> System.out.println(person.getName() + ": " + person.getScore()));
 }
 
 /* Output */
@@ -296,4 +297,33 @@ Oliver: 88
 George: 52
 Jack: 78
 Jacob: 99
+```
+
+## Reduce
+* Aggregate all elements of a Stream into one result according to the aggregation function. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication
+* The object received by the reduce() method is the BinaryOperator interface object, which defines an apply() method to calculate the sum of the last accumulation and the current element, and return the result.
+* In fact, the reduce() operation is a sum / product.
+* Note: When calculating product, the initial value must be set to 1.
+```
+/* Reduce source code */
+Optional<T> reduce(BinaryOperator<T> accumulator);
+```
+```
+/**
+ * 1st parameter: First element, initial value
+ * 2nd parameter: Aggregation function
+ */
+// 0 (First element: start with 0) + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9
+int sum = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9).reduce(0, (accumulate, n) -> accumulate + n);
+// 1 (First element: start with 1) * 1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9
+int product = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9).reduce(1, (accumulate, n) -> accumulate * n);
+System.out.println(sum);
+System.out.println(product);
+
+/* Output */
+45
+362880
+```
+#### Example: 
+```
 ```
