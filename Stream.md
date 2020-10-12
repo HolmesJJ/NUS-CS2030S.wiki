@@ -61,15 +61,16 @@ w
 * For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence to a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted to a finite sequence, then call forEach() or count() on this finite sequence.
 
 ```
-/* Randomly generate integers in the interval [0,10) and print */
-/* 
-Stream<Integer> randomStream = Stream.generate(new Supplier<Integer>() {
-    @Override
-    public Integer get() {
-        return new Random().nextInt(10);
-    }
-});
-*/
+/**
+ * Randomly generate integers in the interval [0,10) and print
+ * 
+ * Stream<Integer> randomStream = Stream.generate(new Supplier<Integer>() {
+ *     @Override
+ *     public Integer get() {
+ *         return new Random().nextInt(10);
+ *     }
+ * });
+ */
 // Further simplify
 Stream<Integer> randomStream = Stream.generate(() -> new Random().nextInt(10));
 // Note: The infinite sequence must be converted to a finite sequence before printing:
@@ -113,24 +114,28 @@ ls.forEach(System.out::println);
 
 6. Created by the iterate method in Stream:
 ```
-/* Create a sequence from 1, the first is 1; the second is 1 + 1 which is 2; the third is 2 + 1, which is 3; ...; and it stops at 10; */
-// 1st parameter: First element, which is 1
-// 2nd parameter: Termination condition, which is i <= 10
-// 3rd parameter: Iteration condition, wihch is i + 1
-/*
-Stream.iterate(1, 
-        new Predicate<Integer>() {
-            @Override
-            public boolean test(Integer i) {
-                return i <= 10;
-            }
-        },
-        new UnaryOperator<Integer>() {
-            @Override
-            public Integer apply(Integer i) {
-                return i + 1;
-            }
-        }).forEach(System.out::println);
-*/
+/**
+ * Create a sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
+ * the third is 2 + 1, which is 3; ...; and it stops at 10;
+ * 
+ * 1st parameter: First element, which is 1
+ * 2nd parameter: Termination condition, which is i <= 10
+ * 3rd parameter: Iteration condition, wihch is i + 1
+ */
+/**
+ * Stream.iterate(1, 
+ *         new Predicate<Integer>() {
+ *             @Override
+ *             public boolean test(Integer i) {
+ *                 return i <= 10;
+ *             }
+ *         },
+ *         new UnaryOperator<Integer>() {
+ *             @Override
+ *             public Integer apply(Integer i) {
+ *                 return i + 1;
+ *             }
+ *         }).forEach(System.out::println);
+ */
 Stream.iterate(1, n -> n <= 10, n -> n + 1).forEach(System.out::println);
 ```
