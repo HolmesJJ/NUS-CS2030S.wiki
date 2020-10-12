@@ -341,7 +341,8 @@ public static void reduceExample() {
      *         // Aggregate all Maps into one Map:
      *         .reduce(new HashMap<String, Integer>(), new BinaryOperator<Map<String, Integer>>() {
      *             @Override
-     *             public Map<String, Integer> apply(Map<String, Integer> transcriptMap1, Map<String, Integer> transcriptMap2) {
+     *             public Map<String, Integer> apply(Map<String, Integer> transcriptMap1, 
+     *                                               Map<String, Integer> transcriptMap2) {
      *                 transcriptMap1.putAll(transcriptMap2);
      *                 return transcriptMap1;
      *             }
