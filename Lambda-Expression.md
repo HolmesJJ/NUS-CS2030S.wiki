@@ -1,4 +1,5 @@
-Lambda expressions have two common advantages:
+
+Lambda expression is also called anonymous function, which have two common advantages:
 1. Performance optimization
 2. Easy to write
 
