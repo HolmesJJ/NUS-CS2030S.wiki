@@ -258,7 +258,6 @@ public static Optional<String> getName(Person person) {
 ```
 /* Optional source code */
 public final class Optional<T> {
-    // Note: the return type of Function<? super T, ? extends Optional<? extends U>> is ? extends Optional<? extends U>.
     public <U> Optional<U> flatMap(Function<? super T, ? extends Optional<? extends U>> mapper) {
         Objects.requireNonNull(mapper);
         // If the value of the encapsulated object is null
