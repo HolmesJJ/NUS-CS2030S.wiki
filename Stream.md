@@ -115,7 +115,34 @@ ls.forEach(System.out::println);
 6. Created by the iterate method in Stream:
 ```
 /**
- * Create a sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
+ * Create a infinite sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
+ * the third is 2 + 1, which is 3; ...;
+ * 
+ * 1st parameter: First element, which is 1
+ * 2rd parameter: Iteration condition, wihch is i + 1
+ */
+/**
+ * Stream.iterate(1, 
+ *         new UnaryOperator<Integer>() {
+ *             @Override
+ *             public Integer apply(Integer i) {
+ *                 return i + 1;
+ *             }
+ *         }).forEach(System.out::println);
+ */
+// Further simplify
+Stream.iterate(1, n -> n + 1).limit(5).forEach(System.out::println);
+
+/* Output */
+1
+2
+3
+4
+5
+```
+```
+/**
+ * Create a finite sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
  * the third is 2 + 1, which is 3; ...; and it stops at 10;
  * 
  * 1st parameter: First element, which is 1
@@ -137,5 +164,6 @@ ls.forEach(System.out::println);
  *             }
  *         }).forEach(System.out::println);
  */
+// Further simplify
 Stream.iterate(1, n -> n <= 10, n -> n + 1).forEach(System.out::println);
 ```
