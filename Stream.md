@@ -56,5 +56,5 @@ x
 w
 ```
 
-**The above methods to create a Stream are all by converting an existing sequence into a Stream, so its elements are fixed.**
+**Creating a Stream by Method 2 and method 3 are all by converting an existing sequence into a Stream, so its elements are fixed.**
 
