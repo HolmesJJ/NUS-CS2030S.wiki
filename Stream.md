@@ -176,8 +176,16 @@ Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
 4
 5
 ```
+
+7. Concatenate two Stream objects through the concat method in Stream to generate a new Stream object
 ```
 Stream<String> stream1 = Stream.of("a", "b");
 Stream<String> stream1 = Stream.of("c", "d");
 Stream.concat(stream1, stream2).forEach(System.out::println);
+
+/* Output */
+a
+b
+c
+d
 ```
