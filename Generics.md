@@ -107,7 +107,8 @@ class FruitGeneric<T> implements IGeneric<T> {
 When the class that implements the Generic Interface pass in the type of the parameter, such as String:
 ```
 /**
- * Only one Generic Interface IGeneric<T> is created, but can pass in different types of parameter for T to form different types of Generator interface.
+ * Only one Generic Interface IGeneric<T> is created, 
+ * but can pass in different types of parameter for T to form different types of Generator interface.
  * Note: all the T in IGeneric<T>, such as IGeneric<T>，public T next(); must be replaced with String.
  */
 public class FruitGeneric implements IGeneric<String> {
@@ -119,5 +120,25 @@ public class FruitGeneric implements IGeneric<String> {
         Random rand = new Random();
         return fruits[rand.nextInt(3)];
     }
+}
+```
+
+## Generic Method
+### Generic Class VS Generic Method
+* Generic Class: Specify the specific type of generic when instantiating the class.
+* Generic Method: Specify the specific type of generic when calling the method.
+
+Basic introduction of Generic Method
+```
+/**
+ * @param generic     Generic<A> object
+ * @return Return     type is A
+ * 1. The <A> between public and the return type A can be regarded as declaring this method as a Generic Method.
+ * 2. Only method that declare <A> is Generic Method, otherwise, the method that uses the generic type in the Generic Class is not a Generic Method.
+ * 3. <A> indicates that the method will use the generic type A, then the generic type A can be used in the method.
+ * 4. Generic wildcard can be any letter between A-Z, such as T, E, K, V, etc.
+ */
+public <A> A getKey(Generic<A> generic) {
+    return generic.getKey();
 }
 ```
