@@ -1,4 +1,4 @@
-# Use of Generics
+# Usage of Generics
 There are three ways to use generics: **Generic Class**, **Generic Interface**, **Generic Method**
 
 ## Generic Class
@@ -12,7 +12,6 @@ class [class name] <[Generic wildcard: any letter between A-Z, such as T, E, K, 
 }
 ```
 
-### Templates
 A normal Generic Class:
 ```
 // When instantiating a generic class, the specific type of T must be specified
@@ -46,7 +45,7 @@ key is 123
 key is Hello World
 ```
 
-When using generics, if the type of the parameter passed in, the system will make corresponding restriction according to the type of the parameter, then the restriction of generic will take effect. Otherwise, the type of the generic method or variable in the generic class can be defined as any type.
+When using generics, if the type of the parameter is passed in, the system will make corresponding restriction according to the type of the parameter, then the restriction of generic will take effect. Otherwise, the type of the generic method or variable in the generic class can be defined as any type.
 
 ### Example
 ```
@@ -79,3 +78,46 @@ if (genericInteger instanceof Generic<Integer>) {
 ```
 
 ## Generic Interface
+
+The definition and usage of Generic Interface and Generic Class are basically the same.
+
+A normal Generic Interface:
+```
+public interface IGeneric<T> {
+    public T next();
+}
+```
+
+When the class that implements the Generic Interface does not pass in the type of the parameter:
+```
+/**
+ * The generic declaration needs to be added to the class if the type of the parameter is not passed in, 
+ * which is class FruitGeneric<T> implements IGeneric<T> {
+ * If the generic is not declared, such as：class FruitGeneric<T> implements IGeneric<T>
+ * compilation errors will be thrown："Unknown class"
+ */
+class FruitGeneric<T> implements IGeneric<T> {
+    @Override
+    public T next() {
+        return null;
+    }
+}
+```
+
+When the class that implements the Generic Interface pass in the type of the parameter, such as String:
+```
+/**
+ * Only one Generic Interface IGeneric<T> is created, but can pass in different types of parameter for T to form different types of Generator interface.
+ * Note: all the T in IGeneric<T>, such as IGeneric<T>，public T next(); must be replaced with String.
+ */
+public class FruitGeneric implements IGeneric<String> {
+
+    private String[] fruits = new String[]{"Apple", "Banana", "Pear"};
+
+    @Override
+    public String next() {
+        Random rand = new Random();
+        return fruits[rand.nextInt(3)];
+    }
+}
+```
