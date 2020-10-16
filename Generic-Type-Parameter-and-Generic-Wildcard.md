@@ -118,7 +118,10 @@ Plate<Fruit> plate = new Plate<Apple>(new Apple());
 In fact, the logic of the compiler is:
 * Apple IS-A Fruit
 * Plate with apples NOT-IS-A Plate with fruits
-Therefore, even if there is an inheritance relationship between the things (Apple and Fruit) in the container, there is no inheritance relationship between the containers (Plate with apples and Plate with fruits). That is because Generic is [Invariant](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Contravariant,-Covariant-and-Invariant).
+
+Even if there is an inheritance relationship between the things (Apple and Fruit) in the container, there is no inheritance relationship between the containers (Plate with apples and Plate with fruits). That is because Generic is [Invariant](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Contravariant,-Covariant-and-Invariant).
+
+Therefore, we need to use Bounded Wildcards <? extends T> and <? super T> to make the relationship between "Plate with apples" and " and "Plate with fruits".
 
 * Note: 
 * ? is not a Generic Type Parameter
