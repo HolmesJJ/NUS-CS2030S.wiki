@@ -176,3 +176,4 @@ class GreenApple extends Apple{}
 ```
 
 In this system, the Upper Bounded Wildcard `Plate<? extends Fruit>` covers the blue area in the figure below.
+<img width="788" alt="upper_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/96277678-2bc3cd80-1007-11eb-9691-fbe39e3406b2.png">
