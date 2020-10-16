@@ -149,5 +149,30 @@ Plate<？ extends Fruit>
 Popular explanation: 
 * => A plate that can put **Fruit** and everything that is **extended from Fruit**.
 * => A plate that can put **any Fruits**.
-* The biggest difference between `Plate<? extends Fruit>` and `Plate<Apple>` is: **Plate<? extends Fruit>** is the super class of Plate<Fruit> and Plate<Apple>.
+* The biggest difference between `Plate<? extends Fruit>` and `Plate<Apple>` is: `Plate<? extends Fruit>` is the super class of Plate<Fruit> and Plate<Apple>.
 * This means that we can assign the "Plate with apples" to the "Plate with fruits".
+```
+Plate<? extends Fruit> plate = new Plate<Apple>(new Apple());
+```
+
+If we extend Fruit and Apple, Food includes Fruit and Meat, Fruit includes Apple and Banana, Meat includes Pork and Beef, and Apple includes Green Apple and Red Apple.
+```
+// Level 1
+class Food{}
+
+// Level 2
+class Fruit extends Food{}
+class Meat extends Food{}
+
+// Level 3
+class Apple extends Fruit{}
+class Banana extends Fruit{}
+class Pork extends Meat{}
+class Beef extends Meat{}
+
+// Level 4
+class RedApple extends Apple{}
+class GreenApple extends Apple{}
+```
+
+In this system, the Upper Bounded Wildcard `Plate<? extends Fruit>` covers the blue area in the figure below.
