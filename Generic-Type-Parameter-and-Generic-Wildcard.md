@@ -3,7 +3,7 @@
 * T, E, K, and V are all Generic Type Parameters, there is no difference, just a symbol meaning by convention.
 * Defined by capital letters A, B, C, D, ... X, Y, Z are all Generic Type Parameters, T and A are the same, T is just the meaning of the name.
 
-| Symbol  | Meaning |
+| Symbol  | Description |
 | :----: | :----: |
 | T | A specific java **type**|
 | K V  | **Key, Value** in the java |
@@ -32,7 +32,7 @@ public class Generic<A> {
 ```
 Replacing T with A makes no difference in the execution effect, but T stands for **type** by convention, so it is better to follow the convention, which increases the readability of the code.
 
-If need to define multiple Generic Type Parameters, such as, key (K) and value (V) Generic Type Parameters in Map:
+If need to define multiple Generic Type Parameters, such as key (K) and value (V) Generic Type Parameters in Map:
 ```
 public interface MyMap<K, V> {
 
@@ -72,3 +72,23 @@ key: Even, value: 0
 key: Hello, value: World
 key: 123, value: 456
 ```
+
+# Generic Wildcard ?
+
+* Note: 
+* ? is not a Generic Type Parameter
+* ? is not a Generic Type Parameter
+* ? is not a Generic Type Parameter
+* ? is similar with Number, String, Integer, etc. they are all actual types.
+* ? can be regarded as the parent of all types, like Object.
+* When the specific type is uncertain, unbounded wildcard ? can be used, and only the methods in the Object class can be used.
+
+| Symbol  | Description |
+| :----: | :----: |
+| ? | Uncertain java type |
+
+## Bounded Wildcard and Unbounded Wildcard
+| Symbol  | Description |
+| :----: | :----: |
+| ? | Uncertain java type |
+| ? | Uncertain java type |
