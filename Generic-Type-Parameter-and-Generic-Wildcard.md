@@ -6,7 +6,7 @@
 | Symbol  | Description |
 | :----: | :----: |
 | T | A specific java **type**|
-| K V  | **Key, Value** in the java |
+| K, V  | **Key, Value** in the java |
 | E | **Element**|
 
 ```
@@ -75,13 +75,57 @@ key: 123, value: 456
 
 # Generic Wildcard ?
 
+## Why use Wildcard and Bound?
+
+### Example:
+
+There is the **Fruit class**, and its extended class **Apple class**.
+```
+class Fruit {
+}
+
+class Apple extends Fruit {
+}
+```
+
+Then there is a simple container: **Plate class**. A generic "thing" can be put on the plate. Then the plate can do two simple actions: "put" and "take", which are set() and get() methods.
+
+```
+class Plate<T> {
+    private T item;
+
+    public Plate(T item) {
+        this.item = item;
+    }
+
+    public void set(T item) {
+        this.item = item;
+    }
+
+    public T get() {
+        return item;
+    }
+}
+```
+
+If we define a "Fruit Plate", logically the apple can be put on fruit plate. Unfortunately, the compiler does not allow this operation.
+```
+Plate<Fruit> plate = new Plate<Apple>(new Apple());
+
+// Compilation error: "Plate with apples" cannot be converted to "Plate with fruits".
+```
+
+In fact, the logic of the compiler is:
+* Apple IS-A Fruit
+* Plate with apples NOT-IS-A Plate with fruits
+Therefore, even if there is an inheritance relationship between the things (Apple and Fruit) in the container, there is no inheritance relationship between the containers (Plate with apples and Plate with fruits). That is because Generic is [Invariant](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Contravariant,-Covariant-and-Invariant).
+
 * Note: 
 * ? is not a Generic Type Parameter
 * ? is not a Generic Type Parameter
 * ? is not a Generic Type Parameter
 * ? is similar with Number, String, Integer, etc. they are all actual types.
 * ? can be regarded as the parent of all types, like Object.
-* When the specific type is uncertain, unbounded wildcard ? can be used, and only the methods in the Object class can be used.
 
 | Symbol  | Description |
 | :----: | :----: |
@@ -90,5 +134,6 @@ key: 123, value: 456
 ## Bounded Wildcard and Unbounded Wildcard
 | Symbol  | Description |
 | :----: | :----: |
-| ? | Uncertain java type |
-| ? | Uncertain java type |
+| ? | Unbounded Wildcard, only the methods in the Object class can be used |
+| `<? extends T>` | Upper Bounded Wildcard |
+| `<? super T>` | Lower Bounded Wildcard |
