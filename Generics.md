@@ -137,7 +137,7 @@ public class FruitGeneric implements IGeneric<String> {
 * Only method that declare <T> is Generic Method, otherwise, it is not a Generic Method.
 * <T> indicates that the method will use the generic type T, then the generic type T can be used in the method.
 * Generic type parameter can be any letter between A-Z, such as T, E, K, V, etc.
-* If the generic type parameter in the Generic Method and the Generic Class are both T, **these two Ts are different**.
+* If the generic type parameter in the Generic Method and the Generic Class are the same letter, such as T, **these two Ts are different**.
 
 ### A normal Generic Method
 ```
@@ -160,7 +160,7 @@ public class Generic<T> {
 
     /**
      * Generic is used in the method, but this is not a Generic Method.
-     * This is just a normal method, but its return value is the generic type parameter T that the Generic Class has already declared.
+     * This is just a normal method, but its return type is T, which the Generic Class has already declared.
      * Therefore, the generic type parameter T can still be used in this method.
      */
     public T getKey() { 
@@ -194,7 +194,7 @@ public class Generic<T> {
 
     /**
      * This method will cause a compilation error "cannot resolve symbol E".
-     * Only the generic type parameter T is declared in the class declaration,
+     * Only the generic type parameter T is declared in the method declaration,
      * but E is not declared in the class declaration as well as the method declaration,
      * the compiler cannot recognize it when E is used as the generic type parameter.
      */
@@ -205,14 +205,15 @@ public class Generic<T> {
     /** 
      * This is a Generic Method
      * First of all, the <T> between public and the return type T is necessariy,
-     * which indicates that this is a Generic Method and declares a generic type parameter T
+     * which indicates that this is a Generic Method and declares a generic type parameter T.
+     * Note: the generic type parameter T in this Method is different from the generic type parameter T in the Generic Class.
      * The number of generic type parameters can also be multiple, such as:
      * public <T,K> K showKeyValue6(Generic<T> g) {
      *     ...
      * }
      */
     public <T> T showKeyValue5(Generic<T> g) {
-        System.out.println("container key :" + container.getKey());
+        System.out.println("container key :" + g.getKey());
         T key = g.getKey();
         return key;
     }
