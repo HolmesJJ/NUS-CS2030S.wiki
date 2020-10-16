@@ -97,7 +97,7 @@ public interface IGeneric<T> {
  * The generic declaration needs to be added to the class if the generic type parameter is not defined, 
  * which is class FruitGeneric<T> implements IGeneric<T> {.
  * If the generic is not declared, such as：class FruitGeneric<T> implements IGeneric<T>,
- * compilation errors will be thrown："Unknown class".
+ * compilation error will be thrown："Unknown class".
  */
 class FruitGeneric<T> implements IGeneric<T> {
     @Override
@@ -203,19 +203,59 @@ public class Generic<T> {
     }
 
     /** 
-     * This is a Generic Method
-     * First of all, the <T> between public and the return type T is necessariy,
+     * This is a Generic Method.
+     * The <T> between public and the return type T is necessariy,
      * which indicates that this is a Generic Method and declares a generic type parameter T.
-     * Note: the generic type parameter T in this Method is different from the generic type parameter T in the Generic Class.
+     *
+     * Note: The generic type parameter T in this Method is different from the generic type parameter T in the Generic Class.
+     *       In order to distinguish them more easily, it is better to use different letters.
+     *
      * The number of generic type parameters can also be multiple, such as:
      * public <T,K> K showKeyValue6(Generic<T> g) {
      *     ...
      * }
      */
     public <T> T showKeyValue5(Generic<T> g) {
-        System.out.println("container key :" + g.getKey());
+        System.out.println("key value is " + g.getKey());
         T key = g.getKey();
         return key;
     }
 }
 ```
+
+### Static method and Generic
+* **If the static method uses generic, the static method must also be defined as a Generic Method.**
+```
+public class StaticGeneric<T> {
+    /**
+     * 如果在类中定义使用泛型的静态方法，需要添加额外的泛型声明（将这个方法定义成泛型方法）
+     * Static methods cannot use the generic type parameter that has been declared in a Generic Class such as T
+     * For example: public static void show(T t) { ... }, compilation error will be thrown:
+     *              "StaticGeneric cannot be refrenced from static context"
+     */
+    public static <T> void show(T t) {
+        ...
+    }
+}
+```
+
+### Generic Method and Variable Arguments
+```
+public static <T> void printMsg(T... args) {
+    for(T t : args){
+        System.out.println("t is " + t);
+    }
+}
+
+printMsg("Hello World", 123, 123.45, false);
+
+/* Output */
+t is Hello World
+t is 123
+t is 123.45
+t is false
+```
+
+## Generic Wildcard
+
+## Generic Array
