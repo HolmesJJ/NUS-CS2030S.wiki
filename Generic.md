@@ -1,4 +1,4 @@
-# Usage of Generics
+# Usage of Generic
 There are three ways to use generics: **Generic Class**, **Generic Interface**, **Generic Method**
 
 ## Generic Class
