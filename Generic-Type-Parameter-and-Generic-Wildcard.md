@@ -139,3 +139,15 @@ In fact, the logic of the compiler is:
 Even if there is an inheritance relationship between the things (Apple and Fruit) in the container (Plate), there is no inheritance relationship between the containers (Plate with apples and Plate with fruits). That is because Generic is [Invariant](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Contravariant,-Covariant-and-Invariant).
 
 Therefore, we need to use **Bounded Wildcards <? extends T> and <? super T>** to make the relationship between "Plate with apples" and " and "Plate with fruits".
+
+## Upper Bounded Wildcard
+
+The following code is "Upper Bounded Wildcard":
+```
+Plate<？ extends Fruit>
+```
+Popular explanation: 
+* => A plate that can put **Fruit** and everything that is **extended from Fruit**.
+* => A plate that can put **any Fruits**.
+* The biggest difference between `Plate<? extends Fruit>` and `Plate<Apple>` is: **Plate<? extends Fruit>** is the super class of Plate<Fruit> and Plate<Apple>.
+* This means that we can assign the "Plate with apples" to the "Plate with fruits".
