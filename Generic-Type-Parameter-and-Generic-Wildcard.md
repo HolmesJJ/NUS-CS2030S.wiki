@@ -75,7 +75,24 @@ key: 123, value: 456
 
 # Generic Wildcard ?
 
-## Why use Wildcard and Bound?
+* ? is not a Generic Type Parameter
+* ? is not a Generic Type Parameter
+* ? is not a Generic Type Parameter
+* ? is similar with Number, String, Integer, etc. they are all actual types.
+* ? can be regarded as the parent of all types, like Object.
+
+| Symbol  | Description |
+| :----: | :----: |
+| ? | Uncertain java type |
+
+## Bounded Wildcard and Unbounded Wildcard
+| Symbol  | Description |
+| :----: | :----: |
+| ? | Unbounded Wildcard, only the methods in the Object class can be used |
+| `<? extends T>` | Upper Bounded Wildcard |
+| `<? super T>` | Lower Bounded Wildcard |
+
+## Why use Bounded Wildcard?
 
 ### Example:
 
@@ -122,21 +139,3 @@ In fact, the logic of the compiler is:
 Even if there is an inheritance relationship between the things (Apple and Fruit) in the container, there is no inheritance relationship between the containers (Plate with apples and Plate with fruits). That is because Generic is [Invariant](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Contravariant,-Covariant-and-Invariant).
 
 Therefore, we need to use Bounded Wildcards <? extends T> and <? super T> to make the relationship between "Plate with apples" and " and "Plate with fruits".
-
-* Note: 
-* ? is not a Generic Type Parameter
-* ? is not a Generic Type Parameter
-* ? is not a Generic Type Parameter
-* ? is similar with Number, String, Integer, etc. they are all actual types.
-* ? can be regarded as the parent of all types, like Object.
-
-| Symbol  | Description |
-| :----: | :----: |
-| ? | Uncertain java type |
-
-## Bounded Wildcard and Unbounded Wildcard
-| Symbol  | Description |
-| :----: | :----: |
-| ? | Unbounded Wildcard, only the methods in the Object class can be used |
-| `<? extends T>` | Upper Bounded Wildcard |
-| `<? super T>` | Lower Bounded Wildcard |
