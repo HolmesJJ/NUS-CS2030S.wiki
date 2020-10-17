@@ -177,3 +177,59 @@ class GreenApple extends Apple{}
 
 In this system, the Upper Bounded Wildcard `Plate<? extends Fruit>` covers the blue area in the figure below.
 <img width="788" alt="upper_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/96277678-2bc3cd80-1007-11eb-9691-fbe39e3406b2.png">
+
+## Lower Bounded Wildcard
+
+The following code is "Lower Bounded Wildcard":
+```
+Plate<? super Fruit>
+```
+It expresses the opposite concept: A plate that can put Fruit and everything is the super class of Fruit. `Plate<? super Fruit>` is the super class of `Plate<Fruit>`, but not the super class of Plate<Apple>.
+
+In this system, the Lower Bounded Wildcard `Plate<? super Fruit>` covers the red area in the figure below.
+<img width="786" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/96278280-e5bb3980-1007-11eb-86e9-0fb2a6fa915e.png">
+
+## Side effects of Upper and Lower Bounded Wildcards
+Bounded Wildcards make it easier to convert between different Java Generics. But don't forget that such conversion also has certain side effects. Some methods of the container may be invalid.
+
+From the examples above, there are two methods in the Plate class, `set()` new thing to the Plate, and `get()` thing from the Plate.
+```
+class Plate<T> {
+    private T item;
+
+    public Plate(T item) {
+        this.item = item;
+    }
+
+    public void set(T item) {
+        this.item = item;
+    }
+
+    public T get() {
+        return item;
+    }
+}
+```
+
+### Upper Bounded Wildcard <? extends T> cannot store things in, can only take things out
+
+```
+Plate<? extends Fruit> plate = new Plate<Apple>(new Apple());
+    
+// Cannot store things in
+plate.set(new Fruit());    // Error
+plate.set(new Apple());    // Error
+
+// Can only take things out
+// The things that get from the Plate can only be stored in Fruit or its super class
+Fruit newFruit1 = plate.get();
+Object newFruit2 = plate.get();
+Apple newFruit3 = plate.get();    // Error
+```
+
+For the code `Plate<? extends Fruit>`, the compiler only knows that the container Plate is Fruit or its extended class, but it does not know what type it is. It could be Fruit, Apple, Banana, RedApple, GreenApple, etc.
+
+For the code `new Plate<Apple>(new Apple())`, although the assignment here is Apple, the Plate is not marked with "Apple". Instead, it is marked with a placeholder: CAP#1, to indicate that a Fruit or its extended class is obtained. The specific class is not clear.
+
+Therefore, the compiler doesn't know whether Apple, Banana, RedApple, GreenApple, etc. can match this CAP#1, so they are not allowed to store in.
+
