@@ -211,20 +211,22 @@ class Plate<T> {
 }
 ```
 
-### Upper Bounded Wildcard <? extends T> cannot store things in, can only take things out
+### Upper Bounded Wildcard <? extends T> cannot store elements in, can only take elements out
+* set() method is invalid.
+* get() method works normally.
 
 ```
 Plate<? extends Fruit> plate = new Plate<Apple>(new Apple());
     
-// Cannot store things in
+// Cannot store elements in
 plate.set(new Fruit());    // Error
 plate.set(new Apple());    // Error
 
-// Can only take things out
-// The things that get from the Plate can only be stored in Fruit or its super class
-Fruit newFruit1 = plate.get();
-Object newFruit2 = plate.get();
-Apple newFruit3 = plate.get();    // Error
+// Can only take elements out
+// The elements that get from the Plate can only be stored in Fruit or its super class
+Apple newFruit1 = plate.get();    // Error
+Fruit newFruit2 = plate.get();
+Object newFruit3 = plate.get();
 ```
 
 For the code `Plate<? extends Fruit>`, the compiler only knows that the container Plate is Fruit or its extended class, but it does not know what type it is. It could be Fruit, Apple, Banana, RedApple, GreenApple, etc.
@@ -233,3 +235,27 @@ For the code `new Plate<Apple>(new Apple())`, although the assignment here is Ap
 
 Therefore, the compiler doesn't know whether Apple, Banana, RedApple, GreenApple, etc. can match this CAP#1, so they are not allowed to store in.
 
+### Lower Bounded Wildcard <? super T> can store elements in and take elements out, but the elements taken out can only be assigned to Object
+* set() method works normally.
+* get() method is partially invalid.
+
+```
+Plate<? super Fruit> plate = new Plate<Fruit>(new Fruit());
+
+// Can store elements in
+p.set(new Fruit());
+p.set(new Apple());
+
+// The elements taken out can only be assigned to Object 
+Apple newFruit1 = plate.get();    // Error
+Fruit newFruit2 = plate.get();    // Error
+Object newFruit3 = plate.get();
+```
+
+Because the lower bound specifies the lower limit of the minimum granularity of the element, it is actually the container that relaxes its control over the type of element.
+
+Since the element is Fruit or the super class of Fruit, the element can be stored in the container Plate as long as the granularity of the element is smaller than Fruit. But the elements taken out can only be assigned to Object, all the information of the type of the element is lost.
+
+## Producer Extends Consumer Super (PECS) principles
+* Take elements in frequently: Upper Bounded Wildcard `<? extends T>`.
+* Store elements out frequently: Lower Bounded Wildcard `<? super T>`.
