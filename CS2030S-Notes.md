@@ -47,7 +47,7 @@
 
 <details>
 <summary><strong>Lecture 9 </strong> </summary>
-
+<a href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Eager-Evaluation-VS-Lazy-Evaluation"   target="_blank">Eager Evaluation VS Lazy Evaluation</a><br/>
 </details>
 
 <details>
