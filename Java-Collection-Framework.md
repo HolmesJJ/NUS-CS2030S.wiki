@@ -85,8 +85,8 @@ System.out.println(list);
 * In order to abstract the "get()" method of getting element, the `Iterable` interface appeared. Each Collection inherits the `Iterable` interface, and implements the internal class of this interface in different ways (different data structures). This interface has only one method `public Iterator<T> iterator()` for the Collection to get its own iterator.
 
 If we write a Collection class and want to use the `for each` loop, we only need to implement the following conditions:
-* The Collection class implements the `Iterable` interface, which requires to return an `Iterator` object;
-* Use `Iterator` object to iterate the internal data of the collection.
+* **The Collection class implements the `Iterable` interface, which requires to return an `Iterator` object.**
+* **Use `Iterator` object to iterate the internal data of the Collection.**
 
 The key point here is that the Collection class returns an `Iterator` object by calling the iterator() method. **This object itself must know how to traverse this Collection**.
 
