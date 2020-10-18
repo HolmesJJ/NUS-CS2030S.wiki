@@ -21,7 +21,7 @@ If we write a Collection class and want to use the `for each` loop, we only need
 
 The key point here is that the Collection class returns an `Iterator` object by calling the iterator() method. **This object itself must know how to traverse this Collection**.
 
-#### Example
+### Example
 ```
 class ReverseList<T> implements Iterable<T> {
 
