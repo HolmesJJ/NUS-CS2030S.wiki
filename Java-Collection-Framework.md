@@ -81,6 +81,8 @@ System.out.println(list);
 ```
 
 ### Case 4: Iterable
+* Each Collection has its "get()" method to get element, and the definition of this method of each Collection is same. However, the data structure of each Collection is different, so the specific way to implement this method is different.
+* In order to abstract the "get()" method of getting element, the `Iterable` interface appeared. Each Collection inherits the `Iterable` interface, and implements the internal class of this interface in different ways (different data structures). This interface has only one method `public Iterator<T> iterator()` for the Collection to get its own iterator.
 
 If we write a Collection class and want to use the `for each` loop, we only need to implement the following conditions:
 * The Collection class implements the `Iterable` interface, which requires to return an `Iterator` object;
@@ -88,7 +90,7 @@ If we write a Collection class and want to use the `for each` loop, we only need
 
 The key point here is that the Collection class returns an `Iterator` object by calling the iterator() method. **This object itself must know how to traverse this Collection**.
 
-### Example
+#### Example
 ```
 class ReverseList<T> implements Iterable<T> {
 
@@ -139,6 +141,19 @@ a
 b
 c
 ```
+
+### Advantage of Iterator
+* **The client can always traverses various Collections in a unified way without caring about their internal data structures**.
+
+For example, we know that `ArrayList` stores elements in the form of array, and it also provides a `get(int)` method. Although we can traverse it with a `for` loop:
+```
+for (int i = 0; i < list.size(); i++) {
+    Object value = list.get(i);
+}
+```
+At this moment, the client must know the internal data structure of the Collection. At the same time, if the `ArrayList` is replaced with `LinkedList`, the time consumed by the `get(int)` method will increase as the index increases. If the `ArrayList` is replaced with `Set`, the above code will not compile because there is no index inside `Set`.
+
+However, there is no such problem using `Iterator`, because the `Iterator` object is created internally by the Collection object itself, and it knows how to efficiently traverse the data inside the Collection, the client also obtains a unified code so that the compiler can automatically convert the standard `for` loop to `Iterator`.
 
 ### Note
 * When using `Iterator`, **do not** change the number of elements of the Collection using the Collection methods such as `add()` and `remove()`, otherwise the structure of the `Iterator` will be destroyed.
