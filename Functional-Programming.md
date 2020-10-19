@@ -93,7 +93,59 @@ public static void rightIdentityExample() {
 [[A, B], [C, D], [E, F]]
 ```
 
+#### Associativity Example
+```
+public static void associativityExample() {
+    /**
+     * of(t).flatMap(f).flatMap(g)
+     */
+    Stream<List<String>> stream = Stream.of(
+            Arrays.asList("A", "B"),
+            Arrays.asList("C", "D"),
+            Arrays.asList("E", "F")
+    );
+    Stream<String> stream2 = stream
+            .flatMap(new Function<List<String>, Stream<String>>() {
+                @Override
+                public Stream<String> apply(List<String> strings) {
+                    return strings.stream();
+                }
+            }).flatMap(new Function<String, Stream<String>>() {
+                @Override
+                public Stream<String> apply(String strings) {
+                    return Stream.of(strings);
+                }
+            });
+    System.out.println(stream2.collect(Collectors.toList()));
 
+    /**
+     * of(t).flatMap(x -> f(x).flatMap(g))
+     */
+    Stream<List<String>> stream3 = Stream.of(
+            Arrays.asList("A", "B"),
+            Arrays.asList("C", "D"),
+            Arrays.asList("E", "F")
+    );
+    Stream<String> stream4 = stream3
+            .flatMap(new Function<List<String>, Stream<String>>() {
+                @Override
+                public Stream<String> apply(List<String> strings) {
+                    Stream<String> s = strings.stream();
+                    return s.flatMap(new Function<String, Stream<String>>() {
+                        @Override
+                        public Stream<String> apply(String strings) {
+                            return Stream.of(strings);
+                        }
+                    });
+                }
+            });
+    System.out.println(stream4.collect(Collectors.toList()));
+}
+
+/* Output */
+[A, B, C, D, E, F]
+[A, B, C, D, E, F]
+```
 
 ### Monad in Java
 | Class | Constructor | Method |
