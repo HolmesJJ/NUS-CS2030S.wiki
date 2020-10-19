@@ -56,7 +56,7 @@ A Monad is a **Parametrized Type** that contains a thing, along with a **Constru
 | :----: | :----: | :----: |
 | Left Identity | `of(t).flatMap(f)` == f(t) | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
 | Right Identity | `of(t).flatMap(x -> of(x)).equals(of(t))` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
-| Associativity | `` |  |
+| Associativity | `of(t).flatMap(f).flatMap(g).equals(of(t).flatMap(x -> f(x).flatMap(g)))` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) <br /> `of(t).flatMap(f).flatMap(g)`: g(f(t)) <br /><br /> `of(t)`: t <br /> `x -> f(x).flatMap(g))`: g(f(x)) <br /> `of(t).flatMap(x -> f(x).flatMap(g))`: g(f(t)) |
 
 #### Right Identity Example
 ```
@@ -65,32 +65,35 @@ A Monad is a **Parametrized Type** that contains a thing, along with a **Constru
  * f: x -> of(x) ===> List<String> -> Stream<List<String>>
  * of(t).flatMap(x -> of(x)) == of(t)
  */
+public static void rightIdentityExample() {
+    Stream<List<String>> stream = Stream.of(
+            Arrays.asList("A", "B"),
+            Arrays.asList("C", "D"),
+            Arrays.asList("E", "F")
+    );
+    System.out.println(stream.collect(Collectors.toList()));
 
-Stream<List<String>> stream = Stream.of(
-        Arrays.asList("A", "B"),
-        Arrays.asList("C", "D"),
-        Arrays.asList("E", "F")
-);
-System.out.println(stream.collect(Collectors.toList()));
-
-Stream<List<String>> stream2 = Stream.of(
-        Arrays.asList("A", "B"),
-        Arrays.asList("C", "D"),
-        Arrays.asList("E", "F")
-);
-Stream<List<String>> stream3 = stream2
-        .flatMap(new Function<List<String>, Stream<List<String>>>() {
-            @Override
-            public Stream<List<String>> apply(List<String> strings) {
-                return Stream.of(strings);
-            }
-        });
-System.out.println(stream3.collect(Collectors.toList()));
+    Stream<List<String>> stream2 = Stream.of(
+            Arrays.asList("A", "B"),
+            Arrays.asList("C", "D"),
+            Arrays.asList("E", "F")
+    );
+    Stream<List<String>> stream3 = stream2
+            .flatMap(new Function<List<String>, Stream<List<String>>>() {
+                @Override
+                public Stream<List<String>> apply(List<String> strings) {
+                    return Stream.of(strings);
+                }
+            });
+    System.out.println(stream3.collect(Collectors.toList()));
+}
 
 /* Output */
 [[A, B], [C, D], [E, F]]
 [[A, B], [C, D], [E, F]]
 ```
+
+
 
 ### Monad in Java
 | Class | Constructor | Method |
