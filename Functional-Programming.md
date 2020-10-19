@@ -39,3 +39,11 @@ Function<Boolean, String> boolStringFunc = v -> v ? "hello" : "goodbye";
 // the map() method is andThen()
 boolStringFunc.andThen(String::length);
 ```
+
+### Features of Functor
+* Functor is a container.
+* The general convention of Functional Programming is that the functor has a Constructor `of()` to generate a new container.
+* Functor contains the value, which is passed in by the Constructor `of()`.
+* Functor has a `map()` method, which maps each value in the container to another container.
+* The calculations in Functional Programming are all done by Functor and do not directly operate the value in the Functor.
+* The functor itself has an external interface (`map()` method). The function passed in via the interface (`map()` method) is the operator to change the value in the Functor.
