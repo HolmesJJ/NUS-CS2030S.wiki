@@ -4,7 +4,7 @@ The meaning of functional programming:
 
 
 ## Functor
-A functor is a **Generic Type** that contains a thing (also known as payload), and provides a **Constructor** (`make()`), and a `map()` method that transforms the payload.
+A functor is a **Generic Type** that contains a thing (also known as payload), and provides a **Constructor** (`make()`, also known as `of()`), and a `map()` method that transforms the payload.
 
 ### Functor Laws
 | Law | Description | Explanation |
@@ -49,11 +49,49 @@ boolStringFunc.andThen(String::length);
 * The functor itself has an external interface (`map()` method). The function passed in via the interface (`map()` method) is the operator to change the value in the Functor.
 
 ## Monad
-A Monad is a **Parametrized Type** that contains a thing, along with a **Constructor** (`of()`, aka `unit()`), and a method `flatmap()` (also known as `bind()`).
+A Monad is a **Parametrized Type** that contains a thing, along with a **Constructor** (`of()`, also known as `unit()`), and a method `flatmap()` (also known as `bind()`).
 
-### Functor Laws
+### Monad Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
+| Left Identity | `of(t).flatMap(f)` == f(t) | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
+| Right Identity | `of(t).flatMap(x -> of(x)).equals(of(t))` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
+| Associativity | `` |  |
+
+#### Right Identity Example
+```
+/**
+ * t: [Arrays.asList("A", "B"), Arrays.asList("C", "D"), Arrays.asList("E", "F")]
+ * f: x -> of(x) ===> List<String> -> Stream<List<String>>
+ * of(t).flatMap(x -> of(x)) == of(t)
+ */
+
+Stream<List<String>> stream = Stream.of(
+        Arrays.asList("A", "B"),
+        Arrays.asList("C", "D"),
+        Arrays.asList("E", "F")
+);
+System.out.println(stream.collect(Collectors.toList()));
+
+Stream<List<String>> stream2 = Stream.of(
+        Arrays.asList("A", "B"),
+        Arrays.asList("C", "D"),
+        Arrays.asList("E", "F")
+);
+Stream<List<String>> stream3 = stream2
+        .flatMap(new Function<List<String>, Stream<List<String>>>() {
+            @Override
+            public Stream<List<String>> apply(List<String> strings) {
+                return Stream.of(strings);
+            }
+        });
+System.out.println(stream3.collect(Collectors.toList()));
+
+/* Output */
+[[A, B], [C, D], [E, F]]
+[[A, B], [C, D], [E, F]]
+```
+
 ### Monad in Java
 | Class | Constructor | Method |
 | :----: | :----: | :----: |
