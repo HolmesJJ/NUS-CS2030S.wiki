@@ -12,10 +12,11 @@ JAVA is object-oriented, but for the convenience of writing, it needs to "pass" 
 # Functional Interface List
 | Functional Interface | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: | :----: |
-| ```Consumer<T>``` | void accept(T t) | T | void | Accepts an input parameter, no return |
-| ```Function<T, R>``` | R apply(T t) | T | R | Accept an input parameter, return a result |
-| ```Predicate<T>``` | boolean test(T t) | T | boolean | Accepts an input parameter, returns a boolean result |
-| ```Supplier<T>``` | T get() | None | T | No parameter, return a result |
+| `Consumer<T>` | `void accept(T t)` | `T` | void | Accepts 1 parameter, no return |
+| `Function<T, R>` | `R apply(T t)` | `T` | `R` | Accept 1 parameter, return 1 result |
+| `Predicate<T>` | `boolean test(T t)` | `T` | boolean | Accepts 1 parameter, returns 1 boolean result |
+| `Supplier<T>` | `T get()` | None | `T` | No parameter, return 1 result |
+| `BiFunction<T, U, R>` | `R apply(T t, U u)` | `T, U` | `R` | Accepts 2 parameters, returns 1 result |
 
 ## Consumer
 ```
@@ -312,3 +313,17 @@ public static void functionExample1() {
 a
 ```
 
+## BiFunction
+```
+/* BiFunction source code */
+@FunctionalInterface
+public interface BiFunction<T, U, R> {
+
+    R apply(T t, U u);
+
+    default <V> BiFunction<T, U, V> andThen(Function<? super R, ? extends V> after) {
+        Objects.requireNonNull(after);
+        return (T t, U u) -> after.apply(apply(t, u));
+    }
+}
+```
