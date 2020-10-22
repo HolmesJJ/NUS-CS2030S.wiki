@@ -430,7 +430,7 @@ public class CalcM {
                      * What Sandbox.make(Input.readInput()).map(Statement::new) is actually doing:
                      * new Sandbox<Statement>(new Statement(new Input()), null);
                      */
-                    .map(new Function < Input, Statement > () {
+                    .map(new Function<Input, Statement>() {
                         @Override
                         public Statement apply(Input input) {
                             return new Statement(input);
@@ -453,7 +453,7 @@ public class CalcM {
                      *     new Sandbox<Statement>(null, new Exception("Bad command!", ex));
                      * }
                      */
-                    .map(new Function < Statement, Statement > () {
+                    .map(new Function<Statement, Statement>() {
                         @Override
                         public Statement apply(Statement statement) {
                             return statement.parseCommand();
@@ -477,7 +477,7 @@ public class CalcM {
                      *     new Sandbox<Statement>(null, new Exception("Bad arguments!", ex));
                      * }
                      */
-                    .map(new Function < Statement, Statement > () {
+                    .map(new Function<Statement, Statement>() {
                         @Override
                         public Statement apply(Statement statement) {
                             return statement.parseArguments();
@@ -486,7 +486,7 @@ public class CalcM {
                     /**
                      * Calculate the result
                      */
-                    .map(new Function < Statement, Result > () {
+                    .map(new Function<Statement, Result>() {
                         @Override
                         public Result apply(Statement statement) {
                             return statement.evaluate();
@@ -495,7 +495,7 @@ public class CalcM {
                     /**
                      * Display the result
                      */
-                    .consume(new Consumer < Result > () {
+                    .consume(new Consumer<Result>() {
                         @Override
                         public void accept(Result result) {
                             result.display();
@@ -518,16 +518,16 @@ public class CalcM {
     }
 
     public static void flatMapExample() {
-        Sandbox < Integer > s1 = Sandbox.make(3);
-        Sandbox < Integer > s2 = Sandbox.make(5);
+        Sandbox<Integer> s1 = Sandbox.make(3);
+        Sandbox<Integer> s2 = Sandbox.make(5);
         /**
          * What s2.map(t2 -> t1 + t2) is actually doing:
          * new Sandbox<Integer>(3 + 5, null);
          */
-        Sandbox < Integer > s3 = s1.flatMap(new Function < Integer, Sandbox < Integer >> () {
+        Sandbox<Integer> s3 = s1.flatMap(new Function<Integer, Sandbox <Integer>>() {
             @Override
-            public Sandbox < Integer > apply(Integer t1) {
-                return s2.map(new Function < Integer, Integer > () {
+            public Sandbox<Integer> apply(Integer t1) {
+                return s2.map(new Function<Integer, Integer> () {
                     @Override
                     public Integer apply(Integer t2) {
                         return t1 + t2;
@@ -538,7 +538,7 @@ public class CalcM {
         /**
          * Further simplify:
          */
-        Sandbox < Integer > s4 = s1.flatMap(t1 - > s2.map(t2 - > t1 + t2));
+        Sandbox<Integer> s4 = s1.flatMap(t1 - > s2.map(t2 - > t1 + t2));
         System.out.println(s1.getThing());
         System.out.println(s2.getThing());
         System.out.println(s3.getThing());
