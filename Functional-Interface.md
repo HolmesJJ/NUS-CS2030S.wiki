@@ -114,9 +114,8 @@ However, this is not the simplest, here is just calling the println static metho
  * Call the static method println in System.out to print the parameter
  * 1. System.out is class
  * 2. println is a method in System.out class
- * The parameter of System.out.println o exactly matches the type of the return o, which can be simplified:
+ * The type of parameter and return matches, which can be simplified:
  */
-
 Consumer c = System.out::println;
 
 // The type of parameter and return matches, but the return is x + 1,
@@ -380,5 +379,30 @@ Further simplify:
 // The type of parameter and return mismatches,
 // so the simplification cannot be continued
 
+/** 
+ * Call the static method sum in Integer to calculate the sum
+ * 1. Integer is class
+ * 2. sum is a method in Integer class
+ * The type of parameter and return matches, which can be simplified:
+ */
 BiFunction<Integer, Integer, Integer> b2 = Integer::sum;
 ```
+
+#### Example 1
+```
+public static int biFunctionExample(int a, int b, BiFunction<Integer, Integer, Integer> biFunction) {
+   return biFunction.apply(a, b);
+}
+
+biFunctionExample(1, 2, Integer::sum);
+biFunctionExample(1, 2, (i1, i2) -> i1 - i2);
+biFunctionExample(1, 2, (i1, i2) -> i1 * i2);
+biFunctionExample(1, 2, (i1, i2) -> i1 / i2);
+
+/* Output */
+3
+-1
+2
+0
+```
+
