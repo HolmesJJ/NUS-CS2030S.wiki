@@ -217,7 +217,7 @@ public interface Function<T, R> {
 }
 ```
 
-To define a Consumer object, the traditional way is as follows:
+To define a Function object, the traditional way is as follows:
 ```
 Function f = new Function() {
     @Override
@@ -326,4 +326,59 @@ public interface BiFunction<T, U, R> {
         return (T t, U u) -> after.apply(apply(t, u));
     }
 }
+```
+
+To define a BiFunction object, the traditional way is as follows:
+```
+BiFunction f = new BiFunction() {
+    @Override
+    public Object apply(Object o1, Object o2) {
+        return o1.equals(o2) ? o1 : o2;
+    }
+};
+
+// The first two are parameter type, the third is return type
+BiFunction<Integer, Integer, Integer> f2 = new BiFunction<Integer, Integer, Integer>() {
+    @Override
+    public Integer apply(Integer i1, Integer i2) {
+        return i1 + i2;
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+BiFunction f = (Object o1, Object o2) -> {
+    return o1.equals(o2) ? o1 : o2;
+};
+
+BiFunction<Integer, Integer, Integer> f2 = (Integer i1, Integer i2) -> { 
+    return i1 + i2;
+};
+```
+
+Further simplify:
+```
+BiFunction f = (o1, o2) -> {
+    return o1.equals(o2) ? o1 : o2;
+};
+
+BiFunction<Integer, Integer, Integer> f2 = (i1, i2) -> {
+    return i1 + i2;
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+BiFunction f = (o1, o2) -> o1.equals(o2) ? o1 : o2;
+
+BiFunction<Integer, Integer, Integer> f2 = (i1, i2) -> i1 + i2;
+```
+
+Further simplify:
+```
+// The type of parameter and return mismatches,
+// so the simplification cannot be continued
+
+BiFunction<Integer, Integer, Integer> f2 = Integer::sum;
 ```
