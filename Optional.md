@@ -224,12 +224,10 @@ public static void filterScore(Person person) {
 ```
 
 ### map()
-* Accept a Function object to perform operations on the value of the encapsulated object, and encapsulated the result into a new Optional object (the type of the encapsulated object may change).
+* Accept a Function object to perform operations on the value of the encapsulated object, and encapsulated the result into a new Optional object.
 ```
 /* Optional source code */
 public final class Optional<T> {
-    // Note: The type of Optional<U> is U, which is the sub class of U (? extends U)
-    // according to the return type of Function<? super T, ? extends U>.
     public <U> Optional<U> map(Function<? super T, ? extends U> mapper) {
         Objects.requireNonNull(mapper);
         // If the value of the encapsulated object is null
@@ -254,7 +252,7 @@ public static Optional<String> getName(Person person) {
 ```
 
 ### flatMap()
-* The difference between map() method and flatMap() method is that the return type of Function of flatMap() method is ? extends Optional<? extends U>.
+* Accept a Function object to perform operations on the value of the encapsulated object, and return the operated result.
 ```
 /* Optional source code */
 public final class Optional<T> {
@@ -287,3 +285,9 @@ System.out.println(getName(new Person(null, 40)));
 Oliver
 Exception in thread "main" java.lang.NullPointerException
 ```
+
+### map() VS flatMap() (Ignore super and extand)
+| Method | Function Input | Function Output | Return |
+| :----: | :----: | :----: | :----: |
+| `map()` | `T` | `U` | `Optional<U>` |
+| `flatMap()` | `T` | `Optional<U>` | `Optional<U>` |
