@@ -402,8 +402,9 @@ System.out.println(result);
 
 #### Example 1
 ```
-public static int biFunctionExample(int a, int b, BiFunction<Integer, Integer, Integer> biFunction) {
-   return biFunction.apply(a, b);
+public static void biFunctionExample(int a, int b, BiFunction<Integer, Integer, Integer> biFunction) {
+    Consumer<Integer> c = System.out::println;
+    c.accept(biFunction.apply(a, b));
 }
 
 biFunctionExample(1, 2, Integer::sum);
@@ -418,3 +419,21 @@ biFunctionExample(1, 2, (i1, i2) -> i1 / i2);
 0
 ```
 
+#### Example 2
+```
+public static void biFunctionExample2(int a, int b, BiFunction<Integer, Integer, Integer> biFunction, Function<Integer, Integer> function) {
+    Consumer<Integer> c = System.out::println;
+    c.accept(biFunction.andThen(function).apply(a, b));
+}
+
+biFunctionExample2(1, 2, Integer::sum, i -> i * 10);
+biFunctionExample2(1, 2, (i1, i2) -> i1 - i2, i -> i * 10);
+biFunctionExample2(1, 2, (i1, i2) -> i1 * i2, i -> i * 10);
+biFunctionExample2(1, 2, (i1, i2) -> i1 / i2, i -> i * 10);
+
+/* Output */
+30
+-10
+20
+0
+```
