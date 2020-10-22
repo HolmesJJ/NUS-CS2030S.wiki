@@ -330,7 +330,7 @@ public interface BiFunction<T, U, R> {
 
 To define a BiFunction object, the traditional way is as follows:
 ```
-BiFunction f = new BiFunction() {
+BiFunction b = new BiFunction() {
     @Override
     public Object apply(Object o1, Object o2) {
         return o1.equals(o2) ? o1 : o2;
@@ -338,7 +338,7 @@ BiFunction f = new BiFunction() {
 };
 
 // The first two are parameter type, the third is return type
-BiFunction<Integer, Integer, Integer> f2 = new BiFunction<Integer, Integer, Integer>() {
+BiFunction<Integer, Integer, Integer> b2 = new BiFunction<Integer, Integer, Integer>() {
     @Override
     public Integer apply(Integer i1, Integer i2) {
         return i1 + i2;
@@ -348,31 +348,31 @@ BiFunction<Integer, Integer, Integer> f2 = new BiFunction<Integer, Integer, Inte
 
 In Java 8, for functional programming interface, it can be defined as follows:
 ```
-BiFunction f = (Object o1, Object o2) -> {
+BiFunction b = (Object o1, Object o2) -> {
     return o1.equals(o2) ? o1 : o2;
 };
 
-BiFunction<Integer, Integer, Integer> f2 = (Integer i1, Integer i2) -> { 
+BiFunction<Integer, Integer, Integer> b2 = (Integer i1, Integer i2) -> { 
     return i1 + i2;
 };
 ```
 
 Further simplify:
 ```
-BiFunction f = (o1, o2) -> {
+BiFunction b = (o1, o2) -> {
     return o1.equals(o2) ? o1 : o2;
 };
 
-BiFunction<Integer, Integer, Integer> f2 = (i1, i2) -> {
+BiFunction<Integer, Integer, Integer> b2 = (i1, i2) -> {
     return i1 + i2;
 };
 ```
 
 When there is only one statement in the function body, {} can be removed for further simplification:
 ```
-BiFunction f = (o1, o2) -> o1.equals(o2) ? o1 : o2;
+BiFunction b = (o1, o2) -> o1.equals(o2) ? o1 : o2;
 
-BiFunction<Integer, Integer, Integer> f2 = (i1, i2) -> i1 + i2;
+BiFunction<Integer, Integer, Integer> b2 = (i1, i2) -> i1 + i2;
 ```
 
 Further simplify:
@@ -380,5 +380,5 @@ Further simplify:
 // The type of parameter and return mismatches,
 // so the simplification cannot be continued
 
-BiFunction<Integer, Integer, Integer> f2 = Integer::sum;
+BiFunction<Integer, Integer, Integer> b2 = Integer::sum;
 ```
