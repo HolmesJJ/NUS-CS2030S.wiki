@@ -17,6 +17,7 @@ JAVA is object-oriented, but for the convenience of writing, it needs to "pass" 
 | `Predicate<T>` | `boolean test(T t)` | `T` | boolean | Accepts 1 parameter, returns 1 boolean result |
 | `Supplier<T>` | `T get()` | None | `T` | No parameter, return 1 result |
 | `BiFunction<T, U, R>` | `R apply(T t, U u)` | `T, U` | `R` | Accepts 2 parameters, returns 1 result |
+| `BinaryOperator<T> extends BiFunction<T,T,T>` | `R apply(T t1, T t2)` | `T, T` | `T` | Accepts 2 parameters, returns 1 result, parameters and result have the same type |
 
 ## Consumer
 ```
@@ -421,7 +422,9 @@ biFunctionExample(1, 2, (i1, i2) -> i1 / i2);
 
 #### Example 2
 ```
-public static void biFunctionExample2(int a, int b, BiFunction<Integer, Integer, Integer> biFunction, Function<Integer, Integer> function) {
+public static void biFunctionExample2(int a, int b, 
+                                      BiFunction<Integer, Integer, Integer> biFunction, 
+                                      Function<Integer, Integer> function) {
     Consumer<Integer> c = System.out::println;
     c.accept(biFunction.andThen(function).apply(a, b));
 }
@@ -435,5 +438,134 @@ biFunctionExample2(1, 2, (i1, i2) -> i1 / i2, i -> i * 10);
 30
 -10
 20
+0
+```
+
+## BinaryOperator
+```
+/* BinaryOperator source code */
+@FunctionalInterface
+public interface BinaryOperator<T> extends BiFunction<T,T,T> {
+
+    public static <T> BinaryOperator<T> minBy(Comparator<? super T> comparator) {
+        Objects.requireNonNull(comparator);
+        return (a, b) -> comparator.compare(a, b) <= 0 ? a : b;
+    }
+
+    public static <T> BinaryOperator<T> maxBy(Comparator<? super T> comparator) {
+        Objects.requireNonNull(comparator);
+        return (a, b) -> comparator.compare(a, b) >= 0 ? a : b;
+    }
+}
+```
+
+To define a BinaryOperator object, the traditional way is as follows:
+```
+BinaryOperator b = new BinaryOperator() {
+    @Override
+    public Object apply(Object o1, Object o2) {
+        return o1.equals(o2) ? o1 : o2;
+    }
+};
+        
+BinaryOperator<Integer> b2 = new BinaryOperator<Integer>() {
+    @Override
+    public Integer apply(Integer i1, Integer i2) {
+        return i1 + i2;
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+BinaryOperator b = (Object o1, Object o2) -> {
+    return o1.equals(o2) ? o1 : o2;
+};
+
+BinaryOperator<Integer> b2 = (Integer i1, Integer i2) -> {
+    return i1 + i2;
+};
+```
+
+Further simplify:
+```
+BinaryOperator b = (o1, o2) -> {
+    return o1.equals(o2) ? o1 : o2;
+};
+
+BinaryOperator<Integer> b2 = (i1, i2) -> {
+    return i1 + i2;
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+BinaryOperator b = (o1, o2) -> o1.equals(o2) ? o1 : o2;
+
+BinaryOperator<Integer> b2 = (i1, i2) -> i1 + i2;
+```
+
+Further simplify:
+```
+// The type of parameter and return mismatches,
+// so the simplification cannot be continued
+
+/** 
+ * Call the static method sum in Integer to calculate the sum
+ * 1. Integer is class
+ * 2. sum is a method in Integer class
+ * The type of parameter and return matches, which can be simplified:
+ */
+BinaryOperator<Integer> b2 = Integer::sum;
+```
+
+### minBy
+Definition: Return the smaller of the two elements according to the specified Comparator.
+```
+BinaryOperator<Integer> b = BinaryOperator.minBy(new Comparator<Integer>() {
+    @Override
+    public int compare(Integer o1, Integer o2) {
+        return o1 - o2;
+    }
+});
+
+System.out.println(b.apply(2, 3));
+
+/* Output */
+2
+```
+
+### maxBy
+Definition: Return the larger of the two elements according to the specified Comparator.
+```
+BinaryOperator<Integer> b = BinaryOperator.minBy(new Comparator<Integer>() {
+    @Override
+    public int compare(Integer o1, Integer o2) {
+        return o1 - o2;
+    }
+});
+
+System.out.println(b.apply(2, 3));
+
+/* Output */
+3
+```
+
+#### Example 1
+```
+public static void binaryOperatorExample(int a, int b, BinaryOperator<Integer> binaryOperator) {
+    Consumer<Integer> c = System.out::println;
+    c.accept(binaryOperator.apply(a, b));
+}
+
+binaryOperatorExample(1, 2, Integer::sum);
+binaryOperatorExample(1, 2, (i1, i2) -> i1 - i2);
+binaryOperatorExample(1, 2, (i1, i2) -> i1 * i2);
+binaryOperatorExample(1, 2, (i1, i2) -> i1 / i2);
+
+/* Output */
+3
+-1
+2
 0
 ```
