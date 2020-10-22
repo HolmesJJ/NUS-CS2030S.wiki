@@ -388,6 +388,18 @@ Further simplify:
 BiFunction<Integer, Integer, Integer> b2 = Integer::sum;
 ```
 
+### andThen
+Definition: Take the result returned by BiFunction as the parameter of Function and get a new result.
+```
+// (1 + 2) * 10 = 30
+BiFunction<Integer, Integer, Integer> b = Integer::sum;
+int result = b.andThen(i -> i * 10).apply(1, 2);
+System.out.println(result);
+
+/* Output */
+30
+```
+
 #### Example 1
 ```
 public static int biFunctionExample(int a, int b, BiFunction<Integer, Integer, Integer> biFunction) {
