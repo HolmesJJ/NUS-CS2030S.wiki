@@ -133,9 +133,9 @@ esExample(x + 5);
 
 /**
  * Call By Name
- * 
+ * x + 5 will not be evaluated before the thunk.get() is called.
  */
-public static int esExample4(Supplier<Integer> thunk) {
+public static int esExample3(Supplier<Integer> thunk) {
     System.out.println("Before calling thunk.get()");
     int result = thunk.get();
     System.out.println("After calling thunk.get()");
