@@ -118,3 +118,8 @@ In the above code, the first parameter of the function `esExample2()` is a compl
 ### Thunk Function
 Definition: The implementation of **Call By Name** of the compiler is generally to put the parameters in a temporary function, and then pass the temporary function into the function body. This temporary function is called the **Thunk Function**.
 
+```
+public static int esExample3(int m) {
+    return m * 2;
+}
+```
