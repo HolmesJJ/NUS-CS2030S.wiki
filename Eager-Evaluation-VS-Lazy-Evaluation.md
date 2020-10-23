@@ -119,6 +119,9 @@ In the above code, the first parameter of the function `esExample2()` is a compl
 Definition: The implementation of **Call By Name** of the compiler is generally to put the parameters in a temporary function, and then pass the temporary function into the function body. This temporary function is called the **Thunk Function**.
 
 ```
+/**
+ * Call By Value
+ */
 public static int esExample(int x) {
     return x * 2;
 }
@@ -128,6 +131,10 @@ esExample(x + 5);
 
 // It is equivalent to
 
+/**
+ * Call By Name
+ * 
+ */
 public static int esExample4(Supplier<Integer> thunk) {
     System.out.println("Before calling thunk.get()");
     int result = thunk.get();
@@ -145,4 +152,11 @@ Supplier<Integer> thunk = new Supplier<>() {
     }
 };
 System.out.println(esExample4(thunk));
+
+/* Output */
+Before calling thunk.get()
+Before evaluating x + 5: 1
+After calling thunk.get()
+After evaluating x + 5: 6
+12
 ```
