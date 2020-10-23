@@ -7,7 +7,7 @@
 * The opposite of Lazy Evaluation is Eager Evaluation, which is a evaluation method found everywhere, such as:`int x = 1;`, `String name = getUserName();`, etc.
 * The above expression is evaluated immediately after binding the variable to get the result of the evaluation.
 
-# Demo
+# Simple Demo
 ### Template
 ```
 Stream.LazyEvaluation.LazyEvaluation.LazyEvaluation...LazyEvaluation.EagerEvaluation
