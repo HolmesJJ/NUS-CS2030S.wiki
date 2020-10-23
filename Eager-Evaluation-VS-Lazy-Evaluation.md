@@ -77,11 +77,11 @@ System.out.println(x + 2);
 # Evaluation Strategy & Thunk
 The Thunk function was born in the 1960s. At that time, programming languages had just started and computer scientists were still studying how to write compilers better. The focus of the debate is the "evaluation strategy", that is, when the parameters of a function should be evaluated.
 ```
-public static int esExample(int x) { 
-    return x * 2; 
+public static int esExample(int x) {
+    return x * 2;
 }
 
-int x = 1; 
+int x = 1;
 esExample(x + 5);
 ```
 
@@ -119,7 +119,30 @@ In the above code, the first parameter of the function `esExample2()` is a compl
 Definition: The implementation of **Call By Name** of the compiler is generally to put the parameters in a temporary function, and then pass the temporary function into the function body. This temporary function is called the **Thunk Function**.
 
 ```
-public static int esExample3(int m) {
-    return m * 2;
+public static int esExample(int x) {
+    return x * 2;
 }
+
+int x = 1;
+esExample(x + 5);
+
+// It is equivalent to
+
+public static int esExample4(Supplier<Integer> thunk) {
+    System.out.println("Before calling thunk.get()");
+    int result = thunk.get();
+    System.out.println("After calling thunk.get()");
+    System.out.println("After evaluating x + 5: " + result);
+    return result * 2;
+}
+
+int x = 1;
+Supplier<Integer> thunk = new Supplier<>() {
+    @Override
+    public Integer get() {
+        System.out.println("Before evaluating x + 5: " + x);
+        return x + 5;
+    }
+};
+System.out.println(esExample4(thunk));
 ```
