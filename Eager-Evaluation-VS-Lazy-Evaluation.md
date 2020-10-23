@@ -74,8 +74,7 @@ System.out.println(x + 2);
 * Amortizes time complexity (when used with memoization(aka caching))
 * Allows for infinite data structures
 
-# Evaluation Strategy
-
+# Evaluation Strategy & Thunk
 The Thunk function was born in the 1960s. At that time, programming languages had just started and computer scientists were still studying how to write compilers better. The focus of the debate is the "evaluation strategy", that is, when the parameters of a function should be evaluated.
 ```
 public static int esExample(int x) { 
@@ -115,3 +114,7 @@ int x = 1; 
 esExample2(3 * x * x - 2 * x - 1, x);
 ```
 In the above code, the first parameter of the function `esExample2()` is a complex expression, but the function body never use it at all. Evaluating this parameter is actually unnecessary. Therefore, some computer scientists tend to **Call By Name**, that is, evaluation only during execution.
+
+### Thunk Function
+Definition: The implementation of **Call By Name** of the compiler is generally to put the parameters in a temporary function, and then pass the temporary function into the function body. This temporary function is called the **Thunk Function**.
+
