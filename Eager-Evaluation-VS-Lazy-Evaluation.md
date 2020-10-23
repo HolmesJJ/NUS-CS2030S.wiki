@@ -73,3 +73,45 @@ System.out.println(x + 2);
 * Avoids unnecessary computation
 * Amortizes time complexity (when used with memoization(aka caching))
 * Allows for infinite data structures
+
+# Evaluation Strategy
+
+The Thunk function was born in the 1960s. At that time, programming languages had just started and computer scientists were still studying how to write compilers better. The focus of the debate is the "evaluation strategy", that is, when the parameters of a function should be evaluated.
+```
+public static int esExample(int x) { 
+    return x * 2; 
+}
+
+int x = 1; 
+esExample(x + 5);
+```
+
+The above code defines the function `esExample()` first, then passes the expression `x + 5` into it. The question is, when should this expression be evaluated?
+
+### Call By Value
+Definition: Evaluate the result of `x + 5` (equal to 6) before entering the function body, then pass the result into the function `esExample()`. C and Java language uses this strategy.
+```
+esExample(x + 5);
+// When calling by value, it is equivalent to
+esExample(6);
+```
+
+### Call By Name
+Definition: Pass the expression `x + 5` into the function body directly, and evaluate it only when it is used. Hskell language uses this strategy.
+```
+esExample(x + 5);
+// When calling by name, it is equivalent to
+(x + 5) * 2;
+```
+
+### Call By Value VS Call By Name
+**Call by value** is relatively simple, but if parameter is not actually used after evaluating, it may cause performance loss.
+```
+public static int esExample2(int x, int y) { 
+    return y; 
+}
+
+int x = 1; 
+esExample2(3 * x * x - 2 * x - 1, x);
+```
+In the above code, the first parameter of the function `esExample2()` is a complex expression, but the function body never use it at all. Evaluating this parameter is actually unnecessary. Therefore, some computer scientists tend to **Call By Name**, that is, evaluation only during execution.
