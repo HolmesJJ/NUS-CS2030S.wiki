@@ -11,7 +11,7 @@
 ### Template
 ```
 /**
- * Stream can be replaced with anyother classes which can perform Lazy Evaluation.
+ * Stream can be replaced with anyother classes which can perform Lazy Evaluation, such as Optional.
  */
 Stream.LazyEvaluation.LazyEvaluation.LazyEvaluation...LazyEvaluation.EagerEvaluation
 ```
@@ -56,8 +56,8 @@ public static void eagerAndLazyEvaluationExample() {
 ```
 
 * The whole process is divided into two steps: **filtering** and **counting**.
-* To determine whether an operation is Eager Evaluation or Lazy Evaluation, only need to pay attention to its return type. If the return type is Stream or Optional, it is Lazy Evaluation, like **filtering** step; otherwise it is Eager Evaluation, like **counting** step. The ideal way of these operations is to form a Lazy Evaluation chain, and finally use an Eager Evaluation operation to return the desired result.
-* The Stream or Optional object returned by the Lazy Evaluation method is not a new collection, but a formula for creating a new collection. Stream or Optional itself does not do any iterative operations. Only when the Eager Evaluation method is called, the real iteration will begin.
+* To determine whether an operation is Eager Evaluation or Lazy Evaluation, only need to pay attention to its return type. If the return type is Stream, it is Lazy Evaluation, like **filtering** step; otherwise it is Eager Evaluation, like **counting** step. The ideal way of these operations is to form a Lazy Evaluation chain, and finally use an Eager Evaluation operation to return the desired result.
+* The Stream object returned by the Lazy Evaluation method is not a new collection, but a formula for creating a new collection. Stream itself does not do any iterative operations. Only when the Eager Evaluation method is called, the real iteration will begin.
 
 # Eager Evaluation VS Lazy Evaluation
 ### The advantage of Eager Evaluation
