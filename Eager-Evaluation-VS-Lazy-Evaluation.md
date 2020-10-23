@@ -11,7 +11,7 @@
 ### Template
 ```
 /**
- * Stream can be replaced with anyother classes which can perform lazy evaluation
+ * Stream can be replaced with anyother classes which can perform Lazy Evaluation.
  */
 Stream.LazyEvaluation.LazyEvaluation.LazyEvaluation...LazyEvaluation.EagerEvaluation
 ```
