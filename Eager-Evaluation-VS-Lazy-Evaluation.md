@@ -106,11 +106,11 @@ esExample(x + 5);
 ### Call By Value VS Call By Name
 **Call by value** is relatively simple, but if parameter is not actually used after evaluating, it may cause performance loss.
 ```
-public static int esExample2(int x, int y) { 
-    return y; 
+public static int esExample2(int x, int y) {
+    return y;
 }
 
-int x = 1; 
+int x = 1;
 esExample2(3 * x * x - 2 * x - 1, x);
 ```
 In the above code, the first parameter of the function `esExample2()` is a complex expression, but the function body never use it at all. Evaluating this parameter is actually unnecessary. Therefore, some computer scientists tend to **Call By Name**, that is, evaluation only during execution.
