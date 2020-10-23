@@ -10,6 +10,9 @@
 # Simple Demo
 ### Template
 ```
+/**
+ * Stream can be replaced with anyother classes which can perform lazy evaluation
+ */
 Stream.LazyEvaluation.LazyEvaluation.LazyEvaluation...LazyEvaluation.EagerEvaluation
 ```
 
