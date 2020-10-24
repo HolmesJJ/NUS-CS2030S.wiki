@@ -74,7 +74,7 @@ System.out.println(x + 2);
 
 ### The advantage of Lazy Evaluation
 * Avoids unnecessary computation
-* Amortizes time complexity (when used with memoization(aka caching))
+* Amortizes time complexity (when used with memoization (aka caching))
 * Allows for infinite data structures
 
 # Evaluation Strategy & Thunk
