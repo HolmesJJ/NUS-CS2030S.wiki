@@ -75,13 +75,13 @@ public class LLTest {
     public static void printExample() {
 
         /**
-         * print l1.head(), call l1.tail(), evaluate l2 at this time,
-         * print l2.head(), call l2.tail(), evaluate l3 at this time,
+         * print ll1.head(), call ll1.tail(), evaluate ll2 at this time,
+         * print ll2.head(), call ll2.tail(), evaluate ll3 at this time,
          * ...
-         * print l21.head(), call l21.tail(), l22 is empty, end.
+         * print ll5.head(), call ll5.tail(), ll6 is empty, end.
          */
-        LazyList<Integer> ll = LazyList.intRange(1, 21);
-        ll.print();
+        LazyList<Integer> lll = LazyList.intRange(1, 5);
+        lll.print();
     }
 
     public static void mapExample() {
@@ -90,12 +90,27 @@ public class LLTest {
          * 1. Recursively execute intRange()
          * 2. Recursively execute map()
          *
-         * print l1.head(), call l1.tail(), evaluate l2 at this time,
-         * print l2.head(), call l2.tail(), evaluate l3 at this time,
+         * print ll1.head(), call ll1.tail(), evaluate ll2 at this time,
+         * print ll2.head(), call ll2.tail(), evaluate ll3 at this time,
          * ...
-         * print l21.head(), call l21.tail(), l22 is empty, end.
+         * print ll5.head(), call ll5.tail(), ll6 is empty, end.
          */
-        LazyList.intRange(1, 21).map(x -> x * x).print();
+        LazyList.intRange(1, 5).map(x -> x * x).print();
+    }
+
+    public static void filterExample() {
+
+        /**
+         * 1. Recursively execute intRange()
+         * 2. Recursively execute filter()
+         * 3. Recursively execute map()
+         *
+         * print ll1.head(), call ll1.tail(), evaluate ll2 at this time,
+         * print ll2.head(), call ll2.tail(), evaluate ll3 at this time,
+         * ...
+         * print ll5.head(), call ll5.tail(), ll6 is empty, end.
+         */
+        LazyList.intRange(1, 5).filter(x -> x % 2 == 0).map(x -> x * x).print();
     }
 }
 
@@ -108,6 +123,24 @@ ll1.tail(): head: 2, tail: thunk! nus.cs2030.lazyevaluation.LazyList$$Lambda$16/
 ll1.tail().tail(): **empty**
 
 // printExample
-(* 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, *)
+(* 1 (0), 2 (522), 3 (1023), 4 (1536), *)
 
+// mapExample
+mapping is executing at 0
+mapping is executing at 517
+mapping is executing at 1033
+mapping is executing at 1535
+mapping is executing at 2050
+(* 1 (2050), 4 (2570), 9 (3072), 16 (3576), *)
+
+// filterExample
+filter is executing at 0
+filter is executing at 514
+filter is executing at 1015
+filter is executing at 1530
+filter is executing at 2043
+mapping is executing at 2044
+mapping is executing at 2559
+mapping is executing at 3061
+(* 4 (3061), 16 (3582), *)
 ```
