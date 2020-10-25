@@ -11,35 +11,6 @@ public class LLTest {
     public static void initExample() {
 
         /**
-         * Case 1:
-         * LazyList<Integer> ll3 = LazyList.makeEmpty();
-         * LazyList<Integer> ll2 = new LazyList<Integer>(2,
-         *     new Supplier<LazyList<Integer>>() {
-         *         @Override
-         *         public LazyList<Integer> get() {
-         *             return ll3;
-         *         }
-         *     });
-         * LazyList<Integer> ll1 = new LazyList<Integer>(1,
-         *     new Supplier<LazyList<Integer>>() {
-         *         @Override
-         *         public LazyList<Integer> get() {
-         *             return ll2;
-         *         }
-         *     });
-         */
-
-        /**
-         * Case 2:
-         * Further simplify
-         */
-        LazyList<Integer> ll1 = new LazyList<Integer>(1,
-                LazyList.freeze(new LazyList<Integer>(2,
-                        LazyList.freeze(LazyList.makeEmpty())
-                )));
-
-        /**
-         * Case 3:
          * LazyList<Integer> ll1 = new LazyList<Integer>(1,
          *         new Supplier<LazyList<Integer>>() {
          *             @Override
@@ -56,20 +27,25 @@ public class LLTest {
          */
 
         /**
-         * Case 1 = Case 2 ≠ Case 3
-         *
-         * In case 1 and case 2, ll1, ll2 and ll3 objects will be created fist, but the
-         * time-consuming operation in these objects will not be evaluated before
-         * the tail() is called.
-         *
-         * In case 3, only ll1 object will be created fist, ll2 and ll3 will be created
+         * Further simplify
+         */
+        // Step 1:
+        LazyList<Integer> ll1 = new LazyList<Integer>(1,
+                // Step 6:
+                () -> new LazyList<Integer>(2, LazyList::makeEmpty));
+
+        /**
+         * Only ll1 object will be created fist, ll2 and ll3 will be created
          * when the tail() is called.
          */
+        // Step 2:
         System.out.println("ll1: " + ll1);
+        // Step 3:
         System.out.println("ll1.head(): " + ll1.head());
+        // Step 4:
         System.out.println("ll2 will not be evaluated before the l1.tail() is called");
+        // Step 5:
         System.out.println("ll1.tail(): " + ll1.tail());
-        System.out.println("ll1.tail().tail(): " + ll1.tail().tail());
     }
 
     public static void printExample() {
@@ -116,22 +92,20 @@ public class LLTest {
 
 /* Oputput */
 // initExample
-ll1: head: 1, tail: thunk! nus.cs2030.lazyevaluation.LazyList$$Lambda$16/0x0000000800b95040@7cc355be
+ll1: head: 1, tail: thunk! nus.cs2030.lazyevaluation.LLTest$$Lambda$16/0x0000000800b95040@7cc355be
 ll1.head(): 1
 ll2 will not be evaluated before the l1.tail() is called
-ll1.tail(): head: 2, tail: thunk! nus.cs2030.lazyevaluation.LazyList$$Lambda$16/0x0000000800b95040@27bc2616
-ll1.tail().tail(): **empty**
+ll1.tail(): head: 2, tail: thunk! nus.cs2030.lazyevaluation.LLTest$$Lambda$21/0x0000000800b96840@3941a79c
 
 // printExample
-(* 1 (0), 2 (522), 3 (1023), 4 (1536), *)
+(* 1 print executing (0), 2 print executing (509), 3 print executing (1012), 4 print executing (1516), *)
 
 // mapExample
-mapping is executing at 0
-mapping is executing at 517
-mapping is executing at 1033
-mapping is executing at 1535
-mapping is executing at 2050
-(* 1 (2050), 4 (2570), 9 (3072), 16 (3576), *)
+intRange executing (0) mapping executing (5) (* 1 print executing (6), 
+intRange executing (1037) mapping executing (1037) 4 print executing (1037), 
+intRange executing (2064) mapping executing (2064) 9 print executing (2064), 
+intRange executing (3090) mapping executing (3090) 16 print executing (3090), 
+intRange executing (4105) mapping executing (4105) *)
 
 // filterExample
 filter is executing at 0
