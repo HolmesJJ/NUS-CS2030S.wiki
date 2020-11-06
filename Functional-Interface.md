@@ -16,8 +16,10 @@ JAVA is object-oriented, but for the convenience of writing, it needs to "pass" 
 | `Function<T, R>` | `R apply(T t)` | `T` | `R` | Accept 1 parameter, return 1 result |
 | `Predicate<T>` | `boolean test(T t)` | `T` | boolean | Accepts 1 parameter, returns 1 boolean result |
 | `Supplier<T>` | `T get()` | None | `T` | No parameter, return 1 result |
+| `UnaryOperator<T> extends Function<T, T>` | `R apply(T t)` | `T` | `T` | Accept 1 parameter, return 1 result, parameters and result have the same type |
 | `BiFunction<T, U, R>` | `R apply(T t, U u)` | `T, U` | `R` | Accepts 2 parameters, returns 1 result |
-| `BinaryOperator<T> extends BiFunction<T,T,T>` | `R apply(T t1, T t2)` | `T, T` | `T` | Accepts 2 parameters, returns 1 result, parameters and result have the same type |
+| `BinaryOperator<T> extends BiFunction<T ,T, T>` | `R apply(T t1, T t2)` | `T, T` | `T` | Accepts 2 parameters, returns 1 result, parameters and result have the same type |
+
 
 ## Consumer
 ```
@@ -312,6 +314,20 @@ public static void functionExample1() {
 4
 a
 ```
+
+## UnaryOperator
+```
+/* UnaryOperator source code */
+@FunctionalInterface
+public interface UnaryOperator<T> extends Function<T, T> {
+
+    static <T> UnaryOperator<T> identity() {
+        return t -> t;
+    }
+}
+```
+
+To define a BiFunction object, the traditional way is as follows:
 
 ## BiFunction
 ```
