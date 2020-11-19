@@ -60,7 +60,7 @@
 
 <details>
 <summary><strong>Recitation 9</strong></summary>
-
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Lazy-Evaluation-for-BinaryTree">Lazy Evaluation for BinaryTree</a>
 </details>
 
 <details>
