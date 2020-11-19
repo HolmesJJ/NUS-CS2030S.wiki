@@ -203,14 +203,13 @@ public class BinaryTree<T extends Comparable<T>> {
      * Return the max value.
      */
     private T eagerMax() {
-        if (this.isEmpty())
+        if (this.isEmpty()) {
             return null;
-
-        else if (this.rightTree().isEmpty())
+        } else if (this.rightTree().isEmpty()) {
             return this.value();
-
-        else
+        } else {
             return this.rightTree().eagerMax();
+        }
     }
 
     /**
