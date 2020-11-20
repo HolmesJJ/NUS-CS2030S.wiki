@@ -15,8 +15,8 @@ System.out.println("CompletableFuture Start");
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | Process the result from CompletableFuture and return |
-| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | Get the result of from CompletableFuture but it will not be procesed <br/> Often used as the last callback function at the end of the call chain |
-| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | Do not get the result of from CompletableFuture <br/> Often used as the last callback function at the end of the call chain |
+| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | Get the result from CompletableFuture but it will not be procesed <br/> Often used as the last callback function at the end of the call chain |
+| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | Do not get the result from CompletableFuture <br/> Often used as the last callback function at the end of the call chain |
 
 ### thenApply
 ```
