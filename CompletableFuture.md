@@ -14,7 +14,9 @@ System.out.println("CompletableFuture Start");
 ## Callback on CompletableFuture
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | Process the result of CompletableFuture |
+| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | Process the result from CompletableFuture and return |
+| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | Get the result of from CompletableFuture but it will not be procesed |
+| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | Do not get the result of from CompletableFuture |
 
 ### thenApply
 ```
@@ -37,7 +39,7 @@ CompletableFuture<String> cf2 = cf1.thenApply(x -> {
     } catch (InterruptedException e) {
         e.fillInStackTrace();
     }
-System.out.println(x + " World");
+    System.out.println(x + " World");
     return x + " World";
 });
 
@@ -62,3 +64,25 @@ try {
 }
 System.out.println("CompletableFuture End");
 ```
+
+```
+// Attach a callback to cf1 using thenAccept()
+cf1.thenAccept(x -> {
+    try {
+        Thread.sleep(1000);
+    } catch (InterruptedException e) {
+        e.fillInStackTrace();
+    }
+    System.out.println(x + "!");
+});
+System.out.println("CompletableFuture End");
+
+// Do not end the main thread immediately,
+// otherwise the thread pool used by CompletableFuture
+// by default will be closed immediately
+try {
+    Thread.sleep(5000);
+} catch (InterruptedException e) {
+    e.fillInStackTrace();
+}
+System.out.println("Main Thread End");
