@@ -110,7 +110,7 @@ public static void main(String[] args) {
     });
 
     // Attach a callback to cf1 using thenAccept()
-    CompletableFuture<Void> cf2 =  cf1.thenAccept(x -> {
+    CompletableFuture<Void> cf2 = cf1.thenAccept(x -> {
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -168,7 +168,7 @@ public static void main(String[] args) {
     });
 
     // Attach a callback to cf1 using thenRun()
-    CompletableFuture<Void> cf2 =  cf1.thenRun(() -> {
+    CompletableFuture<Void> cf2 = cf1.thenRun(() -> {
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -207,4 +207,6 @@ Done!
 CompletableFuture End
 Main Thread End
 ```
+
+## Composition of two CompletableFutures
 
