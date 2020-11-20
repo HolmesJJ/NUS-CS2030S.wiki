@@ -20,69 +20,191 @@ System.out.println("CompletableFuture Start");
 
 ### thenApply
 ```
-System.out.println("CompletableFuture Start");
-// Create a CompletableFuture
-CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
-    try {
-        Thread.sleep(1000);
-    } catch (InterruptedException e) {
-        e.fillInStackTrace();
-    }
-    System.out.println("Hello");
-    return "Hello";
-});
+public static void main(String[] args) throws InterruptedException {
 
-// Attach a callback to cf1 using thenApply()
-CompletableFuture<String> cf2 = cf1.thenApply(x -> {
-    try {
-        Thread.sleep(1000);
-    } catch (InterruptedException e) {
-        e.fillInStackTrace();
-    }
-    System.out.println(x + " World");
-    return x + " World";
-});
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
 
-// Attach a callback to cf2 using thenApply()
-CompletableFuture<String> cf3 = cf2.thenApply(x -> {
-    try {
-        Thread.sleep(1000);
-    } catch (InterruptedException e) {
-        e.fillInStackTrace();
-    }
-    System.out.println(x + "!");
-    return x + "!";
-});
+    // Attach a callback to cf1 using thenApply()
+    CompletableFuture<String> cf2 = cf1.thenApply(x -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println(x + " World");
+        return x + " World";
+    });
 
-// cf3.get() will block the main thread until cf3 is completed
-try {
-    String result = cf3.get();
-    Thread.sleep(1000);
-    System.out.println("\"" + result + "\"");
-} catch (ExecutionException | InterruptedException e) {
-    e.fillInStackTrace();
+    // Attach a callback to cf2 using thenApply()
+    CompletableFuture<String> cf3 = cf2.thenApply(x -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println(x + "!");
+        return x + "!";
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
 }
-System.out.println("CompletableFuture End");
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello World
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello World!
+CompletableFuture End
+Main Thread End
 ```
 
+### thenAccept
 ```
-// Attach a callback to cf1 using thenAccept()
-cf1.thenAccept(x -> {
-    try {
-        Thread.sleep(1000);
-    } catch (InterruptedException e) {
-        e.fillInStackTrace();
-    }
-    System.out.println(x + "!");
-});
-System.out.println("CompletableFuture End");
+public static void main(String[] args) {
 
-// Do not end the main thread immediately,
-// otherwise the thread pool used by CompletableFuture
-// by default will be closed immediately
-try {
-    Thread.sleep(5000);
-} catch (InterruptedException e) {
-    e.fillInStackTrace();
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Attach a callback to cf1 using thenAccept()
+    CompletableFuture<Void> cf2 =  cf1.thenAccept(x -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println(x + "!");
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf2.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
 }
-System.out.println("Main Thread End");
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello!
+CompletableFuture End
+Main Thread End
+```
+
+### thenRun
+```
+public static void main(String[] args) {
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Attach a callback to cf1 using thenRun()
+    CompletableFuture<Void> cf2 =  cf1.thenRun(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Done!");
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf2.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Hello
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread...
+Done!
+CompletableFuture End
+Main Thread End
+```
+
