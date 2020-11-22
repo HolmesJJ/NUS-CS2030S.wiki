@@ -208,7 +208,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-## Composition of two CompletableFutures
+## Combination & Composition of two CompletableFutures
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | Process the result from CompletableFuture with another CompletableFuture and return |
@@ -363,3 +363,86 @@ Note:
 * CompletionStage is an interface implemented by CompletableFuture.
 * **thenApply()** converts the type in the CompletableFuture, like `T` to `U`, which is the same CompletableFuture.
 * **thenCompose()** is used to connect two CompletableFutures to generate a new CompletableFuture.
+
+## Combination & Composition of multiple CompletableFutures
+
+### allOf()
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    CompletableFuture<String> cf3 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("!");
+        return "!";
+    });
+
+    CompletableFuture<Void> allCFs = CompletableFuture.allOf(cf1, cf2, cf3);
+    CompletableFuture<String> result = allCFs.thenApply(x -> {
+        try {
+            System.out.println(cf1.get() + " " + cf2.get() + cf3.get());
+            return cf1.get() + " " + cf2.get() + cf3.get();
+        } catch (InterruptedException | ExecutionException e) {
+            e.printStackTrace();
+        }
+        return "";
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!result.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (5)
+Hello
+CompletableFuture Processing in other thread... (1023)
+World
+CompletableFuture Processing in other thread... (2038)
+!
+Hello World!
+CompletableFuture End
+Main Thread End
+```
