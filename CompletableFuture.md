@@ -18,7 +18,7 @@ System.out.println("CompletableFuture Start");
 | `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br/> 2. Often used as the last callback function at the end of the call chain |
 | `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br/> 2. Often used as the last callback function at the end of the call chain |
 
-### thenApply
+### thenApply()
 ```
 public static void main(String[] args) throws InterruptedException {
 
@@ -92,7 +92,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### thenAccept
+### thenAccept()
 ```
 public static void main(String[] args) {
 
@@ -150,7 +150,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### thenRun
+### thenRun()
 ```
 public static void main(String[] args) {
 
@@ -209,4 +209,16 @@ Main Thread End
 ```
 
 ## Composition of two CompletableFutures
+| Method | Parameter Type | Return Type | Description |
+| :----: | :----: | :----: | :----: |
+| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
 
+### thenApply() VS thenCompose() (Ignore super and extand)
+| Method | Function Input | Function Output | Return | Description |
+| :----: | :----: | :----: | :----: |
+| `thenApply()` | `? super T` | `? extends U` | `CompletableFuture<U>` | It is equivalent to the **map()** |
+| `thenCompose()` | `? super T` | `? extends CompletionStage<U>` | `CompletableFuture<U>` | It is equivalent to the **flatMap()** |
+Note: 
+* CompletionStage is an interface implemented by CompletableFuture.
+* **thenApply()** converts the type in the CompletableFuture, like `T` to `U`, which is the same CompletableFuture.
+* **thenCompose()** is used to connect two CompletableFutures to generate a new CompletableFuture.
