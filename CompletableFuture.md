@@ -213,6 +213,73 @@ Main Thread End
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | |
 
+### thenCompose()
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Attach a callback to cf1 using thenCompose()
+    CompletableFuture<String> cf2 = cf1.thenCompose(new Function<String, CompletionStage<String>>() {
+        @Override
+        public CompletionStage<String> apply(String x) {
+            return CompletableFuture.supplyAsync(() -> {
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException e) {
+                    e.fillInStackTrace();
+                }
+                System.out.println(x + " World");
+                return x + " World";
+            });
+        }
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf2.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... （" + (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... （6)
+CompletableFuture Processing in other thread... （1031)
+CompletableFuture Processing in other thread... （2046)
+Hello
+CompletableFuture Processing in other thread... （3059)
+CompletableFuture Processing in other thread... （4059)
+CompletableFuture Processing in other thread... （5071)
+Hello World
+CompletableFuture End
+Main Thread End
+```
+
+### thenCompose()
 
 ### thenApply() VS thenCompose() (Ignore super and extand)
 | Method | Function Input | Function Output | Return | Description |
