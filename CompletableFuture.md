@@ -280,7 +280,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### thenCompose()
+### thenCombine()
 ```
 public static void main(String[] args) {
 
@@ -353,7 +353,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### thenApply() VS thenCompose() (Ignore super and extand)
+### thenApply() VS thenCompose()
 | Method | Function Input | Function Output | Return | Description |
 | :----: | :----: | :----: | :----: | :----: |
 | `thenApply()` | `? super T` | `? extends U` | `CompletableFuture<U>` | It is equivalent to the **map()** |
