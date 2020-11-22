@@ -24,6 +24,7 @@ public static void main(String[] args) throws InterruptedException {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
+
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
@@ -98,6 +99,7 @@ public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
+
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
@@ -156,6 +158,7 @@ public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
+
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
@@ -223,6 +226,7 @@ public static void main(String[] args) {
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(3000);
@@ -289,6 +293,7 @@ public static void main(String[] args) {
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(3000);
@@ -299,6 +304,7 @@ public static void main(String[] args) {
         return "Hello";
     });
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(3000);
@@ -375,6 +381,7 @@ public static void main(String[] args) {
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(1000);
@@ -385,6 +392,7 @@ public static void main(String[] args) {
         return "Hello";
     });
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(2000);
@@ -395,6 +403,7 @@ public static void main(String[] args) {
         return "World";
     });
 
+    // Create a CompletableFuture
     CompletableFuture<String> cf3 = CompletableFuture.supplyAsync(() -> {
         try {
             Thread.sleep(3000);
@@ -443,6 +452,187 @@ World
 CompletableFuture Processing in other thread... (2038)
 !
 Hello World!
+CompletableFuture End
+Main Thread End
+```
+
+### anyOf()
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf3 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("!");
+        return "!";
+    });
+
+    CompletableFuture<Object> anyOfCF = CompletableFuture.anyOf(cf1, cf2, cf3);
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!anyOfCF.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (4)
+Hello
+CompletableFuture End
+Main Thread End
+```
+
+## CompletableFuture Exception Handling
+
+### exceptionally()
+```
+public static void main(String[] args) throws InterruptedException {
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("Hello");
+        return "Hello";
+    }).thenApply(x -> {
+        for(int i = 0; i < x.length(); i++) {
+            char c = x.charAt(i);
+            if (!Character.isUpperCase(c)) {
+                throw new IllegalArgumentException("HELLO must be uppercase");
+            }
+        }
+        System.out.println(x + " World");
+        return x + " World";
+    }).thenApply(x -> {
+        System.out.println(x + "!");
+        return x + "!";
+    }).exceptionally(ex -> {
+        System.out.println("Oops! " + ex.getMessage());
+        return "Unknown!";
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf1.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+Hello
+Oops! java.lang.IllegalArgumentException: HELLO must be uppercase
+CompletableFuture End
+Main Thread End
+```
+
+### handle()
+```
+public static void main(String[] args) throws InterruptedException {
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("Hello");
+        return "Hello";
+    }).thenApply(x -> {
+        for(int i = 0; i < x.length(); i++) {
+            char c = x.charAt(i);
+            if (!Character.isUpperCase(c)) {
+                throw new IllegalArgumentException("HELLO must be uppercase");
+            }
+        }
+        System.out.println(x + " World");
+        return x + " World";
+    }).thenApply(x -> {
+        System.out.println(x + "!");
+        return x + "!";
+    }).handle((res, ex) -> {
+        if(ex != null) {
+            System.out.println("Oops! " + ex.getMessage());
+            return "Unknown!";
+        }
+        return res;
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf1.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+Hello
+Oops! java.lang.IllegalArgumentException: HELLO must be uppercase
 CompletableFuture End
 Main Thread End
 ```
