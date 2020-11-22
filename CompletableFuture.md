@@ -211,13 +211,15 @@ Main Thread End
 ## Composition of two CompletableFutures
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
+| `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
+
 
 ### thenApply() VS thenCompose() (Ignore super and extand)
 | Method | Function Input | Function Output | Return | Description |
 | :----: | :----: | :----: | :----: |
 | `thenApply()` | `? super T` | `? extends U` | `CompletableFuture<U>` | It is equivalent to the **map()** |
 | `thenCompose()` | `? super T` | `? extends CompletionStage<U>` | `CompletableFuture<U>` | It is equivalent to the **flatMap()** |
+
 Note: 
 * CompletionStage is an interface implemented by CompletableFuture.
 * **thenApply()** converts the type in the CompletableFuture, like `T` to `U`, which is the same CompletableFuture.
