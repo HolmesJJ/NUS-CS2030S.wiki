@@ -1,14 +1,22 @@
+# Definition
+Asynchrony is to implement a method that allows the operation to continue without waiting for the return value of the called method.
+
 ## Create CompletableFuture
 
 ```
-System.out.println("CompletableFuture Start");
-        CompletableFuture<String> completableFuture = new CompletableFuture<String>();
-        try {
-            String result = completableFuture.get();
-        } catch (ExecutionException | InterruptedException e) {
-            e.fillInStackTrace();
-        }
-        System.out.println("CompletableFuture Done");
+public static void main(String[] args) {
+    System.out.println("CompletableFuture Start");
+    CompletableFuture<String> completableFuture = new CompletableFuture<String>();
+    // The get() method will block until the CompletableFuture completes. 
+    // Therefore, completableFuture.get() will be blocked forever because 
+    // the CompletableFuture will never complete.
+    try {
+        String result = completableFuture.get();
+    } catch (ExecutionException | InterruptedException e) {
+        e.fillInStackTrace();
+    }
+    System.out.println("CompletableFuture Done");
+}
 ```
 
 ## Callback on CompletableFuture
@@ -20,7 +28,7 @@ System.out.println("CompletableFuture Start");
 
 ### thenApply()
 ```
-public static void main(String[] args) throws InterruptedException {
+public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
