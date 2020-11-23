@@ -1040,7 +1040,7 @@ Note: If an error occurs in supplyAsync(), thenApply() after the method chains w
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `CompletableFuture<T> exceptionally(Function<Throwable, ? extends T> fn)` | `Function<Throwable, ? extends T> fn` | `CompletableFuture<T>` | 1. It will be called when an exception occurs |
-| `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br /> 2. If an exception occurs, the `res` will be null, otherwise, the `ex` will be null |
+| `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br /> 2. If an exception occurs, the `result` will be null, otherwise, the `exception` will be null |
 
 ### exceptionally()
 
@@ -1120,12 +1120,12 @@ public static void main(String[] args) {
     }).thenApply(x -> {
         System.out.println(x + "!");
         return x + "!";
-    }).handle((res, ex) -> {
-        if(ex != null) {
-            System.out.println("Oops! " + ex.getMessage());
+    }).handle((result, exception) -> {
+        if(exception != null) {
+            System.out.println("Oops! " + exception.getMessage());
             return "Unknown!";
         }
-        return res;
+        return result;
     });
 
     // Busy waiting
