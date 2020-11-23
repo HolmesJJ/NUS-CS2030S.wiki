@@ -14,7 +14,7 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     CompletableFuture<Integer> cf = calculate(Integer::sum, 1, 2);;
 
@@ -24,7 +24,7 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!cf.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread... (" +
+            System.out.println("Processing in asynchronous thread... (" +
                     (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -38,7 +38,6 @@ public static void main(String[] args) {
         e.fillInStackTrace();
     }
 
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
@@ -51,6 +50,8 @@ public static CompletableFuture<Integer> calculate(
     // The CompletableFuture will not stop and this thread will be
     // blocked until the CompletableFuture completes.
     new Thread(() -> {
+        System.out.println("Asynchronous Thread Start");
+        System.out.println("Asynchronous Thread Id : " + Thread.currentThread());
 
         int result = fn.apply(value1, value2);
         try {
@@ -62,6 +63,9 @@ public static CompletableFuture<Integer> calculate(
         // At here, you can call cf.complete() to complete the
         // CompletableFuture after the calculation is done.
         cf.complete(result);
+
+        System.out.println("Hello World");
+        System.out.println("Asynchronous Thread End");
     }).start();
 
     return cf;
@@ -69,12 +73,15 @@ public static CompletableFuture<Integer> calculate(
 
 /* Output */
 Main Thread Start
-CompletableFuture Start
-CompletableFuture Processing in other thread... (5)
-CompletableFuture Processing in other thread... (1026)
-CompletableFuture Processing in other thread... (2028)
+Main Thread Id : Thread[main,5,main]
+Asynchronous Thread Start
+Asynchronous Thread Id : Thread[Thread-0,5,main]
+Processing in asynchronous thread... (22)
+Processing in asynchronous thread... (1031)
+Processing in asynchronous thread... (2031)
+Hello World
+Asynchronous Thread End
 3
-CompletableFuture End
 Main Thread End
 ```
 
