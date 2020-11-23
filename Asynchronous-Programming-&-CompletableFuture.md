@@ -372,7 +372,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-## Combination & Composition of two CompletableFutures
+## Process two CompletableFutures
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
@@ -523,7 +523,83 @@ CompletableFuture End
 Main Thread End
 ```
 
+### thenAcceptBoth()
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Note: cf1 and cf2 are processing at the same time
+    CompletableFuture<Void> cf3 = cf1.thenAcceptBoth(cf2, (x1, x2) -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println(x1 + " " + x2);
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (5)
+Hello
+CompletableFuture Processing in other thread... (1026)
+World
+CompletableFuture Processing in other thread... (2028)
+CompletableFuture Processing in other thread... (3042)
+CompletableFuture Processing in other thread... (4052)
+CompletableFuture Processing in other thread... (5055)
+Hello World
+CompletableFuture End
+Main Thread End
+```
+
 ### thenApply() VS thenCompose()
+
 | Method | Function Input | Function Output | Return | Description |
 | :----: | :----: | :----: | :----: | :----: |
 | `thenApply()` | `? super T` | `? extends U` | `CompletableFuture<U>` | It is equivalent to the **map()** |
@@ -534,7 +610,7 @@ Note:
 * **thenApply()** converts the type in the CompletableFuture, like `T` to `U`, which is the same CompletableFuture.
 * **thenCompose()** is used to connect two CompletableFutures to generate a new CompletableFuture.
 
-## Combination & Composition of multiple CompletableFutures
+## Process multiple CompletableFutures
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
@@ -542,6 +618,7 @@ Note:
 | `CompletableFuture<Object> anyOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Object>` | Get the results from any of CompletableFuture but it will not be procesed |
 
 ### allOf()
+
 ```
 public static void main(String[] args) {
 
@@ -626,6 +703,7 @@ Main Thread End
 ```
 
 ### anyOf()
+
 ```
 public static void main(String[] args) {
 
@@ -705,6 +783,7 @@ Note: If an error occurs in supplyAsync(), thenApply() after the method chains w
 | `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br /> 2. If an exception occurs, the `res` will be null, otherwise, the `ex` will be null |
 
 ### exceptionally()
+
 ```
 public static void main(String[] args) {
 
@@ -758,6 +837,7 @@ Main Thread End
 ```
 
 ### handle()
+
 ```
 public static void main(String[] args) {
 
