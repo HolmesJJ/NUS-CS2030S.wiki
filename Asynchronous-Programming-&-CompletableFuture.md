@@ -24,12 +24,36 @@ public static void main(String[] args) {
      * manually.
      */
     try {
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.fillInStackTrace();
-        }
         cf.complete("CF is completed");
+        System.out.println(cf.get());
+    } catch (ExecutionException | InterruptedException e) {
+        e.fillInStackTrace();
+    }
+
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CF is completed
+CompletableFuture End
+Main Thread End
+```
+
+### completedFuture()
+Simply create a completed CompletableFuture with the given value
+
+```
+public static void main(String[] args) {
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    CompletableFuture<String> cf = CompletableFuture.completedFuture("CF is completed");
+
+    try {
         System.out.println(cf.get());
     } catch (ExecutionException | InterruptedException e) {
         e.fillInStackTrace();
