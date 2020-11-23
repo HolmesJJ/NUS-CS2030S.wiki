@@ -7,24 +7,35 @@ Asynchrony is to run a task that allows the program to continue without waiting 
 
 ## Create CompletableFuture
 
-### Simple Example
+### new CompletableFuture()
+
 Simply create a CompletableFuture using a parameterless constructor:
 
 ```
 public static void main(String[] args) {
 
+    final long START_TIME = System.currentTimeMillis();
+
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
 
-    CompletableFuture<String> cf = new CompletableFuture<String>();
-    /**
-     * The cf.get() method will be blocked until the CompletableFuture completes.
-     * You have to wait for the CompletableFuture to complete, or
-     * at here, you can call cf.complete() to complete the CompletableFuture
-     * manually.
-     */
+    CompletableFuture<Integer> cf = calculate(Integer::sum, 1, 2);;
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+
     try {
-        cf.complete("CF is completed");
         System.out.println(cf.get());
     } catch (ExecutionException | InterruptedException e) {
         e.fillInStackTrace();
@@ -34,15 +45,44 @@ public static void main(String[] args) {
     System.out.println("Main Thread End");
 }
 
+public static CompletableFuture<Integer> calculate(
+        BiFunction<Integer, Integer, Integer> fn, int value1, int value2) {
+
+    // This is a parameterless constructor
+    CompletableFuture<Integer> cf = new CompletableFuture<Integer>();
+
+    // The CompletableFuture will not stop and this thread will be
+    // blocked until the CompletableFuture completes.
+    new Thread(() -> {
+
+        int result = fn.apply(value1, value2);
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+
+        // At here, you can call cf.complete() to complete the
+        // CompletableFuture after the calculation is done.
+        cf.complete(result);
+    }).start();
+
+    return cf;
+}
+
 /* Output */
 Main Thread Start
 CompletableFuture Start
-CF is completed
+CompletableFuture Processing in other thread... (5)
+CompletableFuture Processing in other thread... (1026)
+CompletableFuture Processing in other thread... (2028)
+3
 CompletableFuture End
 Main Thread End
 ```
 
 ### completedFuture()
+
 Simply create a completed CompletableFuture with the given value
 
 ```
