@@ -1,5 +1,5 @@
 # Definition
-Asynchrony is to implement a method that allows the operation to continue without waiting for the return value of the called method.
+Asynchrony is to run a task that allows the program to continue without waiting for the evaluation completion of this task.
 
 ## Create CompletableFuture
 
@@ -92,8 +92,8 @@ public static void main(String[] args) {
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
-| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br/> 2. Often used as the last callback function at the end of the call chain |
-| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br/> 2. Often used as the last callback function at the end of the call chain |
+| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br/> 2. Often used as the last callback function at the end of the method chains |
+| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br/> 2. Often used as the last callback function at the end of the method chains |
 
 ### thenApply()
 ```
