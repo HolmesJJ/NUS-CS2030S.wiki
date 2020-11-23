@@ -566,11 +566,6 @@ public static void main(String[] args) {
 
     // Note: cf1 and cf2 are processing at the same time
     CompletableFuture<Void> cf3 = cf1.thenAcceptBoth(cf2, (x1, x2) -> {
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.fillInStackTrace();
-        }
         System.out.println(x1 + " " + x2);
     });
 
@@ -596,12 +591,8 @@ Main Thread Start
 CompletableFuture Start
 CompletableFuture Processing in other thread... (5)
 Hello
-CompletableFuture Processing in other thread... (1026)
+CompletableFuture Processing in other thread... (1031)
 World
-CompletableFuture Processing in other thread... (2028)
-CompletableFuture Processing in other thread... (3042)
-CompletableFuture Processing in other thread... (4052)
-CompletableFuture Processing in other thread... (5055)
 Hello World
 CompletableFuture End
 Main Thread End
