@@ -32,12 +32,6 @@ public static void main(String[] args) {
         }
     }
 
-    try {
-        System.out.println(cf.get());
-    } catch (ExecutionException | InterruptedException e) {
-        e.fillInStackTrace();
-    }
-
     System.out.println("Main Thread End");
 }
 
@@ -81,7 +75,6 @@ Processing in asynchronous thread... (1031)
 Processing in asynchronous thread... (2031)
 Hello World
 Asynchronous Thread End
-3
 Main Thread End
 ```
 
