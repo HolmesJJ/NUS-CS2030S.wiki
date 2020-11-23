@@ -89,6 +89,7 @@ public static void main(String[] args) {
 
 
 ## Callback on CompletableFuture
+
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
@@ -96,6 +97,7 @@ public static void main(String[] args) {
 | `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br/> 2. Often used as the last callback function at the end of the method chains |
 
 ### thenApply()
+
 ```
 public static void main(String[] args) {
 
@@ -174,6 +176,7 @@ Main Thread End
 ```
 
 ### thenAccept()
+
 ```
 public static void main(String[] args) {
 
@@ -236,6 +239,7 @@ Main Thread End
 ```
 
 ### thenRun()
+
 ```
 public static void main(String[] args) {
 
@@ -298,12 +302,14 @@ Main Thread End
 ```
 
 ## Combination & Composition of two CompletableFutures
+
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | Process the result from CompletableFuture with another CompletableFuture and return |
-| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | Process the results from two CompletableFutures and return |
+| `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture with another CompletableFuture and return |
+| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | 1. Process the results from two CompletableFutures and return <br/> 2. thenCombine() will be called only when both CompletableFutures are completed |
 
 ### thenCompose()
+
 ```
 public static void main(String[] args) {
 
@@ -371,6 +377,7 @@ Main Thread End
 ```
 
 ### thenCombine()
+
 ```
 public static void main(String[] args) {
 
@@ -382,7 +389,7 @@ public static void main(String[] args) {
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
         try {
-            Thread.sleep(3000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
@@ -393,7 +400,7 @@ public static void main(String[] args) {
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
         try {
-            Thread.sleep(3000);
+            Thread.sleep(2000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
@@ -432,14 +439,14 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 CompletableFuture Start
-CompletableFuture Processing in other thread... (5)
-CompletableFuture Processing in other thread... (1022)
-CompletableFuture Processing in other thread... (2031)
+CompletableFuture Processing in other thread... (4)
 Hello
+CompletableFuture Processing in other thread... (1026)
 World
-CompletableFuture Processing in other thread... (3031)
-CompletableFuture Processing in other thread... (4046)
-CompletableFuture Processing in other thread... (5060)
+CompletableFuture Processing in other thread... (2032)
+CompletableFuture Processing in other thread... (3035)
+CompletableFuture Processing in other thread... (4048)
+CompletableFuture Processing in other thread... (5057)
 Hello World
 CompletableFuture End
 Main Thread End
@@ -457,6 +464,11 @@ Note:
 * **thenCompose()** is used to connect two CompletableFutures to generate a new CompletableFuture.
 
 ## Combination & Composition of multiple CompletableFutures
+
+| Method | Parameter Type | Return Type | Description |
+| :----: | :----: | :----: | :----: |
+| `CompletableFuture<Void> allOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Void>` | allOf() will be called only when all cfs are completed |
+| `CompletableFuture<Object> anyOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Object>` | Get the results from any of CompletableFuture but it will not be procesed |
 
 ### allOf()
 ```
@@ -613,6 +625,13 @@ Main Thread End
 ```
 
 ## CompletableFuture Exception Handling
+
+Note: If an error occurs in supplyAsync(), thenApply() after the method chains will not be called and an exception will be thrown. If an error occurs in the first thenApply(), the second and third thenApply() after the method chains will not be called and an exception will be thrown.
+
+| Method | Parameter Type | Return Type | Description |
+| :----: | :----: | :----: | :----: |
+| `CompletableFuture<T> exceptionally(Function<Throwable, ? extends T> fn)` | `Function<Throwable, ? extends T> fn` | `CompletableFuture<T>` | 1. It will be called when an exception occurs |
+| `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br/> 2. If an exception occurs, the `res` will be null, otherwise, the `ex` will be null |
 
 ### exceptionally()
 ```
