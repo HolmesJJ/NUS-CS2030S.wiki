@@ -15,7 +15,8 @@ public static void main(String[] args) {
     CompletableFuture<String> cf = new CompletableFuture<String>();
     /**
      * The cf.get() method will be blocked until the CompletableFuture completes.
-     * At here, you can call cf.complete() to complete the CompletableFuture
+     * You have to wait for the CompletableFuture to complete, or
+     * at here, you can call cf.complete() to complete the CompletableFuture
      * manually.
      */
     try {
