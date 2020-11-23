@@ -99,6 +99,8 @@ public static void main(String[] args) {
 ```
 public static void main(String[] args) {
 
+    final long START_TIME = System.currentTimeMillis();
+
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
 
@@ -141,7 +143,8 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!cf3.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread...");
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
@@ -154,17 +157,17 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 CompletableFuture Start
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (4)
+CompletableFuture Processing in other thread... (1030)
+CompletableFuture Processing in other thread... (2033)
 Hello
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (3037)
+CompletableFuture Processing in other thread... (4052)
+CompletableFuture Processing in other thread... (5057)
 Hello World
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (6066)
+CompletableFuture Processing in other thread... (7081)
+CompletableFuture Processing in other thread... (8094)
 Hello World!
 CompletableFuture End
 Main Thread End
@@ -173,6 +176,8 @@ Main Thread End
 ### thenAccept()
 ```
 public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
@@ -204,7 +209,8 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!cf2.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread...");
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
@@ -217,13 +223,13 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 CompletableFuture Start
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (4)
+CompletableFuture Processing in other thread... (1016)
+CompletableFuture Processing in other thread... (2023)
 Hello
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (3027)
+CompletableFuture Processing in other thread... (4029)
+CompletableFuture Processing in other thread... (5042)
 Hello!
 CompletableFuture End
 Main Thread End
@@ -232,6 +238,8 @@ Main Thread End
 ### thenRun()
 ```
 public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
@@ -263,7 +271,8 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!cf2.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread...");
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
@@ -276,13 +285,13 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 CompletableFuture Start
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (4)
+CompletableFuture Processing in other thread... (1019)
+CompletableFuture Processing in other thread... (2023)
 Hello
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
-CompletableFuture Processing in other thread...
+CompletableFuture Processing in other thread... (3032)
+CompletableFuture Processing in other thread... (4036)
+CompletableFuture Processing in other thread... (5042)
 Done!
 CompletableFuture End
 Main Thread End
