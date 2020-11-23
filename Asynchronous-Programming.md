@@ -40,7 +40,7 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (t.isAlive()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread... (" +
+            System.out.println("Processing in asynchronous thread... (" +
                     (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -56,9 +56,9 @@ Main Thread Start
 Main Thread Id : Thread[main,5,main]
 Asynchronous Thread Start
 Asynchronous Thread Id : Thread[Thread-0,5,main]
-CompletableFuture Processing in other thread... (22)
-CompletableFuture Processing in other thread... (1038)
-CompletableFuture Processing in other thread... (2041)
+Processing in asynchronous thread... (22)
+Processing in asynchronous thread... (1038)
+Processing in asynchronous thread... (2041)
 Hello World
 Asynchronous Thread End
 Main Thread End
@@ -97,7 +97,7 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!f.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread... (" +
+            System.out.println("Processing in asynchronous thread... (" +
                     (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -113,9 +113,9 @@ Main Thread Start
 Main Thread Id : Thread[main,5,main]
 Asynchronous Thread Start
 Asynchronous Thread Id : Thread[pool-1-thread-1,5,main]
-CompletableFuture Processing in other thread... (26)
-CompletableFuture Processing in other thread... (1040)
-CompletableFuture Processing in other thread... (2041)
+Processing in asynchronous thread... (26)
+Processing in asynchronous thread... (1040)
+Processing in asynchronous thread... (2041)
 Hello World
 Asynchronous Thread End
 Main Thread End
