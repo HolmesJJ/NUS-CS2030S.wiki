@@ -74,6 +74,11 @@
 </details>
 
 <details>
+<summary><strong>Recitation 11</strong></summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Simple-Usage-of-CompletableFuture">Simple Usage of CompletableFuture</a>
+</details>
+
+<details>
 <summary><strong>Lecture 13 </strong> </summary>
 
 </details>
