@@ -5,6 +5,7 @@ Four ways to implement asynchronous programming
 * Runnable
 * Callable
 * Thread
+* CompletableFuture
 
 ### Runnable
 ```
@@ -121,4 +122,129 @@ Main Thread End
 ```
 
 ### Thread
+Here is a simple example to implement a Thread
+
+#### Async.java
 ```
+public class Async<T> {
+
+    // doThis asynchronously executes the passed parameters
+    // -> thenDoThis handles the execution result
+    // -> join returns the final result
+    
+    // Return Result
+    private T value;
+    // Callback Interface
+    private Function<T, T> listener;
+    // Asynchronous Thread
+    Thread thread;
+
+    // 1. Asynchronous thread executes Supplier and returns the current Async object
+    public Async<T> doThis(Supplier<T> supplier) {
+        thread = new Thread(() -> {
+            this.value = supplier.get();
+        });
+        this.thread.start();
+        return this;
+    }
+
+    // Define the Function object, Function is a Callback
+    public Async<T> thenDoThis(Function<T, T> listener) {
+        this.listener = listener;
+        return this;
+    }
+
+    // 2. After the asynchronous thread finishes executing Runnable, it starts to execute Function
+    public T join() {
+        try {
+            this.thread.join();
+            this.value = this.listener.apply(this.value);
+        } catch (InterruptedException e) {};
+        return this.value;
+    }
+}
+```
+
+#### UnitTask.java
+```
+public class UnitTask {
+
+    private final int id;
+
+    public UnitTask(int id) {
+        this.id = id;
+    }
+
+    public int compute() {
+        String name = Thread.currentThread().getName();
+        try {
+            System.out.println(name + " : start");
+            Thread.sleep(id * 1000);
+            System.out.println(name + " : end");
+        } catch (InterruptedException e) {};
+
+        return id;
+    }
+
+    public int sleep() {
+        try {
+            Thread.sleep(id * 1000);
+        } catch (InterruptedException e) {};
+
+        return id;
+    }
+}
+```
+
+#### Main.java
+```
+public class Main {
+    public static void main(String[] args) {
+
+        final long START_TIME = System.currentTimeMillis();
+
+        System.out.println("Main Thread Start");
+        System.out.println("Main Thread Id : " + Thread.currentThread());
+
+        Thread t = new Thread(() -> {
+            System.out.println("Runnable Thread Start");
+            System.out.println("Runnable Thread Id : " + Thread.currentThread());
+            new UnitTask(3).compute();
+            System.out.println("Runnable Thread End");
+        });
+        t.start();
+
+        // Busy waiting
+        // Do not end the main thread immediately,
+        // otherwise the thread pool used by CompletableFuture
+        // by default will be closed immediately
+        while (t.isAlive()) {
+            try {
+                System.out.println("CompletableFuture Processing in other thread... (" +
+                        (System.currentTimeMillis() - START_TIME) + ")");
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.fillInStackTrace();
+            }
+        }
+
+        System.out.println("Main Thread End");
+    }
+}
+
+/* Output */
+Main Thread Start
+Main Thread Id : Thread[main,5,main]
+Runnable Thread Start
+Runnable Thread Id : Thread[Thread-0,5,main]
+Thread-0 : start
+CompletableFuture Processing in other thread... (30)
+CompletableFuture Processing in other thread... (1053)
+CompletableFuture Processing in other thread... (2057)
+Thread-0 : end
+Runnable Thread End
+Main Thread End
+```
+
+### CompletableFuture
+[CompletableFuture](https://github.com/HolmesJJ/NUS-CS2030S/wiki/CompletableFuture)
