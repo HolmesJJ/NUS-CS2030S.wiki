@@ -3,21 +3,90 @@ Asynchrony is to implement a method that allows the operation to continue withou
 
 ## Create CompletableFuture
 
+### Simple Example
+Simply create a CompletableFuture using a parameterless constructor:
+
 ```
 public static void main(String[] args) {
+
+    System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
-    CompletableFuture<String> completableFuture = new CompletableFuture<String>();
-    // The get() method will block until the CompletableFuture completes. 
-    // Therefore, completableFuture.get() will be blocked forever because 
-    // the CompletableFuture will never complete.
+
+    CompletableFuture<String> cf = new CompletableFuture<String>();
+    /**
+     * The cf.get() method will be blocked until the CompletableFuture completes.
+     * At here, you can call cf.complete() to complete the CompletableFuture
+     * manually.
+     */
     try {
-        String result = completableFuture.get();
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        cf.complete("CF is completed");
+        System.out.println(cf.get());
     } catch (ExecutionException | InterruptedException e) {
         e.fillInStackTrace();
     }
-    System.out.println("CompletableFuture Done");
+
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CF is completed
+CompletableFuture End
+Main Thread End
+```
+
+| Method | Parameter Type | Return Type | Description |
+| :----: | :----: | :----: | :----: |
+| `CompletableFuture<Void> runAsync(Runnable runnable)` | `Runnable runnable` | `CompletableFuture<Void>` | Process CompletableFuture asynchronously without any return |
+
+### runAsync()
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Run a task specified by a Runnable Object asynchronously.
+    CompletableFuture<Void> cf = CompletableFuture.runAsync(new Runnable() {
+        @Override
+        public void run() {
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                throw new IllegalStateException(e);
+            }
+            System.out.println("I'll run in a separate thread than the main thread.");
+        }
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
 }
 ```
+
 
 ## Callback on CompletableFuture
 | Method | Parameter Type | Return Type | Description |
