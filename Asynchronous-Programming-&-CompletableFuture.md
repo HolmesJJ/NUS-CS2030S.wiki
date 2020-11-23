@@ -45,7 +45,7 @@ Main Thread End
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `CompletableFuture<Void> runAsync(Runnable runnable)` | `Runnable runnable` | `CompletableFuture<Void>` | Process CompletableFuture asynchronously without any return |
+| `CompletableFuture<Void> runAsync(Runnable runnable)` | `Runnable runnable` | `CompletableFuture<Void>` | **Evaluate** the CompletableFuture without **callback** |
 
 ### runAsync()
 
@@ -93,9 +93,9 @@ public static void main(String[] args) {
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
-| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br /> 2. Often used as the last callback function at the end of the method chains |
-| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br /> 2. Often used as the last callback function at the end of the method chains |
+| `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | **Process** the result from CompletableFuture and **return** |
+| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Method will be executed after the CompletableFuture are done <br /> 2. **Consumer** the result from CompletableFuture without **return** <br /> 3. Often used as the last callback function at the end of the method chains |
+| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Method will be executed after the CompletableFuture are done <br /> 2. No **Processing** the result from CompletableFuture nor **return** <br /> 3. Often used as the last callback function at the end of the method chains |
 
 ### thenApply()
 
@@ -376,8 +376,13 @@ Main Thread End
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture with another CompletableFuture and return |
-| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | 1. Process the results from two CompletableFutures and return <br /> 2. thenCombine() will be called only when both CompletableFutures are completed |
+| `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | **Process** the result from CompletableFuture with another CompletableFuture and **return** |
+| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | 1. Method will be executed after both CompletableFutures are done <br /> 2. **Process** the results from two CompletableFutures and **return** <br /> |
+| `<U> CompletableFuture<Void> thenAcceptBoth(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action)` | `CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action)` | `CompletableFuture<Void>` | 1. Method will be executed after both CompletableFutures are done <br /> 2. **Consumer** the results from two CompletableFutures without **return** |
+| `<U> CompletableFuture<U> applyToEither(CompletionStage<? extends T> other, Function<? super T, U> fn)` | `CompletionStage<? extends T> other, Function<? super T, U> fn` | `CompletableFuture<U>` | 1. Method will be executed after any of CompletableFutures is done <br /> 2. **Process** the result from any of CompletableFutures and **return** |
+| `CompletableFuture<Void> acceptEither(CompletionStage<? extends T> other, Consumer<? super T> action)` | `CompletionStage<? extends T> other, Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Method will be executed after any of CompletableFutures is done <br /> 2. **Consumer** the result from any of CompletableFutures without **return** |
+| `CompletableFuture<Void> runAfterEither(CompletionStage<?> other, Runnable action)` | `CompletionStage<?> other, Runnable action` | `CompletableFuture<Void>` | 1. Method will be executed after any of CompletableFutures is done <br /> 2. No **processing** the result from any of CompletableFutures nor **return** |
+| `CompletableFuture<Void> runAfterBoth(CompletionStage<?> other, Runnable action)` | `CompletionStage<?> other, Runnable action` | `CompletableFuture<Void>` | 1. Method will be executed after both CompletableFutures are done <br /> 2. No **processing** the results from two CompletableFutures nor **return** |
 
 ### thenCompose()
 
@@ -598,6 +603,266 @@ CompletableFuture End
 Main Thread End
 ```
 
+### applyToEither
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Note: cf1 and cf2 are processing at the same time
+    CompletableFuture<String> cf3 = cf1.applyToEither(cf2, x -> {
+        System.out.println(x);
+        return x;
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (4)
+Hello
+CompletableFuture Processing in other thread... (1017)
+Hello
+CompletableFuture End
+Main Thread End
+```
+
+### acceptEither
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Note: cf1 and cf2 are processing at the same time
+    CompletableFuture<Void> cf3 = cf1.acceptEither(cf2, System.out::println);
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (4)
+Hello
+CompletableFuture Processing in other thread... (1019)
+Hello
+CompletableFuture End
+Main Thread End
+```
+
+### runAfterEither
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Note: cf1 and cf2 are processing at the same time
+    CompletableFuture<Void> cf3 = cf1.runAfterEither(cf2, () -> {
+        System.out.println("Any of CompletableFutures is done");
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (5)
+Hello
+Any of CompletableFutures is done
+CompletableFuture End
+Main Thread End
+```
+
+### runAfterBoth
+
+```
+public static void main(String[] args) {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("Hello");
+        return "Hello";
+    });
+
+    // Create a CompletableFuture
+    CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        System.out.println("World");
+        return "World";
+    });
+
+    // Note: cf1 and cf2 are processing at the same time
+    CompletableFuture<Void> cf3 = cf1.runAfterBoth(cf2, () -> {
+        System.out.println("Both CompletableFutures are done");
+    });
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!cf3.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (4)
+Hello
+CompletableFuture Processing in other thread... (1015)
+CompletableFuture Processing in other thread... (2025)
+World
+Both CompletableFutures are done
+CompletableFuture End
+Main Thread End
+```
+
 ### thenApply() VS thenCompose()
 
 | Method | Function Input | Function Output | Return | Description |
@@ -614,8 +879,8 @@ Note:
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
-| `CompletableFuture<Void> allOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Void>` | allOf() will be called only when all cfs are completed |
-| `CompletableFuture<Object> anyOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Object>` | Get the results from any of CompletableFuture but it will not be procesed |
+| `CompletableFuture<Void> allOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Void>` | Method will be executed after all CompletableFutures are done |
+| `CompletableFuture<Object> anyOf(CompletableFuture<?>... cfs)` | `CompletableFuture<?>... cfs` | `CompletableFuture<Object>` | Method will be executed after any of CompletableFutures is done |
 
 ### allOf()
 
