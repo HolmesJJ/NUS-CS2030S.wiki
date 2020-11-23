@@ -94,8 +94,8 @@ public static void main(String[] args) {
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenApply(Function<? super T, ? extends U> fn)` | `Function<? super T, ? extends U> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture and return |
-| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br/> 2. Often used as the last callback function at the end of the method chains |
-| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br/> 2. Often used as the last callback function at the end of the method chains |
+| `CompletableFuture<Void> thenAccept(Consumer<? super T> action)` | `Consumer<? super T> action` | `CompletableFuture<Void>` | 1. Get the result from CompletableFuture but it will not be procesed <br /> 2. Often used as the last callback function at the end of the method chains |
+| `CompletableFuture<Void> thenRun(Runnable action)` | `Runnable action` | `CompletableFuture<Void>` | 1. Do not get the result from CompletableFuture <br /> 2. Often used as the last callback function at the end of the method chains |
 
 ### thenApply()
 
@@ -302,12 +302,82 @@ CompletableFuture End
 Main Thread End
 ```
 
+### Difference between thenApply() and thenApplyAsync()
+
+We can find that these three methods all have a method with a suffix of Async, such as `thenApplyAsync()`. So what is the difference between the method with Async and the method without this suffix?
+<br />
+For example, for `thenApply()` and `thenApplyAsync()`, the difference between these two methods is who performs the task. If you use `thenApplyAsync()`, the thread of execution is to obtain a different thread from `ForkJoinPool.commonPool()` for execution; if you use `thenApply()`, then the thread of execution is the same as the thread executed by `supplyAsync()`.
+
+```
+public static void main(String[] args) throws InterruptedException {
+
+    final long START_TIME = System.currentTimeMillis();
+
+    System.out.println("Main Thread Start");
+    System.out.println("CompletableFuture Start");
+
+    // Create a CompletableFuture
+    CompletableFuture<String> supplyAsync = CompletableFuture.supplyAsync(() -> {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return "supplyAsync() Thread Id : " + Thread.currentThread();
+    });
+
+    CompletableFuture<String> thenApply = supplyAsync.thenApply(name ->
+            name + " ------ thenApply() Thread Id: " + Thread.currentThread());
+
+    CompletableFuture<String> thenApplyAsync = supplyAsync.thenApplyAsync(name ->
+            name + "------ thenApplyAsync() Thread Id : " + Thread.currentThread());
+
+    // Busy waiting
+    // Do not end the main thread immediately,
+    // otherwise the thread pool used by CompletableFuture
+    // by default will be closed immediately
+    while (!thenApply.isDone() || !thenApplyAsync.isDone()) {
+        try {
+            System.out.println("CompletableFuture Processing in other thread... (" +
+                    (System.currentTimeMillis() - START_TIME) + ")");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+    }
+
+    System.out.println("Main Thread Id: "+ Thread.currentThread());
+    try {
+        System.out.println("Main Thread Id: "+ thenApply.get());
+        System.out.println("Main Thread Id: "+ thenApplyAsync.get());
+    } catch (InterruptedException | ExecutionException e) {
+        e.fillInStackTrace();
+    }
+
+    System.out.println("CompletableFuture End");
+    System.out.println("Main Thread End");
+}
+
+/* Output */
+Main Thread Start
+CompletableFuture Start
+CompletableFuture Processing in other thread... (4)
+CompletableFuture Processing in other thread... (1020)
+CompletableFuture Processing in other thread... (2023)
+CompletableFuture Processing in other thread... (3028)
+Main Thread Id: Thread[main,5,main]
+Main Thread Id: supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main] ------ thenApply() Thread Id: Thread[ForkJoinPool.commonPool-worker-19,5,main]
+Main Thread Id: supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]------ thenApplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture End
+Main Thread End
+```
+
 ## Combination & Composition of two CompletableFutures
 
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `<U> CompletableFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn)` | `Function<? super T, ? extends CompletionStage<U>> fn` | `CompletableFuture<U>` | 1. Process the result from CompletableFuture with another CompletableFuture and return |
-| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | 1. Process the results from two CompletableFutures and return <br/> 2. thenCombine() will be called only when both CompletableFutures are completed |
+| `<U,V> CompletableFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn)` | `CompletionStage<? extends U> other, BiFunction<? super T,? super U,? extends V> fn` | `CompletableFuture<V>` | 1. Process the results from two CompletableFutures and return <br /> 2. thenCombine() will be called only when both CompletableFutures are completed |
 
 ### thenCompose()
 
@@ -632,11 +702,11 @@ Note: If an error occurs in supplyAsync(), thenApply() after the method chains w
 | Method | Parameter Type | Return Type | Description |
 | :----: | :----: | :----: | :----: |
 | `CompletableFuture<T> exceptionally(Function<Throwable, ? extends T> fn)` | `Function<Throwable, ? extends T> fn` | `CompletableFuture<T>` | 1. It will be called when an exception occurs |
-| `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br/> 2. If an exception occurs, the `res` will be null, otherwise, the `ex` will be null |
+| `<U> CompletableFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn)` | `BiFunction<? super T, Throwable, ? extends U> fn` | `CompletableFuture<U>` | 1. It will be called regardless of whether an exception occurs <br /> 2. If an exception occurs, the `res` will be null, otherwise, the `ex` will be null |
 
 ### exceptionally()
 ```
-public static void main(String[] args) throws InterruptedException {
+public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
@@ -689,7 +759,7 @@ Main Thread End
 
 ### handle()
 ```
-public static void main(String[] args) throws InterruptedException {
+public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
     System.out.println("CompletableFuture Start");
