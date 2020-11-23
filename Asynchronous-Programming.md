@@ -19,15 +19,15 @@ public static void main(String[] args) {
     Runnable runnable = new Runnable() {
         @Override
         public void run() {
-            System.out.println("Runnable Thread Start");
-            System.out.println("Runnable Thread Id : " + Thread.currentThread());
+            System.out.println("Asynchronous Thread Start");
+            System.out.println("Asynchronous Thread Id : " + Thread.currentThread());
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {
                 e.fillInStackTrace();
             };
             System.out.println("Hello World");
-            System.out.println("Runnable Thread End");
+            System.out.println("Asynchronous Thread End");
         }
     };
 
@@ -54,13 +54,13 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 Main Thread Id : Thread[main,5,main]
-Runnable Thread Start
-Runnable Thread Id : Thread[Thread-0,5,main]
+Asynchronous Thread Start
+Asynchronous Thread Id : Thread[Thread-0,5,main]
 CompletableFuture Processing in other thread... (22)
 CompletableFuture Processing in other thread... (1038)
 CompletableFuture Processing in other thread... (2041)
 Hello World
-Runnable Thread End
+Asynchronous Thread End
 Main Thread End
 ```
 
@@ -78,15 +78,15 @@ public static void main(String[] args) {
     Future<String> f = es.submit(new Callable<String>() {
         @Override
         public String call() {
-            System.out.println("Runnable Thread Start");
-            System.out.println("Runnable Thread Id : " + Thread.currentThread());
+            System.out.println("Asynchronous Thread Start");
+            System.out.println("Asynchronous Thread Id : " + Thread.currentThread());
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {
                 e.fillInStackTrace();
             };
             System.out.println("Hello World");
-            System.out.println("Runnable Thread End");
+            System.out.println("Asynchronous Thread End");
             return "Hello World";
         }
     });
@@ -111,13 +111,13 @@ public static void main(String[] args) {
 /* Output */
 Main Thread Start
 Main Thread Id : Thread[main,5,main]
-Runnable Thread Start
-Runnable Thread Id : Thread[pool-1-thread-1,5,main]
+Asynchronous Thread Start
+Asynchronous Thread Id : Thread[pool-1-thread-1,5,main]
 CompletableFuture Processing in other thread... (26)
 CompletableFuture Processing in other thread... (1040)
 CompletableFuture Processing in other thread... (2041)
 Hello World
-Runnable Thread End
+Asynchronous Thread End
 Main Thread End
 ```
 
@@ -142,7 +142,10 @@ public class Async<T> {
     // 1. Asynchronous thread executes Supplier and returns the current Async object
     public Async<T> doThis(Supplier<T> supplier) {
         thread = new Thread(() -> {
+            System.out.println("Asynchronous Thread Start");
+            System.out.println("Asynchronous Thread Id : " + Thread.currentThread());
             this.value = supplier.get();
+            System.out.println("Asynchronous Thread End");
         });
         this.thread.start();
         return this;
@@ -201,33 +204,15 @@ public class UnitTask {
 public class Main {
     public static void main(String[] args) {
 
-        final long START_TIME = System.currentTimeMillis();
-
         System.out.println("Main Thread Start");
         System.out.println("Main Thread Id : " + Thread.currentThread());
 
-        Thread t = new Thread(() -> {
-            System.out.println("Runnable Thread Start");
-            System.out.println("Runnable Thread Id : " + Thread.currentThread());
-            new UnitTask(3).compute();
-            System.out.println("Runnable Thread End");
-        });
-        t.start();
+        int x = new Async<Integer>()
+                .doThis(() -> new UnitTask(3).compute())
+                .thenDoThis(y -> y + 1)
+                .join();
 
-        // Busy waiting
-        // Do not end the main thread immediately,
-        // otherwise the thread pool used by CompletableFuture
-        // by default will be closed immediately
-        while (t.isAlive()) {
-            try {
-                System.out.println("CompletableFuture Processing in other thread... (" +
-                        (System.currentTimeMillis() - START_TIME) + ")");
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.fillInStackTrace();
-            }
-        }
-
+        System.out.println(x);
         System.out.println("Main Thread End");
     }
 }
@@ -235,14 +220,12 @@ public class Main {
 /* Output */
 Main Thread Start
 Main Thread Id : Thread[main,5,main]
-Runnable Thread Start
-Runnable Thread Id : Thread[Thread-0,5,main]
+Asynchronous Thread Start
+Asynchronous Thread Id : Thread[Thread-0,5,main]
 Thread-0 : start
-CompletableFuture Processing in other thread... (30)
-CompletableFuture Processing in other thread... (1053)
-CompletableFuture Processing in other thread... (2057)
 Thread-0 : end
-Runnable Thread End
+Asynchronous Thread End
+4
 Main Thread End
 ```
 
