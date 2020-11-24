@@ -182,7 +182,7 @@ private void add(E e, Object[] elementData, int s) {
 Due to the **memory visibility problem**, when thread A reads the size from the memory, it adds 1 to the size and then writes it to the memory. In this process, thread B may also modify the size and write to the memory. At this time, the update of thread A will overwrite the update of thread B, which also explains why the length of `parallelList` is smaller than the `IntStream.range(0, 10)` after the Parallel Stream is completed.
 
 If you need thread safety, you can do the following:
-1. Use `collect()` and `reduce()` interfaces (support stateful operations)
+1. Use `collect()` and `reduce()` interfaces (support **stateful** operations)
 ```
 public static void main(String[] args) {
 
