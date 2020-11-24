@@ -235,6 +235,7 @@ public static void main(String[] args) {
 ```
 
 4. Use thread safe `CopyOnWriteArrayList()`
+```
 public static void main(String[] args) {
 
     List<Integer> list = new CopyOnWriteArrayList<>();
