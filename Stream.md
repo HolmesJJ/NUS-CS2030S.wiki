@@ -370,6 +370,25 @@ Noah: 48
 Jacob: 99
 ```
 
+### concat()
+Concatenate two streams
+<br />
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100082208-e3f45980-2e82-11eb-8526-b4de0ba3241c.png">
+```
+public static void main(String[] args) {
+
+    // IntStream --- boxed() ---> Stream
+    // Only stream has collect() method
+    IntStream intStream1 = IntStream.rangeClosed(1, 5);
+    IntStream intStream2 = IntStream.rangeClosed(6, 10);
+    List<Integer> list = IntStream.concat(intStream1, intStream2).boxed().collect(Collectors.toList());
+    System.out.println(list);
+}
+
+/* Output */
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+```
+
 ### limit()
 Get the first n data from the stream
 <br />
