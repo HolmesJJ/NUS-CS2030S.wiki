@@ -513,6 +513,79 @@ public static void main(String[] args) {
 [1, 2, 3, 4, 5]
 ```
 
+### Collectors.toList() & Collectors.toSet() & Collectors.toMap()
+Because the stream does not store data, after the data in the stream is processed, the data in the stream needs to be collected to a new collection
+#### Food.java
+```
+public class Food {
+
+    private final String name;
+    private final int stock;
+    private final double price;
+    private final String category;
+
+    public Food(String name, int stock, double price, String category) {
+        this.name = name;
+        this.stock = stock;
+        this.price = price;
+        this.category = category;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    @Override
+    public String toString() {
+        return "[" + name + ", " + stock + ", " + price + ", " + category + "]";
+    }
+}
+```
+#### Main.java
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        List<Food> foods = new ArrayList<Food>();
+        foods.add(new Food("Coke", 10, 1.50, "Drink"));
+        foods.add(new Food("Sprite", 20, 1.30, "Drink"));
+        foods.add(new Food("Milo", 30, 1.80, "Drink"));
+        foods.add(new Food("Fries", 10, 2.50, "Dish"));
+        foods.add(new Food("Hamburger", 20, 3.50, "Dish"));
+        foods.add(new Food("Corn", 30, 3.00, "Dish"));
+
+        // IntStream --- boxed() ---> Stream
+        // Only stream has collect() method
+        List<Integer> list = IntStream.rangeClosed(1, 10).boxed().collect(Collectors.toList());
+        Set<Integer> set = IntStream.rangeClosed(1, 10).boxed().collect(Collectors.toSet());
+        Map<String, Food> map = foods.stream().collect(Collectors.toMap(Food::getName, p -> p));
+
+        System.out.println("toList: " + list);
+        System.out.println("toSet: " + set);
+        System.out.println("toMap: " + map);
+    }
+}
+
+/* Output */
+toList: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+toSet: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+toMap: {Hamburger=[Hamburger, 20, 3.5, Dish], Sprite=[Sprite, 20, 1.3, Drink], Fries=[Fries, 10, 2.5, Dish], 
+        Coke=[Coke, 10, 1.5, Drink], Corn=[Corn, 30, 3.0, Dish], Milo=[Milo, 30, 1.8, Drink]}
+```
+
 ### Counting
 | Usage | Collectors | Stream |
 | :----: | :----: | :----: |
