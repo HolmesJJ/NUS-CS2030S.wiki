@@ -299,7 +299,7 @@ Jack: 78
 Jacob: 99
 ```
 
-## Reduce
+## Reduce Collectors.reducing()
 * Aggregate all elements of a Stream into one result according to the aggregation function. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication
 * The object received by the reduce() method is the BinaryOperator interface object, which defines an apply() method to calculate the sum of the last accumulation and the current element, and return the result.
 * In fact, the reduce() operation is a sum / product.
@@ -368,6 +368,151 @@ Jack: 78
 Oliver: 88
 Noah: 48
 Jacob: 99
+```
+
+### Counting
+| Usage | Collectors | Stream |
+| :----: | :----: | :----: |
+| Count | `Collectors.counting()` | `count()` |
+| Average | `Collectors.averagingInt()`, `Collectors.averagingLong()`, `Collectors.averagingDouble()` | `average()` |
+| Maximum & Minimum | `Collectors.maxBy()`, `Collectors.minBy()` | `max()`, `min()` |
+| Sum | `Collectors.summingInt()`, `Collectors.summingLong()`, `Collectors.summingDouble()` | `sum()` |
+| Summarize | `Collectors.summarizingInt()`, `Collectors.summarizingLong()`, `Collectors.summarizingDouble()` |
+```
+public static void main(String[] args) {
+    List<Student> students = new ArrayList<Student>();
+
+    students.add(new Student("Sherry", 90));
+    students.add(new Student("Tom", 89));
+    students.add(new Student("Jack", 100));
+    students.add(new Student("Lily", 75));
+    students.add(new Student("Alisa", 68));
+
+    // Long count = students.stream().collect(Collectors.counting());
+    long count = students.stream().count();
+
+    // average() must be IntStream
+    Double average = students.stream().collect(Collectors.averagingDouble(Student::getScore));
+
+    // Optional<Integer> max = students.stream().map(Student::getScore).collect(Collectors.maxBy(Integer::compare));
+    Optional<Integer> max = students.stream().map(Student::getScore).max(Integer::compare);
+
+    // int sum = students.stream().collect(Collectors.summingInt(Student::getScore));
+    int sum = students.stream().mapToInt(Student::getScore).sum();
+
+    DoubleSummaryStatistics summarize = students.stream().collect(Collectors.summarizingDouble(Student::getScore));
+
+    System.out.println("count：" + count);
+    System.out.println("Average：" + average);
+    System.out.println("Max：" + max);
+    System.out.println("Sum：" + sum);
+    System.out.println("Summarize：" + summarize);
+}
+
+/* Output */
+count：5
+Average：84.4
+Max：Optional[100]
+Sum：422
+Summarize：DoubleSummaryStatistics{count=5, sum=422.000000, min=68.000000, average=84.400000, max=100.000000}
+```
+
+### Collectors.partitioningBy() & Collectors.groupingBy()
+For `Collectors.partitioningBy()`, from `Map<Boolean, List<T>>`, we can know that data can only be divided into two groups, qualified and non-qualified
+```
+/* partitioningBy() source code */
+public static <T> Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(Predicate<? super T> predicate) {
+    return partitioningBy(predicate, toList());
+}
+```
+For `Collectors.groupingBy()`, from `Map<K, List<T>>`, we can know that data can only be divided into multiple groups
+```
+/* groupingBy() source code */
+public static <T, K> Collector<T, ?, Map<K, List<T>>> groupingBy(Function<? super T, ? extends K> classifier) {
+    return groupingBy(classifier, toList());
+}
+```
+#### Food.java
+```
+public class Food {
+
+    private final String name;
+    private final int stock;
+    private final double price;
+    private final String category;
+
+    public Food(String name, int stock, double price, String category) {
+        this.name = name;
+        this.stock = stock;
+        this.price = price;
+        this.category = category;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+}
+```
+#### Main.java
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        List<Food> foods = new ArrayList<Food>();
+        foods.add(new Food("Coke", 10, 1.50, "Drink"));
+        foods.add(new Food("Sprite", 20, 1.30, "Drink"));
+        foods.add(new Food("Milo", 30, 1.80, "Drink"));
+        foods.add(new Food("Fries", 10, 2.50, "Dish"));
+        foods.add(new Food("Hamburger", 20, 3.50, "Dish"));
+        foods.add(new Food("Corn", 30, 3.00, "Dish"));
+
+        Map<Boolean, List<Food>> part = foods.stream().collect(Collectors.partitioningBy(x -> x.getPrice() <= 2.00));
+        System.out.println("All the food with price <= 2.00：" + part);
+
+        Map<String, List<Food>> group = foods.stream().collect(Collectors.groupingBy(Food::getCategory));
+        System.out.println("All the food group by category：" + group);
+    }
+}
+
+/* Output */
+All the food with price <= 2.00：{false=[Fries, Hamburger, Corn], true=[Coke, Sprite, Milo]}
+All the food group by category：{Dish=[Fries, Hamburger, Corn], Drink=[Coke, Sprite, Milo]}
+```
+
+### Collectors.joining()
+Connect the elements in the stream to a string with a specific connector
+```
+public static void main(String[] args) {
+
+    // IntStream --- boxed() ---> Stream
+    // Only stream has collect() method
+    String list = IntStream.rangeClosed(1, 10)
+            .boxed()
+            .map(Object::toString)
+            .collect(Collectors.joining(","));
+    System.out.println(list);
+}
+
+/* Output */
+1,2,3,4,5,6,7,8,9,10
 ```
 
 ### sorted()
