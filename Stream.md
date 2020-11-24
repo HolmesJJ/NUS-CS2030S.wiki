@@ -403,3 +403,20 @@ public static void main(String[] args) {
 /* Output */
 [6, 7, 8, 9, 10]
 ```
+
+### distinct()
+Remove duplicate data in the stream
+<br />
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100081046-86abd880-2e81-11eb-9444-fdb4dfacff49.png">
+```
+public static void main(String[] args) {
+
+    // IntStream --- boxed() ---> Stream
+    // Only stream has collect() method
+    List<Integer> list = IntStream.of(1, 1, 2, 2, 3, 3, 4, 4, 5, 5).distinct().boxed().collect(Collectors.toList());
+    System.out.println(list);
+}
+
+/* Output */
+[1, 2, 3, 4, 5]
+```
