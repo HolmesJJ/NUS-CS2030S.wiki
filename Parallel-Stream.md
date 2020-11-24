@@ -234,7 +234,7 @@ public static void main(String[] args) {
 20
 ```
 
-4. Use thread safe `CopyOnWriteArrayList()`
+4. If you must use `forEach()`, you can also use thread safe `CopyOnWriteArrayList()`
 ```
 public static void main(String[] args) {
 
@@ -251,7 +251,7 @@ public static void main(String[] args) {
 20
 ```
 
-5. Add lock in `forEach()`
+5. If you must use `forEach()`, you can also add lock in `forEach()`
 ```
 public static void main(String[] args) {
 
@@ -275,5 +275,5 @@ public static void main(String[] args) {
 
 # In Summary
 * Use Parallel Stream to write concurrent code concisely and efficiently.
-* The execution of Parallel Stream parallel is out of order.
+* The execution of Parallel Stream is out of order.
 * When using Parallel Stream, tasks should be **stateless**, because Parallel Stream is non thread safe, which may bring uncertainty in the results with stateful operations.
