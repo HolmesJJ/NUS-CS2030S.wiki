@@ -1,4 +1,4 @@
-# Definition of Parallel Stream
+# Parallel Stream
 Parallel Stream provides parallel processing of streams, implemented by Fork/Join framework. It is an implementation of asynchronous programming.
 
 # Fork/Join Framework
@@ -88,7 +88,7 @@ Update
 ```
 // By setting the system property during program run
 System.setProperty("java.util.concurrent.ForkJoinPool.common.parallelism", "4")
-// or Including the following flag when running the program
+// or including the following flag when running the program
 -Djava.util.concurrent.ForkJoinPool.common.parallelism = {n}
 ```
 
@@ -126,7 +126,8 @@ public static void main(String[] args) {
     List<Integer> parallelList = new ArrayList<>();
     IntStream.range(0, 10).parallel().forEach(x -> {
         List<Integer> tmp = new ArrayList<>(parallelList);
-        System.out.println((System.currentTimeMillis() - START_TIME) + " Asynchronous Thread Id : " + Thread.currentThread() + " " + tmp.toString());
+        System.out.println((System.currentTimeMillis() - START_TIME) + 
+                " Asynchronous Thread Id : " + Thread.currentThread() + " " + tmp.toString());
         try {
             Thread.sleep(500);
         } catch (InterruptedException e) {
@@ -181,9 +182,97 @@ private void add(E e, Object[] elementData, int s) {
 Due to the **memory visibility problem**, when thread A reads the size from the memory, it adds 1 to the size and then writes it to the memory. In this process, thread B may also modify the size and write to the memory. At this time, the update of thread A will overwrite the update of thread B, which also explains why the length of `parallelList` is smaller than the `IntStream.range(0, 10)` after the Parallel Stream is completed.
 
 If you need thread safety, you can do the following:
+1. Use `collect()` and `reduce()` interfaces (support stateful operations)
+```
+public static void main(String[] args) {
 
+    List<Integer> list = IntStream.rangeClosed(1, 100)
+            .boxed()
+            .parallel()
+            .collect(Collectors.toList());
+    System.out.println(list);
+    System.out.println(list.size());
+}
+
+/* Output */
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+20
+```
+
+2. Try to use `forEach()` as little as possible for some **stateful** operations during concurrency. If you have to use it, you can use `forEachOrdered()` instead
+```
+public static void main(String[] args) {
+
+    List<Integer> list = new ArrayList<>();
+    IntStream.rangeClosed(1, 20)
+            .parallel()
+            .forEachOrdered(list::add);
+    System.out.println(list);
+    System.out.println(list.size());
+}
+
+/* Output */
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+20
+```
+
+3. If you must use `forEach()`, you can use safe **shared variable**
+```
+public static void main(String[] args) {
+
+    List<Integer> list1 =  Collections.synchronizedList(new ArrayList<>());
+    IntStream.rangeClosed(1, 20)
+            .parallel()
+            .forEach(list1::add);
+
+    System.out.println(list1);
+    System.out.println(list1.size());
+}
+
+/* Output */
+[13, 15, 14, 11, 12, 1, 16, 17, 20, 19, 3, 7, 5, 4, 8, 6, 18, 2, 9, 10]
+20
+```
+
+4. Use thread safe `CopyOnWriteArrayList()`
+public static void main(String[] args) {
+
+    List<Integer> list = new CopyOnWriteArrayList<>();
+    IntStream.rangeClosed(1, 20)
+            .parallel()
+            .forEach(list::add);
+    System.out.println(list);
+    System.out.println(list.size());
+}
+
+/* Output */
+[13, 15, 14, 12, 11, 7, 1, 17, 3, 8, 20, 10, 16, 19, 5, 4, 6, 9, 2, 18]
+20
+```
+
+5. Add lock in `forEach()`
+```
+public static void main(String[] args) {
+
+    Lock lock = new ReentrantLock();
+    List<Integer> list =  new ArrayList<>();
+    IntStream.rangeClosed(1, 20)
+            .parallel()
+            .forEach(e -> {
+                lock.lock();
+                list.add(e);
+                lock.unlock();
+            });
+    System.out.println(list);
+    System.out.println(list.size());
+}
+
+/* Output */
+[13, 15, 14, 11, 12, 3, 18, 4, 8, 16, 20, 19, 6, 17, 7, 2, 9, 10, 5, 1]
+20
+```
 
 # In Summary
 * Use Parallel Stream to write concurrent code concisely and efficiently.
 * The execution of Parallel Stream parallel is out of order.
-* When using Parallel Stream, tasks should be state-independent, because Parallel Stream is non thread safe, which may bring uncertainty in the results.
+* When using Parallel Stream, tasks should be **stateless**, because Parallel Stream is non thread safe, which may bring uncertainty in the results with stateful operations.
