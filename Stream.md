@@ -370,4 +370,36 @@ Noah: 48
 Jacob: 99
 ```
 
-## To be continued
+### limit()
+Get the first n data from the stream
+<br />
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100079606-cec9fb80-2e7f-11eb-91ce-b003705d87d4.png">
+```
+public static void main(String[] args) {
+
+    // IntStream --- boxed() ---> Stream
+    // Only stream has collect() method
+    List<Integer> list = IntStream.rangeClosed(1, 10).limit(5).boxed().collect(Collectors.toList());
+    System.out.println(list);
+}
+
+/* Output */
+[1, 2, 3, 4, 5]
+```
+
+### skip()
+Skip the first n data from the stream
+<br />
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100080322-a68ecc80-2e80-11eb-89fe-2001e858f6f1.png">
+```
+public static void main(String[] args) {
+
+    // IntStream --- boxed() ---> Stream
+    // Only stream has collect() method
+    List<Integer> list = IntStream.rangeClosed(1, 10).skip(5).boxed().collect(Collectors.toList());
+    System.out.println(list);
+}
+
+/* Output */
+[6, 7, 8, 9, 10]
+```
