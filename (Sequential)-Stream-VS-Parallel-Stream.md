@@ -92,7 +92,9 @@ System.setProperty("java.util.concurrent.ForkJoinPool.common.parallelism", "4")
 -Djava.util.concurrent.ForkJoinPool.common.parallelism = {n}
 ```
 
-# Thread Safety
+# Side Effect of Parallel Stream
+
+* Not Thread Safe
 
 ### Simple Example
 ```
@@ -113,5 +115,75 @@ Sequential List size: 1000
 Parallel List size: 778
 ```
 
-The operations executed in `parallel().forEach()` are **not thread safe**. If you need thread safety, you can do the following:
+### Detail Example
+```
+public static void main(String[] args) {
 
+    final long START_TIME = System.currentTimeMillis();
+
+    System.setProperty("java.util.concurrent.ForkJoinPool.common.parallelism", "4");
+    
+    List<Integer> parallelList = new ArrayList<>();
+    IntStream.range(0, 10).parallel().forEach(x -> {
+        List<Integer> tmp = new ArrayList<>(parallelList);
+        System.out.println((System.currentTimeMillis() - START_TIME) + " Asynchronous Thread Id : " + Thread.currentThread() + " " + tmp.toString());
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.fillInStackTrace();
+        }
+        parallelList.add(x);
+    });
+
+    System.out.println(parallelList.toString() + " Parallel List size :" + parallelList.size());
+}
+
+/* Output */
+5 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-3,5,main] []
+5 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-1,5,main] []
+5 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main] []
+5 Asynchronous Thread Id : Thread[main,5,main] []
+5 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-7,5,main] []
+533 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-1,5,main] [8]
+533 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main] [8]
+533 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-3,5,main] [8]
+533 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-7,5,main] [8]
+1045 Asynchronous Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main] [8, 0, 9, 3]
+[8, 0, 9, 3, 7] Parallel List size: 5
+```
+
+The operations executed in `IntStream.range(0, 10).parallel().forEach()` are **not thread safe**. There is no data synchronization between different threads at the same time.
+<br />
+According to Fork/Join Framework, we know that `IntStream.range(0, 10).parallel().forEach()` will be split into multiple subtasks, each subtask is only responsible for processing a small part of the data, and then process these subtasks with asynchronous multithreading. The problem is that `parallelList` is **not a thread safe container**, and concurrently calling `add()` will cause **thread safety problems**.
+
+```
+/* ArrayList source code */
+public boolean add(E e) {
+    modCount++;
+    add(e, elementData, size);
+    return true;
+}
+
+private void add(E e, Object[] elementData, int s) {
+    if (s == elementData.length)
+        elementData = grow();
+    elementData[s] = e;
+    size = s + 1;
+}
+```
+
+`add()` consists of the following 4 steps:
+1. Determine the length of elementData. If the capacity of the current array is full, `grow()` will automatically expand the new capacity to 1.5 times of the original capacity, and then copy the elements in the original array to the new array to complete the expansion.
+2. Add e to the position of size, that is, elementData[size] = e
+3. Read size
+4. size + 1
+
+Due to the **memory visibility problem**, when thread A reads the size from the memory, it adds 1 to the size and then writes it to the memory. In this process, thread B may also modify the size and write to the memory. At this time, the update of thread A will overwrite the update of thread B, which also explains why the length of `parallelList` is smaller than the `IntStream.range(0, 10)` after the Parallel Stream is completed.
+
+If you need thread safety, you can do the following:
+
+
+# In Summary
+* Use Parallel Stream to write concurrent code concisely and efficiently.
+* The execution of Parallel Stream parallel is out of order.
+* When using Parallel Stream, tasks should be state-independent, because Parallel Stream is non thread safe, which may bring uncertainty in the results.
