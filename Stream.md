@@ -370,6 +370,77 @@ Noah: 48
 Jacob: 99
 ```
 
+### sorted()
+Sort the stream
+#### Student.java
+```
+public class Student {
+
+    private final String name;
+    private final int score;
+
+    Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getScore() {
+        return score;
+    }
+}
+```
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Stream<T> sorted();
+        List<Integer> list = IntStream.of(7, 4, 5, 3, 8, 2, 9, 6, 10, 1)
+                .boxed()
+                .sorted()
+                .collect(Collectors.toList());
+        System.out.println(list);
+
+        List<Integer> listReversed = IntStream.of(7, 4, 5, 3, 8, 2, 9, 6, 10, 1)
+                .boxed()
+                .sorted(Comparator.reverseOrder())
+                .collect(Collectors.toList());
+        System.out.println(listReversed);
+
+        // Stream<T> sorted(Comparator<? super T> comparator);
+        List<Student> students = new ArrayList<Student>();
+
+        students.add(new Student("Sherry", 90));
+        students.add(new Student("Tom", 89));
+        students.add(new Student("Jack", 100));
+        students.add(new Student("Lily", 75));
+        students.add(new Student("Alisa", 68));
+
+        List<String> nameList = students.stream()
+                .sorted(Comparator.comparing(Student::getScore))
+                .map(Student::getName)
+                .collect(Collectors.toList());
+        System.out.println(nameList);
+
+        List<String> nameListReversed = students.stream()
+                .sorted(Comparator.comparing(Student::getScore).reversed())
+                .map(Student::getName)
+                .collect(Collectors.toList());
+        System.out.println(nameListReversed);
+    }
+}
+
+/* Output */
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+[Alisa, Lily, Tom, Sherry, Jack]
+[Jack, Sherry, Tom, Lily, Alisa]
+```
+
 ### concat()
 Concatenate two streams
 <br />
