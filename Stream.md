@@ -563,7 +563,7 @@ Summarize：DoubleSummaryStatistics{count=5, sum=422.000000, min=68.000000, aver
 ### Collectors.partitioningBy() & Collectors.groupingBy()
 For `Collectors.partitioningBy()`, from `Map<Boolean, List<T>>`, we can know that data can only be divided into two groups, qualified and non-qualified
 <br />
-<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100103369-c2ee3180-2e9f-11eb-8d96-5b550e4020f9.png">
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100103369-c2ee3180-2e9f-11eb-8d96-5b550e4020f9.png">
 ```
 /* partitioningBy() source code */
 public static <T> Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(Predicate<? super T> predicate) {
@@ -572,7 +572,7 @@ public static <T> Collector<T, ?, Map<Boolean, List<T>>> partitioningBy(Predicat
 ```
 For `Collectors.groupingBy()`, from `Map<K, List<T>>`, we can know that data can only be divided into multiple groups
 <br />
-<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100103466-e6b17780-2e9f-11eb-8540-6c1b56501423.png">
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100103466-e6b17780-2e9f-11eb-8540-6c1b56501423.png">
 ```
 /* groupingBy() source code */
 public static <T, K> Collector<T, ?, Map<K, List<T>>> groupingBy(Function<? super T, ? extends K> classifier) {
