@@ -179,12 +179,6 @@ Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
 5
 ```
 
-7. Concatenate two Stream objects via the concat method in Stream to generate a new Stream object
-```
-Stream<String> stream1 = Stream.of("a", "b");
-Stream<String> stream1 = Stream.of("c", "d");
-Stream.concat(stream1, stream2).forEach(System.out::println);
-
 /* Output */
 a
 b
@@ -192,13 +186,45 @@ c
 d
 ```
 
-## Map
+### foreach() & findFirst() & findAny() & match()
+Traverse and find the matching elements
+```
+public static void main(String[] args) {
+
+    List<Integer> list = Arrays.asList(7, 6, 9, 3, 8, 2, 1);
+
+    // Traverse and print all eligible elements
+    list.stream().filter(x -> x > 6).forEach(System.out::println);
+    
+    // Find the first eligible element
+    Optional<Integer> findFirst = list.stream().filter(x -> x > 6).findFirst();
+    // Find any one eligible element (Suitable for parallel stream)
+    Optional<Integer> findAny = list.parallelStream().filter(x -> x > 6).findAny();
+    // Whether include elements that meet the specific conditions
+    boolean anyMatch = list.stream().anyMatch(x -> x < 6);
+    System.out.println("findFirst：" + findFirst.get());
+    System.out.println("findAny：" + findAny.get());
+    System.out.println("anyMatch：" + anyMatch);
+}
+
+/* Output */
+7
+9
+8
+findFirst：7
+findAny：8
+anyMatch：true
+```
+
+### map()
 * One-to-one mapping of Stream elements.
 * Convert a Stream to another Stream via mapping.
 * Map an operation (function) to each element of a sequence. For example, when using the function ```f(x) = x * x``` to calculate the square of x, this function will be mapped to a sequence 1, 2, 3, 4, 5, and get another sequence 1, 4, 9, 16, 25.
-* The object received by the map() method is the Function interface object, which accepts an input parameter and returns a result
+* The object received by the map() method is the Function interface object, which accepts an input parameter and returns a result.
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100246998-ce5f5c80-2f74-11eb-9c06-742f85fe7e4f.png">
+
 ```
-/* Map source code */
+/* map() source code */
 <R> Stream<R> map(Function<? super T, ? extends R> mapper);
 ```
 ```
@@ -230,12 +256,71 @@ orange
 banana
 ```
 
-## Filter
+### flatMap()
+* Convert each element in the stream to another stream, and then connect all these streams to one stream.
+* In simple terms, convert several small lists to one big list.
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100244477-ec778d80-2f71-11eb-82a4-60f5816c8d1e.png">
+
+```
+/* flatMap() source code */
+<R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper);
+```
+#### Example: List of all players in world cup
+```
+public static void main(String[] args) {
+
+    List<String> teamIndia = Arrays.asList("Virat", "Dhoni", "Jadeja");
+    List<String> teamAustralia = Arrays.asList("Warner", "Watson", "Smith");
+    List<String> teamEngland = Arrays.asList("Alex", "Bell", "Broad");
+    List<String> teamNewZeland = Arrays.asList("Kane", "Nathan", "Vettori");
+    List<String> teamSouthAfrica = Arrays.asList("AB", "Amla", "Faf");
+    List<String> teamWestIndies = Arrays.asList("Sammy", "Gayle", "Narine");
+    List<String> teamSriLanka = Arrays.asList("Mahela", "Sanga", "Dilshan");
+    List<String> teamPakistan = Arrays.asList("Misbah", "Afridi", "Shehzad");
+
+    List<List<String>> playersInWorldCup = new ArrayList<>();
+    playersInWorldCup.add(teamIndia);
+    playersInWorldCup.add(teamAustralia);
+    playersInWorldCup.add(teamEngland);
+    playersInWorldCup.add(teamNewZeland);
+    playersInWorldCup.add(teamSouthAfrica);
+    playersInWorldCup.add(teamWestIndies);
+    playersInWorldCup.add(teamSriLanka);
+    playersInWorldCup.add(teamPakistan);
+
+    // Before Java 8
+    List<String> listOfAllPlayers = new ArrayList<>();
+    for(List<String> team : playersInWorldCup){
+        listOfAllPlayers.addAll(team);
+    }
+    
+    // After Java 8
+    List<String> flatMapList = playersInWorldCup.stream()
+            .flatMap(Collection::stream)
+            .collect(Collectors.toList());
+
+    System.out.println("Players playing in world cup 2016");
+    System.out.println(listOfAllPlayers);
+    System.out.println(flatMapList);
+}
+
+/* Output */
+Players playing in world cup 2016
+[Virat, Dhoni, Jadeja, Warner, Watson, Smith, Alex, Bell, Broad, Kane, Nathan, Vettori, 
+AB, Amla, Faf, Sammy, Gayle, Narine, Mahela, Sanga, Dilshan, Misbah, Afridi, Shehzad]
+[Virat, Dhoni, Jadeja, Warner, Watson, Smith, Alex, Bell, Broad, Kane, Nathan, Vettori, 
+AB, Amla, Faf, Sammy, Gayle, Narine, Mahela, Sanga, Dilshan, Misbah, Afridi, Shehzad]
+```
+
+
+### filter()
 * Filter the elements in the Stream and return a filtered Stream. For example, using the function ```f(x) = x % 2 != 0``` to determine whether the element is odd to filter out all the even elements to get another sequence 1, 3, 5.
 * The stream generated after filter() may have fewer elements than the original Stream.
 * The object received by the filter() method is the Predicate interface object to determine whether the element meets the conditions.
+<img width="300" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100240844-0020f500-2f6e-11eb-91cd-25e7454668eb.png">
+
 ```
-/* Filter source code */
+/* filter() source code */
 Stream<T> filter(Predicate<? super T> predicate);
 ```
 ```
@@ -299,16 +384,16 @@ Jack: 78
 Jacob: 99
 ```
 
-### Reduce() & Collectors.reducing()
-* Accumulate all elements of a Stream into one result according to the **accumulator function**. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication
+### reduce() & Collectors.reducing()
+* Accumulate all elements of a Stream into one result according to the **accumulator function**. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication.
 * The object received by the `reduce()` method is the **BinaryOperator** interface object, which defines an `apply()` method to evaluate the sum of the last accumulation and the current element, and return the result.
 * In fact, the `reduce()` operation is a sum / product.
 * Note: When evaluate **product**, the initial value **must not be 0**.
 
-#### Reduce() with 1 parameters
+#### reduce() with 1 parameters
 * 1st parameter: Accumulator function
 ```
-/* Reduce() source code */
+/* reduce() source code */
 Optional<T> reduce(BinaryOperator<T> accumulator);
 ```
 <br />
@@ -327,11 +412,11 @@ System.out.println(product);
 120
 ```
 
-#### Reduce() with 2 parameters
+#### reduce() with 2 parameters
 * 1st parameter: First element, initial value
 * 2nd parameter: Accumulator function
 ```
-/* Reduce() source code */
+/* reduce() source code */
 T reduce(T identity, BinaryOperator<T> accumulator);
 ```
 <br />
@@ -351,9 +436,9 @@ System.out.println(product);
 ```
 From the above figure and the code, the evaluation process of the sum is (((((3 + 1) + 2) + 3) + 4) + 5) = 18
 
-#### Reduce() with 3 parameters
+#### reduce() with 3 parameters
 ```
-/* Reduce() source code */
+/* reduce() source code */
 <U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner);
 ```
 * `reduce()` with 3 parameters is similar to `reduce()` with 2 parameters
