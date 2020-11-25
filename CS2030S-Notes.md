@@ -64,13 +64,13 @@
 </details>
 
 <details>
-<summary><strong>Lecture 11</strong> </summary>
+<summary><strong>Lecture 11</strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Stream">Stream</a>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Parallel-Stream">Parallel Stream</a>
 </details>
 
 <details>
-<summary><strong>Lecture 12 </strong> </summary>
+<summary><strong>Lecture 12 </strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Asynchronous-Programming">Asynchronous Programming</a>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/CompletableFuture">CompletableFuture</a>
 </details>
@@ -81,11 +81,11 @@
 </details>
 
 <details>
-<summary><strong>Lecture 13 </strong> </summary>
-
+<summary><strong>Lecture 13</strong></summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Mind-Map">Mind Map</a>
 </details>
 
 <details>
-<summary><strong>Others </strong> </summary>
+<summary><strong>Others</strong></summary>
 
 </details>
