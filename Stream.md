@@ -299,31 +299,79 @@ Jack: 78
 Jacob: 99
 ```
 
-## Reduce Collectors.reducing()
-* Aggregate all elements of a Stream into one result according to the aggregation function. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication
-* The object received by the reduce() method is the BinaryOperator interface object, which defines an apply() method to calculate the sum of the last accumulation and the current element, and return the result.
-* In fact, the reduce() operation is a sum / product.
-* Note: When calculating product, the initial value must be set to 1.
+### Reduce() & Collectors.reducing()
+* Accumulate all elements of a Stream into one result according to the **accumulator function**. For example, ```(accumulate, n) -> accumulate + n``` is cumulative addition, ```(accumulate, n) -> accumulate * n``` is cumulative multiplication
+* The object received by the `reduce()` method is the **BinaryOperator** interface object, which defines an `apply()` method to evaluate the sum of the last accumulation and the current element, and return the result.
+* In fact, the `reduce()` operation is a sum / product.
+* Note: When evaluate **product**, the initial value **must not be 0**.
+
+#### Reduce() with 1 parameters
+* 1st parameter: Accumulator function
 ```
-/* Reduce source code */
+/* Reduce() source code */
 Optional<T> reduce(BinaryOperator<T> accumulator);
 ```
+<br />
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100201131-9fc49000-2f3a-11eb-9c9a-bbf767bb2431.png">
 ```
-/**
- * 1st parameter: First element, initial value
- * 2nd parameter: Aggregation function
- */
-// 0 (First element: start with 0) + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9
-int sum = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9).reduce(0, (accumulate, n) -> accumulate + n);
-// 1 (First element: start with 1) * 1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9
-int product = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9).reduce(1, (accumulate, n) -> accumulate * n);
+// 0 (First element: 1) + 2 + 3 + 4 + 5
+int sum = IntStream.rangeClosed(1, 5).reduce((accumulate, n) -> accumulate + n).getAsInt();
+// 1 (First element: 1) * 2 * 3 * 4 * 5
+int product = IntStream.rangeClosed(1, 5).reduce((accumulate, n) -> accumulate * n).getAsInt();
 System.out.println(sum);
 System.out.println(product);
 
 /* Output */
-45
-362880
+15
+120
 ```
+
+#### Reduce() with 2 parameters
+* 1st parameter: First element, initial value
+* 2nd parameter: Accumulator function
+```
+/* Reduce() source code */
+T reduce(T identity, BinaryOperator<T> accumulator);
+```
+<br />
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100189185-bf51bd80-2f26-11eb-9cc9-a22550027958.png">
+```
+// 0 (First element: start with 0) + 1 + 2 + 3 + 4 + 5
+int sum = IntStream.rangeClosed(1, 5).reduce(0, (accumulate, n) -> accumulate + n);
+// 1 (First element: start with 1) * 1 * 2 * 3 * 4 * 5
+int product = IntStream.rangeClosed(1, 5).reduce(1, (accumulate, n) -> accumulate * n);
+System.out.println(sum);
+System.out.println(product);
+
+/* Output */
+15
+120
+```
+
+#### Reduce() with 3 parameters
+```
+/* Reduce() source code */
+<U> U reduce(U identity, BiFunction<U, ? super T, U> accumulator, BinaryOperator<U> combiner);
+```
+* `reduce()` with 3 parameters is similar to `reduce()` with 2 parameters
+* The third parameter is used to combine the calculation results of each thread under parallel evaluation
+* According to the **[Fork/Join Framework](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Parallel-Stream)**, when processing asynchronous multithreading, multiple threads will execute tasks at the same time, which will inevitably produce multiple results. Then need to merger them correctly with the third parameter
+```
+IntStream.rangeClosed(1, 5).boxed().parallel().reduce(3, (a, b) -> a + b, (a, b) -> a + b);
+```
+<br />
+<img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100195980-1d849d80-2f33-11eb-8ca9-466403a5993c.png">
+<br />
+From the evaluation process in the above figure, R (identity) is involved in the evaluation in each thread. And the evaluation process is (((3 + 1) + 2) + 3) + ((3 + 4) + 5) = 21
+<br />
+<br />
+Therefore, this is the difference between sequential stream and parallel stream when using reduce()
+
+#### How to use reduce() in parallel stream correctly
+Ensure that R (identity) will not be involved in the evaluation in each thread, for example:
+* When calculating product, the R (identity) value must be set to 1.
+* When calculating sum, the R (identity) value must be set to 0.
+
 #### Example: 
 ```
 public static void reduceExample() {
@@ -369,7 +417,6 @@ Oliver: 88
 Noah: 48
 Jacob: 99
 ```
-
 
 ### sorted()
 Sort the stream
