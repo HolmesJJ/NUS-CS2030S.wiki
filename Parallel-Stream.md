@@ -158,7 +158,7 @@ The operations executed in `IntStream.range(0, 10).parallel().forEach()` are **n
 According to Fork/Join Framework, we know that `IntStream.range(0, 10).parallel().forEach()` will be split into multiple subtasks, each subtask is only responsible for processing a small part of the data, and then process these subtasks with asynchronous multithreading. The problem is that `parallelList` is **not a thread safe container**, and concurrently calling `add()` will cause **thread safety problems**.
 
 ```
-/* ArrayList source code */
+/* add() source code */
 public boolean add(E e) {
     modCount++;
     add(e, elementData, size);
