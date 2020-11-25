@@ -1,4 +1,4 @@
-# Parallel Stream
+# Definition
 Parallel Stream provides parallel processing of streams, implemented by Fork/Join framework. It is an implementation of asynchronous programming.
 
 # Fork/Join Framework
