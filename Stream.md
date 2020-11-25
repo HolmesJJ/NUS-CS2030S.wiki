@@ -362,7 +362,6 @@ System.out.println(product);
 IntStream.rangeClosed(1, 5).boxed().parallel().reduce(3, (a, b) -> a + b, (a, b) -> a + b);
 ```
 
-
 <img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100195980-1d849d80-2f33-11eb-8ca9-466403a5993c.png">
 <br />
 From the evaluation process in the above figure, R (identity) is involved in the evaluation in each thread. And the evaluation process is (((3 + 1) + 2) + 3) + ((3 + 4) + 5) = 21
