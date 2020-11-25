@@ -348,6 +348,7 @@ System.out.println(product);
 /* Output */
 15
 120
+```
 
 #### Reduce() with 3 parameters
 ```
