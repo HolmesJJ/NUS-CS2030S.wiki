@@ -1,4 +1,26 @@
-### Create Stream
+# Definition
+Exectue very complex operations such as finding, filtering, and mapping data on the collection. In short, the Stream API provides an efficient and easy-to-use way to process data.
+
+## Features:
+* It is not a data structure and will not store data.
+* The original data source will not be modified, it will save the data to another object after the operation.
+* Lazy evaluation. In the intermediate processing process, the stream only records the operation, and will not execute it immediately. The actual evaluation will not be exectued until the terminal operation is executed.
+
+# Detail Introdction
+## Classification
+| Operations | Categories | Methods |
+| :----: | :----: | :----: |
+| Intermediate operations | Stateless | `unordered()`, `filter()`, `map()`, `mapToInt()`, `mapToLong()`, `mapToDouble()`, `flatMap()`, `flatMapToInt()`, `flatMapToLong()`, `flatMapToDouble()`, `peek()` |
+| Intermediate operations | Stateful | `distinct()`, `sorted()`, `sorted()`, `limit()`, `skip()` |
+| Terminal operations | Not short-circuiting | `forEach()`, `forEachOrdered()`, `toArray()`, `reduce()`, `collect()`, `max()`, `min()`, `count()` |
+| Terminal operations | Short-circuiting | `anyMatch()`, `allMatch()`, `noneMatch()`, `findFirst()`, `findAny()` |
+
+* Stateless: The processing of the current element is not affected by the previous element
+* Stateful: The operation can only continue after all elements are obtained
+* Not short-circuiting: All elements must be processed to get the final result
+* Short-circuiting: The final result can be obtained after the certain elements meet the conditions
+
+## Create Stream
 
 #### 1. Create an empty Stream object
 ```
@@ -177,6 +199,8 @@ Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
 4
 5
 ```
+
+## Usage of methods in the Stream
 
 ### foreach() & findFirst() & findAny() & match()
 Traverse and find the matching elements
@@ -495,6 +519,39 @@ Jack: 78
 Oliver: 88
 Noah: 48
 Jacob: 99
+```
+
+### peek()
+Print the value being operated in the stream, which is convenient for our **debugging**
+```
+/* peek() source code */
+Stream<T> peek(Consumer<? super T> action);
+```
+```
+public static void main(String[] args) {
+
+    List<Integer> list = IntStream.rangeClosed(1, 10).filter(e -> e > 5)
+            .peek(e -> System.out.println("Filtered value: " + e))
+            .map(x -> x * x)
+            .peek(e -> System.out.println("Mapped value: " + e))
+            .boxed()
+            .collect(Collectors.toList());
+
+    System.out.println(list);
+}
+
+/* Output */
+Filtered value: 6
+Mapped value: 36
+Filtered value: 7
+Mapped value: 49
+Filtered value: 8
+Mapped value: 64
+Filtered value: 9
+Mapped value: 81
+Filtered value: 10
+Mapped value: 100
+[36, 49, 64, 81, 100]
 ```
 
 ### sorted()
