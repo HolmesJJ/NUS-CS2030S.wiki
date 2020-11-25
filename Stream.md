@@ -313,6 +313,7 @@ Optional<T> reduce(BinaryOperator<T> accumulator);
 ```
 <br />
 <img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100201131-9fc49000-2f3a-11eb-9c9a-bbf767bb2431.png">
+<br />
 ```
 // 0 (First element: 1) + 2 + 3 + 4 + 5
 int sum = IntStream.rangeClosed(1, 5).reduce((accumulate, n) -> accumulate + n).getAsInt();
@@ -335,6 +336,7 @@ T reduce(T identity, BinaryOperator<T> accumulator);
 ```
 <br />
 <img width="788" alt="lower_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100189185-bf51bd80-2f26-11eb-9cc9-a22550027958.png">
+<br />
 ```
 // 0 (First element: start with 0) + 1 + 2 + 3 + 4 + 5
 int sum = IntStream.rangeClosed(1, 5).reduce(0, (accumulate, n) -> accumulate + n);
@@ -346,7 +348,6 @@ System.out.println(product);
 /* Output */
 15
 120
-```
 
 #### Reduce() with 3 parameters
 ```
