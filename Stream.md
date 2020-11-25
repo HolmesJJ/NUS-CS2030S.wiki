@@ -1,11 +1,11 @@
-## Create Stream
+### Create Stream
 
-1. Create an empty Stream object
+#### 1. Create an empty Stream object
 ```
 Stream stream = Stream.empty();
 ```
 
-2. Created by the of method in Stream
+#### 2. Created by the of method in Stream
 * Usage: Easy to test the code
 ```
 Stream<String> stream = Stream.of("A", "B", "C", "D");
@@ -23,8 +23,7 @@ C
 D
 ```
 
-3. Create Stream based on array or collection
-* Prerequisite: [Serial Stream VS Parallel Stream](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Serial-Stream-VS-Parallel-Stream)
+#### 3. Create Stream based on array or collection
 * For array, Stream can be obtained by directly calling the Arrays.stream() method.
 * For Collection (List, Set, Queue, etc.), Stream can be obtained by directly calling the stream() method.
 ```
@@ -58,7 +57,7 @@ w
 
 **Creating a Stream by method 2 and 3 are all by converting an existing sequence to a Stream, so its elements are fixed.**
 
-4. Based on Supplier
+#### 4. Based on Supplier
 * The Stream created based on Supplier will continuously call the Supplier.get() method to generate the element. This kind of Stream does not save any elements, but **algorithms**, which can be used to represent infinite sequences. Therefore, Stream almost not takes up space, each element is calculated in real time when it is used.
 * For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence to a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted to a finite sequence, then call forEach() or count() on this finite sequence.
 
@@ -86,7 +85,7 @@ randomStream.limit(5).forEach(System.out::println);
 7
 ```
 
-5. Primitive Types
+#### 5. Primitive Types
 * Generics in Java does not support primitive types, so cannot write like ```Stream<int>```, compilation errors will occur.
 * In order to convert to int Stream, only ```Stream<Integer>``` can be used, but this will cause frequent autoboxing and unboxing operations.
 * In order to improve operating efficiency, Java library provides IntStream, LongStream and DoubleStream, which are similar to Stream.
@@ -114,7 +113,7 @@ ls.forEach(System.out::println);
 9
 ```
 
-6. Created by the iterate method in Stream:
+#### 6. Created by the iterate method in Stream:
 ```
 /**
  * Create a infinite sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
@@ -177,13 +176,6 @@ Stream.iterate(1, n -> n <= 5, n -> n + 1).forEach(System.out::println);
 3
 4
 5
-```
-
-/* Output */
-a
-b
-c
-d
 ```
 
 ### foreach() & findFirst() & findAny() & match()
