@@ -27,7 +27,7 @@ Exectue very complex operations such as finding, filtering, and mapping data on 
 Stream stream = Stream.empty();
 ```
 
-#### 2. Created by the of method in Stream
+#### 2. Create Stream by of()
 * Usage: Easy to test the code
 ```
 Stream<String> stream = Stream.of("A", "B", "C", "D");
@@ -79,7 +79,7 @@ w
 
 **Creating a Stream by method 2 and 3 are all by converting an existing sequence to a Stream, so its elements are fixed.**
 
-#### 4. Based on Supplier
+#### 4. Create Stream by generate() based on Supplier()
 * The Stream created based on Supplier will continuously call the Supplier.get() method to generate the element. This kind of Stream does not save any elements, but **algorithms**, which can be used to represent infinite sequences. Therefore, Stream almost not takes up space, each element is calculated in real time when it is used.
 * For **an infinite sequence**, if directly call forEach() or count(), the system will enter an infinite loop since this sequence can never be calculated. Therefore, the correct way is to convert the infinite sequence to a finite sequence first, for example, use the **limit()** method can intercept the first few elements of the infinite sequence so that it is converted to a finite sequence, then call forEach() or count() on this finite sequence.
 
@@ -135,7 +135,7 @@ ls.forEach(System.out::println);
 9
 ```
 
-#### 6. Created by the iterate method in Stream:
+#### 6. Create Stream by iterate()
 ```
 /**
  * Create a infinite sequence from 1, the first is 1; the second is 1 + 1 which is 2; 
