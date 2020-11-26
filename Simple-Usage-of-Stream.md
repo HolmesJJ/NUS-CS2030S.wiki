@@ -65,3 +65,63 @@ fibonacci(48).toArray(BigInteger[]::new);
 
 ### q3.jshell
 ```
+/**
+ * n = 3
+ * k = 2
+ * 1 * 1 + 1 * 1 = 2
+ * fibs = 1, 1, 2
+ *
+ * n = 4, n = 5
+ * k = 3
+ * 1 * 1 + 2 * 1 = 3
+ * 1 * 1 * 2 * 2 = 5
+ * fibs = 1, 1, 2, 3, 5
+ *
+ * n = 6
+ * k = 5
+ * 3 * 1 + 5 * 1 = 8
+ * 3 * 1 + 5 * 2 = 13
+ * 3 * 2 + 5 * 3 = 21
+ * fibs = 1, 1, 2, 3, 5, 8, 13, 21
+ *
+ * f5 = f3 + f4 = 1 * f3 + 1 * f4 = f1 * f3 + f2 * f4
+ * f6 = f4 + f5 = 1 * f3 + 2 * f4 = f2 * f3 + f3 * f4
+ * f7 = f6 + f7 = 2 * f3 + 3 * f4 = f3 * f3 + f4 * f4
+ */
+
+import java.time.Instant;
+import java.time.Duration;
+
+List<BigInteger> generateFib(List<BigInteger> fibs) {
+    List<BigInteger> list = new ArrayList<>(fibs);
+    int k = list.size();
+    list.addAll(Stream.
+            iterate(0, i -> i < k - 1, i -> i + 1).
+            parallel().
+            map(i -> fibs.get(k - 2).
+                    multiply(fibs.get(i)).
+                    add(fibs.get(k - 1).
+                            multiply(fibs.get(i+1))
+                    )
+            ).
+            collect(Collectors.toList()));
+    System.out.println(list);
+    return list;
+}
+
+BigInteger findFibTerm(int n) {
+    List<BigInteger> fibList = new ArrayList<>();
+    fibList.add(BigInteger.ONE);
+    fibList.add(BigInteger.ONE);
+    Instant start = Instant.now();
+    while (fibList.size() < n) {
+        fibList = generateFib(fibList);
+    }
+    Instant stop = Instant.now();
+    System.out.println(Duration.between(start,stop).toMillis() + "ms");
+    return fibList.get(n-1);
+}
+
+findFibTerm(50000);
+/exit
+```
