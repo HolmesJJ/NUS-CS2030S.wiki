@@ -105,7 +105,6 @@ List<BigInteger> generateFib(List<BigInteger> fibs) {
                     )
             ).
             collect(Collectors.toList()));
-    System.out.println(list);
     return list;
 }
 
@@ -118,8 +117,8 @@ BigInteger findFibTerm(int n) {
         fibList = generateFib(fibList);
     }
     Instant stop = Instant.now();
-    System.out.println(Duration.between(start,stop).toMillis() + "ms");
-    return fibList.get(n-1);
+    System.out.println(Duration.between(start, stop).toMillis() + "ms");
+    return fibList.get(n - 1);
 }
 
 findFibTerm(50000);
