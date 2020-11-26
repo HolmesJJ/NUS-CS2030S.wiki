@@ -70,6 +70,11 @@
 </details>
 
 <details>
+<summary><strong>Recitation 10</strong></summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Simple-Usage-of-Stream">Simple Usage of Stream</a>
+</details>
+
+<details>
 <summary><strong>Lecture 12 </strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Asynchronous-Programming">Asynchronous Programming</a><br/>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/CompletableFuture">CompletableFuture</a>
