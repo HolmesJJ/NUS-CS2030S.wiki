@@ -74,6 +74,36 @@ public class LLTest {
         LazyList.intRange(1, 5).map(x -> x * x).print();
     }
 
+    public static void flatMapExample() {
+
+        /**
+         * Flatten the LazyList of LazyList to LazyList
+         * 
+         * 1. Recursively execute flatmap()
+         * 2. Recursively execute concat()
+         * LazyList.fromList(1, 2, 3, 4, 5) -- concat --> LazyList.fromList(6, 7, 8, 9, 10) -- concat -->
+         * LazyList.fromList(11, 12, 13, 14, 15)  -- concat --> LazyList.fromList(16, 17, 18, 19, 20)
+         * Equivalently:
+         * new LazyList<>((1), freeze(2)) -- concat --> new LazyList<>((6), freeze(7)) -- concat -->
+         * new LazyList<>((11), freeze(12)) -- concat --> new LazyList<>((16), freeze(17))
+         * Then we can get a flattened list "fll"
+         *
+         * From the source code of concat(), we know that the concat() will be called when the tail()
+         * is called each time until the tail() is empty, then connect the tail to another LazyList.
+         * So when the print is called:
+         * print fll1.head(), call fll1.tail(),
+         * call fll1.concat(), print fll2.head(), call fll2.tail(),
+         * ...
+         * call fll20.concat(), print fll20.head(), call fll20.tail(), fll20 is empty, end.
+         */
+        LazyList.fromList(
+                LazyList.fromList(1, 2, 3, 4, 5),
+                LazyList.fromList(6, 7, 8, 9, 10),
+                LazyList.fromList(11, 12, 13, 14, 15),
+                LazyList.fromList(16, 17, 18, 19, 20)
+        ).flatmap(x -> x).print();
+    }
+
     public static void filterExample() {
 
         /**
@@ -86,7 +116,7 @@ public class LLTest {
          * ...
          * print ll5.head(), call ll5.tail(), ll6 is empty, end.
          */
-        LazyList.intRange(1, 5).filter(x -> x % 2 == 0).map(x -> x * x).print();
+        LazyList.intRange(1, 5).filter(predInstrument(x -> x % 2 == 0, "FILTER: ")).map(x -> x * x).print();
     }
 }
 
@@ -107,14 +137,35 @@ intRange executing (2064) mapping executing (2064) 9 print executing (2064),
 intRange executing (3090) mapping executing (3090) 16 print executing (3090), 
 intRange executing (4105) mapping executing (4105) *)
 
+// flatMapExample
+flatmap executing (0) flatmap executing (509) flatmap executing (1022) flatmap executing (1537) flatmap executing (2051) concat executing (2051) concat executing (2053) concat executing (2053) concat executing (2053) (* 1 print executing (2054), 
+concat executing (3093) 2 print executing (3093), 
+concat executing (4117) 3 print executing (4117), 
+concat executing (5143) 4 print executing (5143), 
+concat executing (6159) 5 print executing (6159), 
+concat executing (7187) 6 print executing (7187), 
+concat executing (8216) 7 print executing (8216), 
+concat executing (9241) 8 print executing (9241), 
+concat executing (10254) 9 print executing (10254), 
+concat executing (11266) 10 print executing (11266), 
+concat executing (12294) 11 print executing (12294), 
+concat executing (13319) 12 print executing (13319), 
+concat executing (14331) 13 print executing (14331), 
+concat executing (15335) 14 print executing (15335), 
+concat executing (16350) 15 print executing (16350), 
+concat executing (17364) 16 print executing (17364), 
+concat executing (18382) 17 print executing (18382), 
+concat executing (19408) 18 print executing (19408), 
+concat executing (20413) 19 print executing (20413), 
+concat executing (21439) 20 print executing (21439), 
+concat executing (22468) *)
+
 // filterExample
-filter is executing at 0
-filter is executing at 514
-filter is executing at 1015
-filter is executing at 1530
-filter is executing at 2043
-mapping is executing at 2044
-mapping is executing at 2559
-mapping is executing at 3061
-(* 4 (3061), 16 (3582), *)
+intRange executing (0) filter executing (10) FILTER: 1
+intRange executing (524) filter executing (524) FILTER: 2
+mapping executing (546) (* 4 print executing (550), 
+intRange executing (2088) filter executing (2088) FILTER: 3
+intRange executing (2603) filter executing (2603) FILTER: 4
+mapping executing (2603) 16 print executing (2603), 
+intRange executing (4147) filter executing (4147) mapping executing (4147) *)
 ```
