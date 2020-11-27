@@ -138,7 +138,8 @@ intRange executing (3090) mapping executing (3090) 16 print executing (3090),
 intRange executing (4105) mapping executing (4105) *)
 
 // flatMapExample
-flatmap executing (0) flatmap executing (509) flatmap executing (1022) flatmap executing (1537) flatmap executing (2051) concat executing (2051) concat executing (2053) concat executing (2053) concat executing (2053) (* 1 print executing (2054), 
+flatmap executing (0) flatmap executing (509) flatmap executing (1022) flatmap executing (1537) flatmap executing (2051) 
+concat executing (2051) concat executing (2053) concat executing (2053) concat executing (2053) (* 1 print executing (2054), 
 concat executing (3093) 2 print executing (3093), 
 concat executing (4117) 3 print executing (4117), 
 concat executing (5143) 4 print executing (5143), 
