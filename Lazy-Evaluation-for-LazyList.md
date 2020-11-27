@@ -172,4 +172,19 @@ intRange executing (2088) filter executing (2088) FILTER: 3
 intRange executing (2603) filter executing (2603) FILTER: 4
 mapping executing (2603) 16 print executing (2603), 
 intRange executing (4147) filter executing (4147) mapping executing (4147) *)
+
+// addExample
+intRange executing (0) intRange executing (10) (* 2 print executing (15), 
+intRange executing (527) intRange executing (1042) 4 print executing (1042), 
+intRange executing (1558) intRange executing (2072) 6 print executing (2072), 
+intRange executing (2585) intRange executing (3087) 8 print executing (3087), 
+intRange executing (3589) intRange executing (4104) *)
+
+// elementWiseCombineExample
+intRange executing (0) mapping executing (5) elementWiseCombine executing (10) (* 6 print executing (15), 
+intRange executing (1046) intRange executing (2060) mapping executing (2060) elementWiseCombine executing (2060) 7 print executing (2060), 
+intRange executing (3076) intRange executing (4089) mapping executing (4089) elementWiseCombine executing (4089) 8 print executing (4089), 
+intRange executing (5106) intRange executing (6118) mapping executing (6118) elementWiseCombine executing (6118) 9 print executing (6118), 
+intRange executing (7144) intRange executing (8160) mapping executing (8160) elementWiseCombine executing (8160) *)
+
 ```
