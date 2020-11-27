@@ -1,5 +1,57 @@
 ```
+import java.time.Duration;
+import java.time.Instant;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 public class LLTest {
+
+    public static <T> Predicate<T> predInstrument(Predicate<T> p, String msg) {
+        /**
+         * return new Predicate<T>() {
+         *     @Override
+         *     public boolean test(T x) {
+         *         System.out.println(msg + x);
+         *         return p.test(x);
+         *     }
+         * };
+         */
+        return x -> {
+            System.out.println(msg + x);
+            return p.test(x);
+        };
+    }
+
+    public static <T, U> Function<T, U> funcInstrument(Function<T, U> f, String msg) {
+        /**
+         * return new Function<T, U>() {
+         *     @Override
+         *     public U apply(T x) {
+         *         System.out.println(msg + x);
+         *         return f.apply(x);
+         *     }
+         * }
+         */
+        return x-> {
+            System.out.println(msg + x);
+            return f.apply(x);
+        };
+    }
+
+    public static <T> T timeIt(Supplier<T> s, String msg) {
+        Instant start, end;
+        long timeTaken;
+        T value;
+        start = Instant.now();
+        value = s.get();
+        end = Instant.now();
+        timeTaken = Duration.between(start,end).toMillis();
+        System.out.printf("%s took %d ms%n",
+                msg,
+                timeTaken);
+        return value;
+    }
 
     public static void main(String[] args) {
 
