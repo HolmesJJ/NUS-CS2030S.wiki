@@ -55,6 +55,11 @@
 </details>
 
 <details>
+<summary><strong>Recitation 8</strong></summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Simple-Usage-of-Lazy-Evaluation">Simple Usage of Lazy Evaluation</a>
+</details>
+
+<details>
 <summary><strong>Lecture 10</strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Lazy-Evaluation-for-LazyList">Lazy Evaluation for LazyList</a>
 </details>
