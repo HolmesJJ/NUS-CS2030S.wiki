@@ -8,6 +8,10 @@ public class LLTest {
         mapExample();
         flatMapExample();
         filterExample();
+        addExample();
+        elementWiseCombineExample();
+        reduceExample();
+        sieveExample();
     }
 
     public static void initExample() {
@@ -120,6 +124,70 @@ public class LLTest {
          */
         LazyList.intRange(1, 5).filter(predInstrument(x -> x % 2 == 0, "FILTER: ")).map(x -> x * x).print();
     }
+
+    public static void addExample() {
+
+        /**
+         * 1. Recursively execute intRange() in two LazyLists
+         * 2. Recursively execute add()
+         *
+         * Evaluate the add() between two elements in two LazyLists, and print the result
+         */
+        LazyList.intRange(1, 5).add(LazyList.intRange(1, 10), Integer::sum).print();
+    }
+
+    public static void elementWiseCombineExample() {
+
+        /**
+         * 1 + 5 = 6, 2 + 5 = 7, 3 + 5 = 8, 4 + 5 = 9
+         *
+         * 1. Recursively execute intRange()
+         * 2. Recursively execute map()
+         *
+         * Evaluate the elementWiseCombine() between two elements in two LazyLists, and print the result
+         */
+        LazyList<Integer> ll = LazyList.intRange(1, 5);
+        LazyList<Integer> twos = ll.map(x -> 5);
+        ll.elementWiseCombine(twos, Integer::sum).print();
+    }
+
+    public static void reduceExample() {
+
+        /**
+         * 1 * 1 + 2 * 2 + 3 * 3 + 4 * 4 + 5 * 5 = 30
+         *
+         * 1. Recursively execute intRange()
+         * 2. Recursively execute map()
+         *
+         * Evaluate the reduce() between the current element in the LazyList and the accumulated result
+         */
+        int result = LazyList.intRange(1, 5)
+                .map(x -> x * x)
+                .reduce(0, Integer::sum);
+        System.out.println(result);
+
+        /**
+         * Factorial
+         * 1 * 2 * 3 * 4 = 24
+         *
+         * 1. Recursively execute intRange()
+         * 2. Recursively execute map()
+         *
+         * Evaluate the reduce() between the current element in the LazyList and the accumulated result
+         */
+        int factorial = LazyList.intRange(1, 5)
+                .reduce(1, (x, y) -> x * y);
+        System.out.println(factorial);
+    }
+
+    public static void sieveExample() {
+
+        /**
+         * Find the first 5 primes
+         */
+        LazyList<Integer> primes = LazyList.sieve(LazyList.integersFrom(2));
+        primes.limit(5).print();
+    }
 }
 
 /* Oputput */
@@ -191,10 +259,35 @@ intRange executing (5106) intRange executing (6118) mapping executing (6118) ele
 intRange executing (7144) intRange executing (8160) mapping executing (8160) elementWiseCombine executing (8160) *)
 
 // reduceExample
-intRange executing (0) mapping executing (5) reduce executing (6) intRange executing (1031) mapping executing (1031) 
-reduce executing (1031) intRange executing (2048) mapping executing (2048) reduce executing (2048) intRange executing (3074) 
-mapping executing (3074) reduce executing (3074) intRange executing (4100) mapping executing (4100) reduce executing (4100) 30
+intRange executing (0) mapping executing (5) reduce executing (6) 
+intRange executing (1031) mapping executing (1031) reduce executing (1031) 
+intRange executing (2048) mapping executing (2048) reduce executing (2048) 
+intRange executing (3074) mapping executing (3074) reduce executing (3074) 
+intRange executing (4100) mapping executing (4100) reduce executing (4100) 30
 
-intRange executing (4100) reduce executing (4101) intRange executing (4616) reduce executing (4616) intRange executing (5117) 
-reduce executing (5117) intRange executing (5627) reduce executing (5627) intRange executing (6127) reduce executing (6127) 24
+intRange executing (4100) reduce executing (4101) 
+intRange executing (4616) reduce executing (4616) 
+intRange executing (5117) reduce executing (5117) 
+intRange executing (5627) reduce executing (5627) 
+intRange executing (6127) reduce executing (6127) 24
+
+// sieveExample
+integersFrom executing (0) sieve executing (8) (* 2 print executing (17), 
+integersFrom executing (525) filter executing (525) sieve executing (548) 3 print executing (548), 
+integersFrom executing (1567) filter executing (1567) 
+integersFrom executing (1567) filter executing (1567) filter executing (1567) 
+sieve executing (1567) 5 print executing (1567), 
+integersFrom executing (3093) filter executing (3093) 
+integersFrom executing (3093) filter executing (3093) filter executing (3093) filter executing (3093) 
+sieve executing (3093) 7 print executing (3093), 
+integersFrom executing (5137) filter executing (5137) 
+integersFrom executing (5137) filter executing (5137) filter executing (5137) 
+integersFrom executing (5650) filter executing (5650) 
+integersFrom executing (5650) filter executing (5650) filter executing (5650) filter executing (5650) 
+filter executing (5650) 
+sieve executing (5650) 11 print executing (5650), 
+integersFrom executing (8206) filter executing (8206) 
+integersFrom executing (8206) filter executing (8206) filter executing (8206) filter executing (8206) 
+filter executing (8206) filter executing (8206) 
+sieve executing (8206) *)
 ```
