@@ -12,6 +12,8 @@ public class LLTest {
         elementWiseCombineExample();
         reduceExample();
         sieveExample();
+        fibonacciExample();
+        fibonacciMemoExample();
     }
 
     public static void initExample() {
@@ -188,6 +190,50 @@ public class LLTest {
         LazyList<Integer> primes = LazyList.sieve(LazyList.integersFrom(2));
         primes.limit(5).print();
     }
+
+    public static LazyList<Integer> fib;
+    public static void fibonacciExample() {
+        // 0, 1, 1, 2, 3, 5, 8, 13, 21 ...
+        fib = new LazyList<Integer>(0,
+                new Supplier<LazyList<Integer>>() {
+                    @Override
+                    public LazyList<Integer> get() {
+                        return new LazyList<Integer>(1,
+                                new Supplier<LazyList<Integer>>() {
+                                    @Override
+                                    public LazyList<Integer> get() {
+                                        return fib.elementWiseCombine(fib.tail(),
+                                                Integer::sum);
+                                    }
+                                });
+                    }
+                });
+        timeIt(()-> fib.get(5), "fib 5");
+        timeIt(()-> fib.get(6), "fib 6");
+        timeIt(()-> fib.get(7), "fib 7");
+    }
+
+    public static MemoLazyList<Integer> fibMemo;
+    public static void fibonacciMemoExample() {
+        // 0, 1, 1, 2, 3, 5, 8, 13, 21 ...
+        fibMemo = new MemoLazyList<Integer>(0, Memo.make(
+                new Supplier<MemoLazyList<Integer>>() {
+                    @Override
+                    public MemoLazyList<Integer> get() {
+                        return new MemoLazyList<Integer>(1, Memo.make(
+                                new Supplier<MemoLazyList<Integer>>() {
+                                    @Override
+                                    public MemoLazyList<Integer> get() {
+                                        return fibMemo.elementWiseCombine(fibMemo.tail(),
+                                                Integer::sum);
+                                    }
+                                }));
+                    }
+                }));
+        timeIt(()-> fibMemo.get(5), "fib 5");
+        timeIt(()-> fibMemo.get(6), "fib 6");
+        timeIt(()-> fibMemo.get(7), "fib 7");
+    }
 }
 
 /* Oputput */
@@ -290,4 +336,14 @@ integersFrom executing (8206) filter executing (8206)
 integersFrom executing (8206) filter executing (8206) filter executing (8206) filter executing (8206) 
 filter executing (8206) filter executing (8206) 
 sieve executing (8206) *)
+
+// fibonacciExample
+fib 5 took 3554 ms
+fib 6 took 7132 ms
+fib 7 took 13240 ms
+
+// fibonacciMemoExample
+fib 5 took 1549 ms
+fib 6 took 513 ms
+fib 7 took 512 ms
 ```
