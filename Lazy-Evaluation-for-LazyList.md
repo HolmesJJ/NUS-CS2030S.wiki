@@ -6,6 +6,8 @@ public class LLTest {
         initExample();
         printExample();
         mapExample();
+        flatMapExample();
+        filterExample();
     }
 
     public static void initExample() {
