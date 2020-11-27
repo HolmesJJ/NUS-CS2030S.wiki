@@ -178,7 +178,8 @@ public class LazyList<T> {
         LazyList<T> me = this;
         System.out.print("(* ");
         while (!me.isEmpty()) {
-            System.out.println(me.head() + " print executing (" + (System.currentTimeMillis() - START_TIME) + "), ");
+            System.out.println(me.head() + " print executing (" + 
+                    (System.currentTimeMillis() - START_TIME) + "), ");
             me = me.tail();
         }
         System.out.println("*)");
@@ -810,7 +811,8 @@ public class MemoLazyList<T> {
         MemoLazyList<T> me = this;
         System.out.print("(* ");
         while (!me.isEmpty()) {
-            System.out.println(me.head() + " print executing (" + (System.currentTimeMillis() - START_TIME) + "), ");
+            System.out.println(me.head() + " print executing (" + 
+                    (System.currentTimeMillis() - START_TIME) + "), ");
             me = me.tail();
         }
         System.out.println("*)");
