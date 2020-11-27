@@ -182,9 +182,19 @@ intRange executing (3589) intRange executing (4104) *)
 
 // elementWiseCombineExample
 intRange executing (0) mapping executing (5) elementWiseCombine executing (10) (* 6 print executing (15), 
-intRange executing (1046) intRange executing (2060) mapping executing (2060) elementWiseCombine executing (2060) 7 print executing (2060), 
-intRange executing (3076) intRange executing (4089) mapping executing (4089) elementWiseCombine executing (4089) 8 print executing (4089), 
-intRange executing (5106) intRange executing (6118) mapping executing (6118) elementWiseCombine executing (6118) 9 print executing (6118), 
+intRange executing (1046) intRange executing (2060) mapping executing (2060) elementWiseCombine executing (2060) 
+7 print executing (2060), 
+intRange executing (3076) intRange executing (4089) mapping executing (4089) elementWiseCombine executing (4089) 
+8 print executing (4089), 
+intRange executing (5106) intRange executing (6118) mapping executing (6118) elementWiseCombine executing (6118) 
+9 print executing (6118), 
 intRange executing (7144) intRange executing (8160) mapping executing (8160) elementWiseCombine executing (8160) *)
 
+// reduceExample
+intRange executing (0) mapping executing (5) reduce executing (6) intRange executing (1031) mapping executing (1031) 
+reduce executing (1031) intRange executing (2048) mapping executing (2048) reduce executing (2048) intRange executing (3074) 
+mapping executing (3074) reduce executing (3074) intRange executing (4100) mapping executing (4100) reduce executing (4100) 30
+
+intRange executing (4100) reduce executing (4101) intRange executing (4616) reduce executing (4616) intRange executing (5117) 
+reduce executing (5117) intRange executing (5627) reduce executing (5627) intRange executing (6127) reduce executing (6127) 24
 ```
