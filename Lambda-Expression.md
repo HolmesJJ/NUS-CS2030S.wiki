@@ -10,6 +10,12 @@ Function<Integer, Integer> addN(int n /* final External variable */) {
     Function<Integer,Integer> result = x /* Expression parameter */ -> x + n;
     return result;
 }
+
+Function<Integer, Integer> add5 = addN(5);
+add5.apply(7);
+
+/* Output */
+12
 ```
 
 ## Closure Principle
@@ -56,6 +62,9 @@ public static void main(String[] args) {
 [0, 4, 7, 1, 2, 8, 3, 9, 5]
 [0, 4, 7, 1, 2, 8, 3, 9, 5, 6]
 ```
+
+## Memory model
+
 
 
 which have two common advantages:
