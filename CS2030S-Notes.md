@@ -48,6 +48,11 @@
 </details>
 
 <details>
+<summary><strong>Recitation 7</strong></summary>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Simple-Usage-of-Sandbox">Simple Usage of Sandbox</a>
+</details>
+
+<details>
 <summary><strong>Lecture 9</strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Eager-Evaluation-VS-Lazy-Evaluation">Eager Evaluation VS Lazy Evaluation</a><br/>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Lazy-Evaluation-for-LazyList">Lazy Evaluation for LazyList</a>
