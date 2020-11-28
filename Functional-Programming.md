@@ -19,6 +19,7 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 | `Stream<T>` | `of()` | `map()` |
 | `ArrayList<T>` | `Arrays.asList()` | None (Can be provided as following example below) |
 | `Function<T, U>` | Java’s assignment of Lambda expression | `andThen()` |
+| `CompletableFuture<T>` | `runAsync()`, `supplyAsync()`, `failedFuture()`, `completedFuture()`, etc. | `thenApply()` |
 
 #### `map()` of `ArrayList<T>`
 ```
@@ -165,3 +166,16 @@ public static void associativityExample() {
 | :----: | :----: | :----: |
 | `Optional<T>` | `of()` | `flatMap()` |
 | `Stream<T>` | `of()` | `flatMap()` |
+| `ArrayList<T>` | `Arrays.asList()` | None (Can be provided as following example below) |
+| `CompletableFuture<T>` | `runAsync()`, `supplyAsync()`, `failedFuture()`, `completedFuture()`, etc. | `thenCompose()` |
+
+#### `flatMap()` of `ArrayList<T>`
+```
+<T,U> ArrayList<U> flatmap(Function<T, List<U>> f, List<T> list) {
+    ArrayList<U> result = new ArrayList<>();
+    for (T items : list) {
+        result.addAll(f.apply(items));
+    }
+    return result;
+}
+```
