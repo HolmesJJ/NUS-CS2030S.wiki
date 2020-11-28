@@ -31,6 +31,19 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 }
 ```
 
+#### `filter()` of `ArrayList<T>`
+```
+<T> ArrayList<T> list(Predicate<T> p, List<T> list) {
+    ArrayList<T> result = new ArrayList<>();
+    for (T item : list) {
+        if (p.test(item)) {
+            result.add(item);
+        }
+    }
+    return result;
+}
+```
+
 #### `Constructor` and `map()` of `Function<T, U>`
 ```
 // The Constructor is Java’s assignment of Lambda expression
