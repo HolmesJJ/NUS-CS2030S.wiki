@@ -15,14 +15,14 @@ Function<Integer, Integer> addN(int n /* final External variable */) {
 ## Closure Principle
 * Lambda expression is a **closure**. The **closure** will copy external variables and keep them inside the **closure**. If the **closure** is executed asynchronously, even if the external variables are released in the `main()` thread, the variables can still be accessed in the Lambda expression
 * Since updating ecternal variables in lambda expressions is not thread safe, external variable must be **final** or **effectively final** (compiler will flag error if they are changed)
-* **final** is easier to understand, but how to understand **effectively final**? In the following example, List is a valid final variable. But the problem is that List is a **mutable object**. If the following method is called by multiple threads, Concurrency issue will happen.
+* **final** is easier to understand, but how to understand **effectively final**? In the following example, List is a valid final variable. But the problem is that List is a **mutable object**. If the following method is called by multiple threads, concurrency issue will happen.
 
 ```
 public static void main(String[] args) {
 
     List<Integer> list = new ArrayList<>();
     Function<Integer, Integer> function = (x) -> {
-        list.add(x);
+        list.add(x); /* list is effectively final variable */
         return x;
     };
 
