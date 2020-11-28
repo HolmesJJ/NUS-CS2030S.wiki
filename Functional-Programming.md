@@ -23,7 +23,7 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 
 #### `map()` of `ArrayList<T>`
 ```
-<T,U> ArrayList<U> map(ArrayList<T> list, Function<T,U> f) {
+<T,U> ArrayList<U> map(Function<T,U> f, ArrayList<T> list) {
     ArrayList<U> result = new ArrayList<>();
     for (T item: list) {
         result.add(f.apply(item));
@@ -34,7 +34,7 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 
 #### `filter()` of `ArrayList<T>`
 ```
-<T> ArrayList<T> list(Predicate<T> p, List<T> list) {
+<T> ArrayList<T> filter(Predicate<T> p, List<T> list) {
     ArrayList<T> result = new ArrayList<>();
     for (T item : list) {
         if (p.test(item)) {
@@ -178,4 +178,102 @@ public static void associativityExample() {
     }
     return result;
 }
+```
+
+### `map()`, `filter()` and `flatMap()` of `ArrayList<T>` Example
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                map(String::toUpperCase,
+                        intoWords("The rain in Spain falls mainly in the plain"))
+        );
+
+        System.out.println(
+                map(String::toUpperCase,
+                        filter(s -> isEven(s.length()),
+                                intoWords("The rain in Spain falls mainly in the plain")))
+        );
+
+        System.out.println(
+                map(Main::stringReverse,
+                        filter(word -> word.contains("i"),
+                                intoWords("The rain in Spain falls mainly in the plain")))
+        );
+
+        System.out.println(
+                map(Main::stringToList,
+                        intoWords("CS2030 is great fun"))
+        );
+
+        System.out.println(
+                flatmap(Main::stringToList,
+                        intoWords("CS2030 is great fun"))
+        );
+    }
+
+    public static <T,U> ArrayList<U> map(Function<T,U> f, ArrayList<T> list) {
+        ArrayList<U> result = new ArrayList<>();
+        for (T item: list) {
+            result.add(f.apply(item));
+        }
+        return result;
+    }
+
+    public static <T,U> ArrayList<U> flatmap(Function<T, List<U>> f, List<T> list) {
+        ArrayList<U> result = new ArrayList<>();
+        for (T items : list) {
+            result.addAll(f.apply(items));
+        }
+        return result;
+    }
+
+    public static <T> ArrayList<T> filter(Predicate<T> p, List<T> list) {
+        ArrayList<T> result = new ArrayList<>();
+        for (T item : list) {
+            if (p.test(item)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
+    public static ArrayList<String> intoWords(String sentence) {
+        ArrayList<String> result = new ArrayList<>();
+        //Add each word into the result list
+        new Scanner(sentence).forEachRemaining(result::add);
+        return result;
+    }
+
+    public static boolean isEven(int n) {
+        return n % 2 == 0;
+    }
+
+    public static String stringReverse(String s) {
+        return new String(new StringBuffer(s).reverse());
+    }
+
+    public static ArrayList<String> stringToList(String s) {
+        ArrayList<String> result = new ArrayList<>();
+        for (char c : s.toCharArray()) {
+            result.add(new String(new char[]{c}));
+        }
+        return result;
+    }
+}
+
+/* Output */
+[THE, RAIN, IN, SPAIN, FALLS, MAINLY, IN, THE, PLAIN]
+[RAIN, IN, MAINLY, IN]
+[niar, ni, niapS, ylniam, ni, nialp]
+[[C, S, 2, 0, 3, 0], [i, s], [g, r, e, a, t], [f, u, n]]
+[C, S, 2, 0, 3, 0, i, s, g, r, e, a, t, f, u, n]
 ```
