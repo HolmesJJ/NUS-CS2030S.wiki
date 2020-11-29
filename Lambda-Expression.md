@@ -2,8 +2,8 @@
 Lambda expression is also called **anonymous function**, usually contain 4 parts:
 * Code block
 * Expression parameter
-* Internal variable
-* External variable
+* Internal variables
+* External variables
 
 ```
 Function<Integer, Integer> addN(int n /* final External variable */) {
