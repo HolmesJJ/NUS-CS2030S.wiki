@@ -262,9 +262,10 @@ t is false
 <br />
 When using generic, we can also limit the **upper** and **lower** boundaries of the generic formal parameters. For example, the generic formal parameters are only allowed to pass in **a certain type of superclass** or **a certain type of subclass**.
 
-### Add an upper boundary for generic, that is, the formal parameters passed in must be a subclass of the specified class
+### Define an **upper** or **lower** boundary for **Normal Method**
+The formal parameters passed in must be a subclass of the specified class
 ```
-public void showKeyValue1(Generic<? extends Number> obj){
+public static void showValue(Generic<? extends Number> obj) {
     System.out.println("key is " + obj.getKey());
 }
 
@@ -276,10 +277,48 @@ public static void main(String[] args) {
 
     // The compiler will throw an error for this line of code
     // because String is not a subclass of Number
-    // showKeyValue1(generic1);
-    showKeyValue1(generic2);
-    showKeyValue1(generic3);
-    showKeyValue1(generic4);
+    // showValue(generic1);
+    showValue(generic2);
+    showValue(generic3);
+    showValue(generic4);
+}
+```
+
+### Define an **upper** or **lower** boundary for **Generic Class**
+The formal parameters passed in must be a subclass of the specified class
+```
+// This is a Generic Class as mentioned above
+public class Generic<T extends Number> {
+    private T key;
+
+    public Generic(T key) {
+        this.key = key;
+    }
+
+    public T getKey() {
+        return key;
+    }
+}
+
+### Define an **upper** or **lower** boundary for **Generic Method**
+The formal parameters passed in must be a subclass of the specified class
+<br />
+Must be defined on the <T> between public and the return type 
+```
+/**
+ * public <T> T showKeyName(Generic<T extends Number> container)，
+ * the compiler will throw an error："Unexpected bound"
+ */
+public <T extends Number> T showKey(Generic<T> container) {
+    System.out.println("container key: " + container.getKey());
+    T test = container.getKey();
+    return test;
+}
+
+public static void main(String[] args) {
+    // The compiler will throw an error for this line of code
+    // because String is not a subclass of Number
+    // Generic<String> generic1 = new Generic<String>("11111");
 }
 ```
 
