@@ -228,7 +228,8 @@ public class Generic<T> {
 ```
 public class StaticGeneric<T> {
     /**
-     * 如果在类中定义使用泛型的静态方法，需要添加额外的泛型声明（将这个方法定义成泛型方法）
+     * If you define a static method using generic, you need to add an additional generic declaration 
+     * to define this method as a generic method
      * Static methods cannot use the generic type parameter that has been declared in a Generic Class such as T
      * For example: public static void show(T t) { ... }, compilation error will be thrown:
      *              "StaticGeneric cannot be refrenced from static context"
@@ -257,5 +258,29 @@ t is false
 ```
 
 ## Generic Wildcard
+[Generic Type Parameter and Generic Wildcard](https://github.com/HolmesJJ/NUS-CS2030S/wiki/Generic-Type-Parameter-and-Generic-Wildcard)
+<br />
+When using generic, we can also limit the **upper** and **lower** boundaries of the generic formal parameters. For example, the generic formal parameters are only allowed to pass in **a certain type of superclass** or **a certain type of subclass**.
+
+### Add an upper boundary for generic, that is, the formal parameters passed in must be a subclass of the specified class
+```
+public void showKeyValue1(Generic<? extends Number> obj){
+    System.out.println("key is " + obj.getKey());
+}
+
+public static void main(String[] args) {
+    Generic<String> generic1 = new Generic<String>("11111");
+    Generic<Integer> generic2 = new Generic<Integer>(2222);
+    Generic<Float> generic3 = new Generic<Float>(2.4f);
+    Generic<Double> generic4 = new Generic<Double>(2.56);
+
+    // The compiler will throw an error for this line of code
+    // because String is not a subclass of Number
+    // showKeyValue1(generic1);
+    showKeyValue1(generic2);
+    showKeyValue1(generic3);
+    showKeyValue1(generic4);
+}
+```
 
 ## Generic Array
