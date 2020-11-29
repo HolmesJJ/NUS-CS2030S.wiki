@@ -1,13 +1,14 @@
 # Definition
-Lambda expression is also called **anonymous function**, usually contain 3 parts:
+Lambda expression is also called **anonymous function**, usually contain 4 parts:
 * Code block
 * Expression parameter
+* Internal variable
 * External variable
 
 ```
 Function<Integer, Integer> addN(int n /* final External variable */) {
     /* Code block */
-    Function<Integer,Integer> result = x /* Expression parameter */ -> x + n;
+    Function<Integer,Integer> result /* Internal variable */ = x /* Expression parameter */ -> x + n;
     return result;
 }
 
@@ -19,7 +20,7 @@ add5.apply(7);
 ```
 
 ## Closure Principle
-* Lambda expression is a **closure**. The **closure** will copy external variables and keep them inside the **closure**. If the **closure** is executed asynchronously, even if the external variables are released in the `main()` thread, the variables can still be accessed in the Lambda expression
+* Lambda expression is a **closure**. The internal and external variables will be copied from the stack into a **closure** object (in the heap). If the **closure** object is executed asynchronously, even if the internal and external variables are released in the `main()` thread, the variables can still be accessed in the Lambda expression
 * Since updating ecternal variables in lambda expressions is not thread safe, external variable must be **final** or **effectively final** (compiler will flag error if they are changed)
 * **final** is easier to understand, but how to understand **effectively final**? In the following example, List is a valid final variable. But the problem is that List is a **mutable object**. If the following method is called by multiple threads, concurrency issue will happen.
 
@@ -64,10 +65,10 @@ public static void main(String[] args) {
 ```
 
 ## Memory model
+<img width="788" alt="upper_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100535372-571b1880-3253-11eb-908c-1326952b57c9.png">
 
 
-
-which have two common advantages:
+## Common Advantages
 1. Performance optimization
 2. Easy to write
 
