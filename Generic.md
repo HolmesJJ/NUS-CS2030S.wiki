@@ -299,6 +299,7 @@ public class Generic<T extends Number> {
         return key;
     }
 }
+```
 
 ### Define an **upper** or **lower** boundary for **Generic Method**
 The formal parameters passed in must be a subclass of the specified class
