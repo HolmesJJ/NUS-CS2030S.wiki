@@ -269,6 +269,11 @@ public class LazyList<T> {
         if (this.isEmpty()) {
             return LazyList.makeEmpty();
         } else {
+            /**
+             * flatMap() should be Lazy Evaluation, but has to make it Eager Evaluation 
+             * at here since the return type is LazyList<R>, which must execute the
+             * flatmap() first
+             */
             return f.apply(this.head())
                     .concat(this.tail().flatmap(f));
         }
