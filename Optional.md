@@ -286,8 +286,8 @@ Oliver
 Exception in thread "main" java.lang.NullPointerException
 ```
 
-### map() VS flatMap() (Ignore super and extand)
+### map() VS flatMap()
 | Method | Function Input | Function Output | Return |
 | :----: | :----: | :----: | :----: |
-| `map()` | `T` | `U` | `Optional<U>` |
-| `flatMap()` | `T` | `Optional<U>` | `Optional<U>` |
+| `map()` | `? super T` | `? extends U` | `Optional<U>` |
+| `flatMap()` | `? super T` | `? extends Optional<? extends U>` | `Optional<U>` |
