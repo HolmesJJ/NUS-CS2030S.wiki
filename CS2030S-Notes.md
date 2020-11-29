@@ -77,7 +77,7 @@
 <details>
 <summary><strong>Lecture 11</strong></summary>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Stream">Stream</a><br/>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Parallel-Stream">Parallel Stream</a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Parallel-Stream">Parallel Stream</a><br/>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Optional">Optional</a>
 </details>
 
