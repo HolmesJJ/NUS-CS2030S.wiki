@@ -326,3 +326,11 @@ public static void main(String[] args) {
 ```
 
 ## Generic Array
+Java does not support Generic Array. The following code will throw an error
+```
+List<String>[] ls = new ArrayList<String>[10];
+```
+but the following code can work
+```
+List<String>[] ls = new ArrayList[10]
+```
