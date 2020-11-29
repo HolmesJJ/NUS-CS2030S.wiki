@@ -38,7 +38,8 @@
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Calculator">Calculator</a><br/>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Lambda-Expression">Lambda Expression</a><br/>
 <a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Single-Abstract-Method-(SAM)">Single Abstract Method (SAM)</a><br/>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Method-Reference">Method Reference</a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Method-Reference">Method Reference</a><br/>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Functional-Interface">Functional Interface</a>
 </details>
 
 <details>
