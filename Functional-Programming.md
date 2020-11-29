@@ -1,12 +1,13 @@
-The meaning of functional programming:
+# Meaning
 1. Simplify the codes and improve coding efficiency
 2. Reduce performance wastes
 
+# Pure Function
 
-## Functor
+# Functor
 A functor is a **Generic Type** that contains a thing (also known as payload), and provides a **Constructor** (`make()`, also known as `of()`), and a `map()` method that transforms the payload.
 
-### Functor Laws
+## Functor Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
 | Identity | The value of `make(t).map(x -> x)` **equals to** the value of `make(t)`, <br /> which is `make(t).map(x -> x).get()` **equals to**  `make(t).get()` | `make(t)`: t <br /> `make(t).map(x -> x)`: t |
@@ -62,17 +63,17 @@ boolStringFunc.andThen(String::length);
 * The calculations in Functional Programming are all done by Functor and do not directly operate the value in the Functor.
 * The functor itself has an external interface (`map()` method). The function passed in via the interface (`map()` method) is the operator to change the value in the Functor.
 
-## Monad
+# Monad
 A Monad is a **Parametrized Type** that contains a thing, along with a **Constructor** (`of()`, also known as `unit()`), and a method `flatmap()` (also known as `bind()`).
 
-### Monad Laws
+## Monad Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
 | Left Identity | `of(t).flatMap(f)` == f(t), <br /> which is `of(t).flatMap(f).get()` **equals to** `f.apply(of(t).get()).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
 | Right Identity | The value of `of(t).flatMap(t -> of(t))` **equals to** the value of `of(t)`, <br /> which is `of(t).flatMap(t -> of(t)).get()` **equals to** `of(t).get()` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
 | Associativity | The value of `of(t).flatMap(f).flatMap(g)` **equals to** the value of `of(t).flatMap(t -> f(t).flatMap(g))`, <br /> which is `of(t).flatMap(f).flatMap(g).get()` **equals to** `of(t).flatMap(t -> f(t).flatMap(g)).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) <br /> `of(t).flatMap(f).flatMap(g)`: g(f(t)) <br /><br /> `of(t)`: t <br /> `t -> f(t).flatMap(g))`: g(f(t)) <br /> `of(t).flatMap(t -> f(t).flatMap(g))`: g(f(t)) |
 
-#### Right Identity Example
+### Right Identity Example
 ```
 /**
  * t: [Arrays.asList("A", "B"), Arrays.asList("C", "D"), Arrays.asList("E", "F")]
@@ -107,7 +108,7 @@ public static void rightIdentityExample() {
 [[A, B], [C, D], [E, F]]
 ```
 
-#### Associativity Example
+### Associativity Example
 ```
 public static void associativityExample() {
     /**
