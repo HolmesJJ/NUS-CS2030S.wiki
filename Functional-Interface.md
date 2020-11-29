@@ -422,6 +422,97 @@ Predicate f = "abc"::equals;
 // so the simplification cannot be continued
 ```
 
+### test
+```
+/**
+ * Find all eligible elements
+ */
+public static void predicateTest(List<Integer> list, Predicate<Integer> predicate) {
+    for (Integer n : list) {
+        if (predicate.test(n)) {
+            System.out.print(n + " ");
+        }
+    }
+}
+
+public static void main(String[] args) {
+    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+    System.out.println("\nAll even numbers: ");
+    predicateTest(list, n -> n % 2 == 0);
+    System.out.println("\nAll numbers greater than 3: ");
+    predicateTest(list, n -> n > 3);
+}
+
+/* Output */
+All even numbers: 
+2 4 6 8 
+All numbers greater than 3: 
+4 5 6 7 8 9 
+```
+
+### and
+```
+/**
+ * A string must contain both uppercase "H" and uppercase "W"
+ */
+private static void predicateAnd(Predicate<String> one, Predicate<String> two) {
+    boolean isValid = one.and(two).test("Helloworld");
+    System.out.println("Does the string meet the requirements: " + isValid);
+}
+
+public static void main(String[] args) {
+    predicateAnd(s -> s.contains("H"), s -> s.contains("W"));
+}
+
+/* Output */
+Does the string meet the requirements: false
+```
+
+### or
+```
+/**
+ * A string must contain uppercase "H" or uppercase "W"
+ */
+private static void predicateOr(Predicate<String> one, Predicate<String> two) {
+    boolean isValid = one.or(two).test("Helloworld");
+    System.out.println("Does the string meet the requirements: " + isValid);
+}
+
+public static void main(String[] args) {
+    predicateOr(s -> s.contains("H"), s -> s.contains("W"));
+}
+
+/* Output */
+Does the string meet the requirements: true
+```
+
+### negate
+```
+/**
+ * Invert the original Predicate
+ */
+public static void predicateNegate(List<Integer> list, Predicate<Integer> predicate) {
+    for (Integer n : list) {
+        if (predicate.negate().test(n)) {
+            System.out.print(n + " ");
+        }
+}
+
+public static void main(String[] args) {
+    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+    System.out.println("\nAll odd numbers: ");
+    predicateTest2(list, n -> n % 2 == 0);
+    System.out.println("\nAll numbers less than or equal to 3: ");
+    predicateTest2(list, n -> n > 3);
+}
+
+/* Output */
+All odd numbers: 
+1 3 5 7 9
+All numbers less than or equal to 3: 
+1 2 3
+```
+
 #### Example 1
 ```
 private static void predicateExample1() {
@@ -453,92 +544,127 @@ true
 true
 ```
 
-#### test
+#### Example 2 Find all the elements whose gender is female and whose name is 5 letters
 ```
-public static void predicateTest(List<Integer> list, Predicate<Integer> predicate) {
-    for (Integer n : list) {
-        if (predicate.test(n)) {
-            System.out.print(n + " ");
+private static List<String> filter(String[] array, Predicate<String> one,
+                                       Predicate<String> two) {
+        List<String> list = new ArrayList<>();
+        for (String info : array) {
+            if (one.and(two).test(info)) {
+                list.add(info);
+            }
         }
+        return list;
     }
-}
 
 public static void main(String[] args) {
-    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
-    System.out.println("\nAll even numbers: ");
-    predicateTest(list, n -> n % 2 == 0);
-    System.out.println("\nAll numbers greater than 3: ");
-    predicateTest(list, n -> n > 3);
+    String[] array = {"James,female", "Amelia,female", "Henry,male", "Logan,female"};
+    List<String> list = filter(array,
+        s -> "female".equals(s.split(",")[1]),
+        s -> s.split(",")[0].length() == 5);
+    System.out.println(list);
 }
 
 /* Output */
-All even numbers: 
-2 4 6 8 
-All numbers greater than 3: 
-4 5 6 7 8 9 
+[James,female, Logan,female]
 ```
 
-#### and
+## Supplier
 ```
-/**
- * A string must contain both uppercase "H" and uppercase "W"
+/* Supplier source code */
+@FunctionalInterface
+public interface Supplier<T> {
+
+    T get();
+}
+```
+
+To define a Supplier object, the traditional way is as follows:
+```
+Supplier s = new Supplier() {
+    @Override
+    public Object get() {
+        return "abc".toLowerCase();
+    }
+};
+
+Supplier<String> s2 = new Supplier<String>() {
+    @Override
+    public String get() {
+        return "abc".toString();
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+Supplier s = () -> {
+    return "abc".toLowerCase();
+};
+
+Supplier<String> s2 = () -> {
+    return "abc".toString();
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+Supplier s = () -> "abc".toLowerCase();
+
+Supplier<String> s2 = () -> "abc"::toString;
+```
+
+However, this is not the simplest, here is just calling the toLowerCase static method in String class, so it can be further simplified as follow:
+```
+/* Call the static method toLowerCase in String */
+ * 1. String is class
+ * 2. toLowerCase is a method in String class
+ * String.toLowerCase and String.toString don't have parameters, which can be simplified:
  */
-private static void predicateAnd(Predicate<String> one, Predicate<String> two) {
-    boolean isValid = one.and(two).test("Helloworld");
-    System.out.println("Does the string meet the requirements: " + isValid);
+Supplier s = "abc"::toLowerCase;
+
+Supplier<String> s2 = "abc"::toString;
+```
+
+#### Example 1
+```
+private static String supplierExample1(Supplier<String> supplier) {
+    return function.get(); 
 }
 
 public static void main(String[] args) {
-    predicateAnd(s -> s.contains("H"), s -> s.contains("W"));
+    String msgA = "Hello ";
+    String msgB = "World"; 
+    System.out.println(getString(() -> msgA + msgB));
 }
 
 /* Output */
-Does the string meet the requirements: false
+Hello World
 ```
 
-#### or
+#### Example 2 Find the maximum value of an array element
 ```
-/**
- * A string must contain uppercase "H" or uppercase "W"
- */
-private static void predicateOr(Predicate<String> one, Predicate<String> two) {
-    boolean isValid = one.or(two).test("Helloworld");
-    System.out.println("Does the string meet the requirements: " + isValid);
+public static int getMax(Supplier<Integer> supplier) {
+    return supplier.get();
 }
 
 public static void main(String[] args) {
-    predicateOr(s -> s.contains("H"), s -> s.contains("W"));
-}
-
-/* Output */
-Does the string meet the requirements: true
-```
-
-#### negate
-```
-/**
- * Invert the original Predicate
- */
-public static void predicateNegate(List<Integer> list, Predicate<Integer> predicate) {
-    for (Integer n : list) {
-        if (predicate.negate().test(n)) {
-            System.out.print(n + " ");
+    int arr[] = {21, 23, 24, 52, 34, 213};
+    int maxNum = getMax(() -> {
+        // Find the maximum value
+        int max = arr[0];
+        for (int i : arr) {
+            if (i > max) {
+                max = i;
+            }
         }
-}
-
-public static void main(String[] args) {
-    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
-    System.out.println("\nAll odd numbers: ");
-    predicateTest2(list, n -> n % 2 == 0);
-    System.out.println("\nAll numbers less than or equal to 3: ");
-    predicateTest2(list, n -> n > 3);
+        return max;
+    });
+    System.out.println(maxNum);
 }
 
 /* Output */
-All odd numbers: 
-1 3 5 7 9
-All numbers less than or equal to 3: 
-1 2 3
+213
 ```
 
 ## UnaryOperator
