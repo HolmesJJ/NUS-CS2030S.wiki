@@ -8,11 +8,14 @@ Lambda expression is also called **anonymous function**, usually contain 4 parts
 ```
 Function<Integer, Integer> addN(int n /* final External variable */) {
     /* Code block */
+    /* Step3 and Step4 */
     Function<Integer,Integer> result /* Internal variable */ = x /* Expression parameter */ -> x + n;
+    /* Step5 */ 
     return result;
 }
 
-Function<Integer, Integer> add5 = addN(5);
+Function<Integer, Integer> add5 /* Step1 */ = addN(5 /* Step2 */);
+/* Step6 */ 
 add5.apply(7);
 
 /* Output */
