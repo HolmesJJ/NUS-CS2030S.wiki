@@ -70,7 +70,7 @@ A Monad is a **Parametrized Type** that contains a thing, along with a **Constru
 | :----: | :----: | :----: |
 | Left Identity | `of(t).flatMap(f)` == f(t), <br /> which is `of(t).flatMap(f).get()` **equals to** `f.apply(of(t).get()).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
 | Right Identity | The value of `of(t).flatMap(t -> of(t))` **equals to** the value of `of(t)`, <br /> which is `of(t).flatMap(t -> of(t)).get()` **equals to** `of(t).get()` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
-| Associativity | The value of `of(t).flatMap(f).flatMap(g)` **equals to** the value of `of(t).flatMap(t -> f(t).flatMap(g))`, <br /> which is `of(t).flatMap(f).flatMap(g).get()` **equals to** `of(t).flatMap(t -> f(t).flatMap(g)).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) <br /> `of(t).flatMap(f).flatMap(g)`: g(f(t)) <br /><br /> `of(t)`: t <br /> `x -> f(x).flatMap(g))`: g(f(x)) <br /> `of(t).flatMap(x -> f(x).flatMap(g))`: g(f(t)) |
+| Associativity | The value of `of(t).flatMap(f).flatMap(g)` **equals to** the value of `of(t).flatMap(t -> f(t).flatMap(g))`, <br /> which is `of(t).flatMap(f).flatMap(g).get()` **equals to** `of(t).flatMap(t -> f(t).flatMap(g)).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) <br /> `of(t).flatMap(f).flatMap(g)`: g(f(t)) <br /><br /> `of(t)`: t <br /> `t -> f(t).flatMap(g))`: g(f(t)) <br /> `of(t).flatMap(x -> f(t).flatMap(g))`: g(f(t)) |
 
 #### Right Identity Example
 ```
