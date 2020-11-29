@@ -315,6 +315,232 @@ public static void functionExample1() {
 a
 ```
 
+## Predicate
+```
+/* Predicate source code */
+@FunctionalInterface
+public interface Predicate<T> {
+
+    boolean test(T t);
+
+    default Predicate<T> and(Predicate<? super T> other) {
+        Objects.requireNonNull(other);
+        return (t) -> test(t) && other.test(t);
+    }
+
+    default Predicate<T> negate() {
+        return (t) -> !test(t);
+    }
+
+    default Predicate<T> or(Predicate<? super T> other) {
+        Objects.requireNonNull(other);
+        return (t) -> test(t) || other.test(t);
+    }
+
+    static <T> Predicate<T> isEqual(Object targetRef) {
+        return (null == targetRef)
+                ? Objects::isNull
+                : object -> targetRef.equals(object);
+    }
+
+    static <T> Predicate<T> not(Predicate<? super T> target) {
+        Objects.requireNonNull(target);
+        return (Predicate<T>)target.negate();
+    }
+}
+```
+
+To define a Predicate object, the traditional way is as follows:
+```
+Predicate p = new Predicate() {
+    @Override
+    public boolean test(Object o) {
+        return o.equals("abc");
+    }
+};
+
+Predicate<Integer> p2 = new Predicate<Integer>() {
+    @Override
+    public boolean test(Integer i) {
+        return i >= 0;
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+Predicate p = (Object o) -> {
+    return o.equals("abc");
+};
+
+Predicate<Integer> p2 = (Integer x) -> {
+    return x >= 0;
+};
+```
+
+Further simplify:
+```
+Predicate p = (o) -> {
+    return o.equals("abc");
+};
+
+Predicate<Integer> p2 = (x) -> {
+    return x >= 0;
+};
+```
+
+Further simplify:
+```
+Predicate p = o -> {
+    return o.equals("abc");
+};
+
+Predicate<Integer> p2 = x -> {
+    return x >= 0;
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+Predicate f = o -> o.equals("abc");
+// equals to
+Predicate f = o -> "abc".equals(o);
+
+Predicate<Integer> p2 = x -> x >= 0;
+```
+
+However, this is not the simplest, here is just calling the equals static method in String class, so it can be further simplified as follow:
+```
+/* Call the static method equals in String */
+ * 1. String is class
+ * 2. equals is a method in String class
+ * The type of parameter and return matches, which can be simplified:
+ */
+Predicate f = "abc"::equals;
+
+// The type of parameter and return matches, but the return is x >= 0,
+// so the simplification cannot be continued
+```
+
+#### Example 1
+```
+private static void predicateExample1() {
+    Predicate<String> p = o -> o.equals("test");
+    Predicate<String> g = o -> o.startsWith("t");
+
+    /**
+     * negate: Invert the original Predicate
+     * When calling p.test("test") is True, then calling p.negate().test("test") will be False
+     */
+    System.out.println(p.negate().test("test"));
+
+    /**
+     * and: For the same input value, if multiple Predicates all return True, 
+     * then the result returns True, otherwise returns False
+     */
+    System.out.println(p.and(g).test("test"));
+
+    /**
+     * or: For the same input value, as long as one of multiple Predicates returns True, 
+     * then the result returns True, otherwise it returns False
+     */
+    System.out.println(p.or(g).test("ta"));
+}
+
+/* Output */
+false
+true
+true
+```
+
+#### test
+```
+public static void predicateTest(List<Integer> list, Predicate<Integer> predicate) {
+    for (Integer n : list) {
+        if (predicate.test(n)) {
+            System.out.print(n + " ");
+        }
+    }
+}
+
+public static void main(String[] args) {
+    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+    System.out.println("\nAll even numbers: ");
+    predicateTest(list, n -> n % 2 == 0);
+    System.out.println("\nAll numbers greater than 3: ");
+    predicateTest(list, n -> n > 3);
+}
+
+/* Output */
+All even numbers: 
+2 4 6 8 
+All numbers greater than 3: 
+4 5 6 7 8 9 
+```
+
+#### and
+```
+/**
+ * A string must contain both uppercase "H" and uppercase "W"
+ */
+private static void predicateAnd(Predicate<String> one, Predicate<String> two) {
+    boolean isValid = one.and(two).test("Helloworld");
+    System.out.println("Does the string meet the requirements: " + isValid);
+}
+
+public static void main(String[] args) {
+    predicateAnd(s -> s.contains("H"), s -> s.contains("W"));
+}
+
+/* Output */
+Does the string meet the requirements: false
+```
+
+#### or
+```
+/**
+ * A string must contain uppercase "H" or uppercase "W"
+ */
+private static void predicateOr(Predicate<String> one, Predicate<String> two) {
+    boolean isValid = one.or(two).test("Helloworld");
+    System.out.println("Does the string meet the requirements: " + isValid);
+}
+
+public static void main(String[] args) {
+    predicateOr(s -> s.contains("H"), s -> s.contains("W"));
+}
+
+/* Output */
+Does the string meet the requirements: true
+```
+
+#### negate
+```
+/**
+ * Invert the original Predicate
+ */
+public static void predicateNegate(List<Integer> list, Predicate<Integer> predicate) {
+    for (Integer n : list) {
+        if (predicate.negate().test(n)) {
+            System.out.print(n + " ");
+        }
+}
+
+public static void main(String[] args) {
+    List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+    System.out.println("\nAll odd numbers: ");
+    predicateTest2(list, n -> n % 2 == 0);
+    System.out.println("\nAll numbers less than or equal to 3: ");
+    predicateTest2(list, n -> n > 3);
+}
+
+/* Output */
+All odd numbers: 
+1 3 5 7 9
+All numbers less than or equal to 3: 
+1 2 3
+```
+
 ## UnaryOperator
 ```
 /* UnaryOperator source code */
@@ -327,7 +553,7 @@ public interface UnaryOperator<T> extends Function<T, T> {
 }
 ```
 
-To define a BiFunction object, the traditional way is as follows:
+To define a UnaryOperator object, the traditional way is as follows:
 
 ## BiFunction
 ```
