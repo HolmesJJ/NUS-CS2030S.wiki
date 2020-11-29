@@ -5,7 +5,7 @@
 # Pure Function
 The **same input** will always get the **same output** **without** any significant **side effects**
 <br />
-The interactions with the external environment of the function are all **side effects**.
+The interactions with the **external environment** of the function are **all side effects**
 * Cannot perform I/O (`System.out.println();`)
 * Cannot throw exceptions
 * Cannot use `Random()` (**same input** will get **different output**)
