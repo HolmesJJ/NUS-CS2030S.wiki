@@ -1,7 +1,7 @@
 # Definition
 Lambda expression is also called **anonymous function**, usually contain 4 parts:
 * Code block
-* Expression parameter
+* Expression parameters
 * Internal variables
 * External variables
 
