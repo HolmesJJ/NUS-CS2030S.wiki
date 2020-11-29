@@ -9,8 +9,8 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 ### Functor Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
-| Identity | `make(t).map(x -> x).equals(make(t))` | `make(t)`: t <br /> `make(t).map(x -> x)`: t |
-| Associativity | `make(t).map(f).map(g).equals(make(t).map(f.andThen.g))` | `make(t)`: t <br /> `make(t).map(f)`: f(t) <br /> `make(t).map(f).map(g)`: g(f(t)) <br /><br /> `make(t)`: t <br /> f.andThen.g: g(f(x)) <br /> `make(t).map(f.andThen.g)`: g(f(t)) |
+| Identity | The value of `make(t).map(x -> x)` **equals to** the value of `make(t)`, <br /> which is `make(t).map(x -> x).get()` **equals to** the value of `make(t)` | `make(t)`: t <br /> `make(t).map(x -> x)`: t |
+| Associativity | The value of `make(t).map(f).map(g)` **equals to** the value of `make(t).map(f.andThen.g))`, <br /> which is `make(t).map(f).map(g).get()` **equals to** the value of `make(t).map(f.andThen.g)).get()` | `make(t)`: t <br /> `make(t).map(f)`: f(t) <br /> `make(t).map(f).map(g)`: g(f(t)) <br /><br /> `make(t)`: t <br /> f.andThen.g: g(f(x)) <br /> `make(t).map(f.andThen.g)`: g(f(t)) |
 
 ### Functor in Java
 | Class | Constructor | Method |
