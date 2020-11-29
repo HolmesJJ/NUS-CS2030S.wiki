@@ -20,7 +20,7 @@
 <details>
 <summary><strong>Lecture 4 </strong> </summary>
 <a href="https://github.com/nus-cs2030/2021-s1/wiki/Generics-and-Variance-of-Types"   target="_blank">Generics and Variance of Types</a><br/>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Java-Collection-Framework">Java Collection Framework</a><br/>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/HolmesJJ/NUS-CS2030S/wiki/Java-Collection-Framework-(Iterator)">Java Collection Framework (Iterator)</a><br/>
 </details>
 
 <details>
