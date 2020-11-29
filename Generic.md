@@ -111,7 +111,8 @@ class FruitGeneric<T> implements IGeneric<T> {
 ```
 /**
  * Only one Generic Interface IGeneric<T> is created, 
- * but the generic type parameter T can be defined as different types to form different types of Generator interface.
+ * but the generic type parameter T can be defined as different types 
+ * to form different types of Generator interface.
  * Note: all the T in IGeneric<T>, such as IGeneric<T>，public T next(); must be replaced with String.
  */
 public class FruitGeneric implements IGeneric<String> {
@@ -207,7 +208,8 @@ public class Generic<T> {
      * The <T> between public and the return type T is necessariy,
      * which indicates that this is a Generic Method and declares a generic type parameter T.
      *
-     * Note: The generic type parameter T in this Method is different from the generic type parameter T in the Generic Class.
+     * Note: The generic type parameter T in this Method is different from the generic type 
+     *       parameter T in the Generic Class.
      *       In order to distinguish them more easily, it is better to use different letters.
      *
      * The number of generic type parameters can also be multiple, such as:
