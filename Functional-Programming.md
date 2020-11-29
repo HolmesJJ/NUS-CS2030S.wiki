@@ -9,8 +9,8 @@ A functor is a **Generic Type** that contains a thing (also known as payload), a
 ### Functor Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
-| Identity | The value of `make(t).map(x -> x)` **equals to** the value of `make(t)`, <br /> which is `make(t).map(x -> x).get()` **equals to** the value of `make(t)` | `make(t)`: t <br /> `make(t).map(x -> x)`: t |
-| Associativity | The value of `make(t).map(f).map(g)` **equals to** the value of `make(t).map(f.andThen.g))`, <br /> which is `make(t).map(f).map(g).get()` **equals to** the value of `make(t).map(f.andThen.g)).get()` | `make(t)`: t <br /> `make(t).map(f)`: f(t) <br /> `make(t).map(f).map(g)`: g(f(t)) <br /><br /> `make(t)`: t <br /> f.andThen.g: g(f(x)) <br /> `make(t).map(f.andThen.g)`: g(f(t)) |
+| Identity | The value of `make(t).map(x -> x)` **equals to** the value of `make(t)`, <br /> which is `make(t).map(x -> x).get()` **equals to**  `make(t).get()` | `make(t)`: t <br /> `make(t).map(x -> x)`: t |
+| Associativity | The value of `make(t).map(f).map(g)` **equals to** the value of `make(t).map(f.andThen.g))`, <br /> which is `make(t).map(f).map(g).get()` **equals to** `make(t).map(f.andThen.g)).get()` | `make(t)`: t <br /> `make(t).map(f)`: f(t) <br /> `make(t).map(f).map(g)`: g(f(t)) <br /><br /> `make(t)`: t <br /> f.andThen.g: g(f(x)) <br /> `make(t).map(f.andThen.g)`: g(f(t)) |
 
 ### Functor in Java
 | Class | Constructor | Method |
@@ -68,8 +68,8 @@ A Monad is a **Parametrized Type** that contains a thing, along with a **Constru
 ### Monad Laws
 | Law | Description | Explanation |
 | :----: | :----: | :----: |
-| Left Identity | `of(t).flatMap(f)` == f(t) | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
-| Right Identity | `of(t).flatMap(x -> of(x)).equals(of(t))` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
+| Left Identity | `of(t).flatMap(f)` == f(t), <br /> which is `of(t).flatMap(f).get()` **equals to** `f.apply(of(t).get()).get()` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) |
+| Right Identity | The value of `of(t).flatMap(x -> of(x))` **equals to** the value of `of(t)`, <br /> which is `of(t).flatMap(x -> of(x)).get()` **equals to** `of(t).get()` | `of(t)`: t <br /> `of(t).flatMap(x -> of(x))`: t (f(t) = t) |
 | Associativity | `of(t).flatMap(f).flatMap(g).equals(of(t).flatMap(x -> f(x).flatMap(g)))` | `of(t)`: t <br /> `of(t).flatMap(f)`: f(t) <br /> `of(t).flatMap(f).flatMap(g)`: g(f(t)) <br /><br /> `of(t)`: t <br /> `x -> f(x).flatMap(g))`: g(f(x)) <br /> `of(t).flatMap(x -> f(x).flatMap(g))`: g(f(t)) |
 
 #### Right Identity Example
