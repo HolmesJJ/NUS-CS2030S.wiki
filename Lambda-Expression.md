@@ -71,7 +71,7 @@ public static void main(String[] args) {
 <img width="788" alt="upper_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100535372-571b1880-3253-11eb-908c-1326952b57c9.png">
 
 
-## Common Advantages
+# Common Advantages
 1. Performance optimization
 2. Easy to write
 
