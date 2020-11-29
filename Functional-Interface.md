@@ -680,6 +680,54 @@ public interface UnaryOperator<T> extends Function<T, T> {
 ```
 
 To define a UnaryOperator object, the traditional way is as follows:
+```
+UnaryOperator u = new UnaryOperator() {
+    @Override
+    public Object apply(Object o) {
+        return o;
+    }
+};
+
+UnaryOperator<Integer> u2 = new UnaryOperator<Integer>() {
+    @Override
+    public Integer apply(Integer i) {
+        return i * i;
+    }
+};
+```
+
+In Java 8, for functional programming interface, it can be defined as follows:
+```
+UnaryOperator u = (Object o) -> { 
+    return o;
+};
+
+UnaryOperator<Integer> u2 = (Integer i) -> {
+    return i * i;
+};
+```
+
+When there is only one statement in the function body, {} can be removed for further simplification:
+```
+UnaryOperator u = (Object o) -> o;
+
+UnaryOperator<Integer> u2 = (Integer i) -> i * i;
+```
+
+#### Example 1 Find Square
+```
+public static int unaryOperatorExample1(UnaryOperator<Integer> unaryOperator, int i) {
+    return unaryOperator.apply(i);
+}
+
+public static void main(String[] args) {
+    System.out.println(unaryOperatorExample1(x -> x * x, 10));
+}
+
+/* Output */
+100
+```
+
 
 ## BiFunction
 ```
@@ -776,10 +824,12 @@ public static void biFunctionExample(int a, int b, BiFunction<Integer, Integer, 
     c.accept(biFunction.apply(a, b));
 }
 
-biFunctionExample(1, 2, Integer::sum);
-biFunctionExample(1, 2, (i1, i2) -> i1 - i2);
-biFunctionExample(1, 2, (i1, i2) -> i1 * i2);
-biFunctionExample(1, 2, (i1, i2) -> i1 / i2);
+public static void main(String[] args) {
+    biFunctionExample(1, 2, Integer::sum);
+    biFunctionExample(1, 2, (i1, i2) -> i1 - i2);
+    biFunctionExample(1, 2, (i1, i2) -> i1 * i2);
+    biFunctionExample(1, 2, (i1, i2) -> i1 / i2);
+}
 
 /* Output */
 3
@@ -797,10 +847,12 @@ public static void biFunctionExample2(int a, int b,
     c.accept(biFunction.andThen(function).apply(a, b));
 }
 
-biFunctionExample2(1, 2, Integer::sum, i -> i * 10);
-biFunctionExample2(1, 2, (i1, i2) -> i1 - i2, i -> i * 10);
-biFunctionExample2(1, 2, (i1, i2) -> i1 * i2, i -> i * 10);
-biFunctionExample2(1, 2, (i1, i2) -> i1 / i2, i -> i * 10);
+public static void main(String[] args) {
+    biFunctionExample2(1, 2, Integer::sum, i -> i * 10);
+    biFunctionExample2(1, 2, (i1, i2) -> i1 - i2, i -> i * 10);
+    biFunctionExample2(1, 2, (i1, i2) -> i1 * i2, i -> i * 10);
+    biFunctionExample2(1, 2, (i1, i2) -> i1 / i2, i -> i * 10);
+}
 
 /* Output */
 30
@@ -897,7 +949,9 @@ BinaryOperator<Integer> b = BinaryOperator.minBy(new Comparator<Integer>() {
     }
 });
 
-System.out.println(b.apply(2, 3));
+public static void main(String[] args) {
+    System.out.println(b.apply(2, 3));
+}
 
 /* Output */
 2
@@ -913,7 +967,9 @@ BinaryOperator<Integer> b = BinaryOperator.minBy(new Comparator<Integer>() {
     }
 });
 
-System.out.println(b.apply(2, 3));
+public static void main(String[] args) {
+    System.out.println(b.apply(2, 3));
+}
 
 /* Output */
 3
@@ -926,10 +982,12 @@ public static void binaryOperatorExample(int a, int b, BinaryOperator<Integer> b
     c.accept(binaryOperator.apply(a, b));
 }
 
-binaryOperatorExample(1, 2, Integer::sum);
-binaryOperatorExample(1, 2, (i1, i2) -> i1 - i2);
-binaryOperatorExample(1, 2, (i1, i2) -> i1 * i2);
-binaryOperatorExample(1, 2, (i1, i2) -> i1 / i2);
+public static void main(String[] args) {
+    binaryOperatorExample(1, 2, Integer::sum);
+    binaryOperatorExample(1, 2, (i1, i2) -> i1 - i2);
+    binaryOperatorExample(1, 2, (i1, i2) -> i1 * i2);
+    binaryOperatorExample(1, 2, (i1, i2) -> i1 / i2);
+}
 
 /* Output */
 3
