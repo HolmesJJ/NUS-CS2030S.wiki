@@ -86,8 +86,9 @@ Simply create a completed CompletableFuture with the given value
 public static void main(String[] args) {
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
+    System.out.println("CompletableFuture Start");
     CompletableFuture<String> cf = CompletableFuture.completedFuture("CF is completed");
 
     try {
@@ -102,6 +103,7 @@ public static void main(String[] args) {
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
 CF is completed
 CompletableFuture End
@@ -120,18 +122,21 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Run a task specified by a Runnable Object asynchronously.
     CompletableFuture<Void> cf = CompletableFuture.runAsync(new Runnable() {
         @Override
         public void run() {
+            System.out.println("CompletableFuture Start");
+            System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {
                 throw new IllegalStateException(e);
             }
             System.out.println("I'll run in a separate thread than the main thread.");
+            System.out.println("CompletableFuture End");
         }
     });
 
@@ -148,11 +153,21 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
-```
 
+/* Output */
+Main Thread Start
+Main Thread Id : Thread[main,5,main]
+CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (4)
+CompletableFuture Processing in other thread... (1022)
+CompletableFuture Processing in other thread... (2025)
+I'll run in a separate thread than the main thread.
+CompletableFuture End
+Main Thread End
+```
 
 ## Callback on CompletableFuture
 
@@ -170,10 +185,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -185,6 +202,7 @@ public static void main(String[] args) {
 
     // Attach a callback to cf1 using thenApply()
     CompletableFuture<String> cf2 = cf1.thenApply(x -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -196,12 +214,14 @@ public static void main(String[] args) {
 
     // Attach a callback to cf2 using thenApply()
     CompletableFuture<String> cf3 = cf2.thenApply(x -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
         System.out.println(x + "!");
+        System.out.println("CompletableFuture End");
         return x + "!";
     });
 
@@ -218,24 +238,27 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
-CompletableFuture Processing in other thread... (1030)
-CompletableFuture Processing in other thread... (2033)
+CompletableFuture Processing in other thread... (1013)
+CompletableFuture Processing in other thread... (2016)
 Hello
-CompletableFuture Processing in other thread... (3037)
-CompletableFuture Processing in other thread... (4052)
-CompletableFuture Processing in other thread... (5057)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (3022)
+CompletableFuture Processing in other thread... (4036)
+CompletableFuture Processing in other thread... (5050)
 Hello World
-CompletableFuture Processing in other thread... (6066)
-CompletableFuture Processing in other thread... (7081)
-CompletableFuture Processing in other thread... (8094)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (6056)
+CompletableFuture Processing in other thread... (7060)
+CompletableFuture Processing in other thread... (8067)
 Hello World!
 CompletableFuture End
 Main Thread End
@@ -249,10 +272,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -264,12 +289,14 @@ public static void main(String[] args) {
 
     // Attach a callback to cf1 using thenAccept()
     CompletableFuture<Void> cf2 = cf1.thenAccept(x -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
         System.out.println(x + "!");
+        System.out.println("CompletableFuture End");
     });
 
     // Busy waiting
@@ -285,19 +312,21 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
-CompletableFuture Processing in other thread... (1016)
-CompletableFuture Processing in other thread... (2023)
+CompletableFuture Processing in other thread... (1020)
+CompletableFuture Processing in other thread... (2025)
 Hello
-CompletableFuture Processing in other thread... (3027)
-CompletableFuture Processing in other thread... (4029)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (3035)
+CompletableFuture Processing in other thread... (4037)
 CompletableFuture Processing in other thread... (5042)
 Hello!
 CompletableFuture End
@@ -312,10 +341,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
-
+    System.out.println("Main Thread Id : " + Thread.currentThread());
+    
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -327,12 +358,14 @@ public static void main(String[] args) {
 
     // Attach a callback to cf1 using thenRun()
     CompletableFuture<Void> cf2 = cf1.thenRun(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
         System.out.println("Done!");
+        System.out.println("CompletableFuture End");
     });
 
     // Busy waiting
@@ -348,20 +381,22 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
-CompletableFuture Processing in other thread... (1019)
-CompletableFuture Processing in other thread... (2023)
+CompletableFuture Processing in other thread... (1011)
+CompletableFuture Processing in other thread... (2014)
 Hello
-CompletableFuture Processing in other thread... (3032)
-CompletableFuture Processing in other thread... (4036)
-CompletableFuture Processing in other thread... (5042)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (3020)
+CompletableFuture Processing in other thread... (4024)
+CompletableFuture Processing in other thread... (5029)
 Done!
 CompletableFuture End
 Main Thread End
@@ -374,15 +409,16 @@ We can find that these three methods all have a method with a suffix of Async, s
 For example, for `thenApply()` and `thenApplyAsync()`, the difference between these two methods is who performs the task. If you use `thenApplyAsync()`, the thread of execution is to obtain a different thread from `ForkJoinPool.commonPool()` for execution; if you use `thenApply()`, then the thread of execution is the same as the thread executed by `supplyAsync()`.
 
 ```
-public static void main(String[] args) throws InterruptedException {
+public static void main(String[] args) {
 
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> supplyAsync = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -413,27 +449,27 @@ public static void main(String[] args) throws InterruptedException {
 
     System.out.println("Main Thread Id: "+ Thread.currentThread());
     try {
-        System.out.println("Main Thread Id: "+ thenApply.get());
-        System.out.println("Main Thread Id: "+ thenApplyAsync.get());
+        System.out.println(thenApply.get());
+        System.out.println(thenApplyAsync.get());
     } catch (InterruptedException | ExecutionException e) {
         e.fillInStackTrace();
     }
-
-    System.out.println("CompletableFuture End");
+    
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
-CompletableFuture Start
+Main Thread Id : Thread[main,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
-CompletableFuture Processing in other thread... (1020)
-CompletableFuture Processing in other thread... (2023)
-CompletableFuture Processing in other thread... (3028)
+CompletableFuture Processing in other thread... (1013)
+CompletableFuture Processing in other thread... (2018)
 Main Thread Id: Thread[main,5,main]
-Main Thread Id: supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main] ------ thenApply() Thread Id: Thread[ForkJoinPool.commonPool-worker-19,5,main]
-Main Thread Id: supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]------ thenApplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
-CompletableFuture End
+supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main] ------ 
+thenApply() Thread Id: Thread[ForkJoinPool.commonPool-worker-19,5,main]
+supplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]------ 
+thenApplyAsync() Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
 Main Thread End
 ```
 
@@ -457,10 +493,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -474,12 +512,14 @@ public static void main(String[] args) {
         @Override
         public CompletionStage<String> apply(String x) {
             return CompletableFuture.supplyAsync(() -> {
+                System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
                 try {
                     Thread.sleep(3000);
                 } catch (InterruptedException e) {
                     e.fillInStackTrace();
                 }
                 System.out.println(x + " World");
+                System.out.println("CompletableFuture End");
                 return x + " World";
             });
         }
@@ -491,27 +531,29 @@ public static void main(String[] args) {
     // by default will be closed immediately
     while (!cf2.isDone()) {
         try {
-            System.out.println("CompletableFuture Processing in other thread... (" + 
+            System.out.println("CompletableFuture Processing in other thread... (" +
                     (System.currentTimeMillis() - START_TIME) + ")");
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
-CompletableFuture Processing in other thread... （6)
-CompletableFuture Processing in other thread... （1031)
-CompletableFuture Processing in other thread... （2046)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (8)
+CompletableFuture Processing in other thread... (1023)
+CompletableFuture Processing in other thread... (2025)
 Hello
-CompletableFuture Processing in other thread... （3059)
-CompletableFuture Processing in other thread... （4059)
-CompletableFuture Processing in other thread... （5071)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Processing in other thread... (3030)
+CompletableFuture Processing in other thread... (4034)
+CompletableFuture Processing in other thread... (5042)
 Hello World
 CompletableFuture End
 Main Thread End
@@ -525,10 +567,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -540,6 +584,7 @@ public static void main(String[] args) {
 
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {
@@ -551,12 +596,14 @@ public static void main(String[] args) {
 
     // Note: cf1 and cf2 are processing at the same time
     CompletableFuture<String> cf3 = cf1.thenCombine(cf2, (x1, x2) -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.fillInStackTrace();
         }
         System.out.println(x1 + " " + x2);
+        System.out.println("CompletableFuture End");
         return x1 + " " + x2;
     });
 
@@ -573,21 +620,23 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
-CompletableFuture Processing in other thread... (4)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Processing in other thread... (3)
 Hello
-CompletableFuture Processing in other thread... (1026)
+CompletableFuture Processing in other thread... (1013)
 World
-CompletableFuture Processing in other thread... (2032)
-CompletableFuture Processing in other thread... (3035)
-CompletableFuture Processing in other thread... (4048)
-CompletableFuture Processing in other thread... (5057)
+CompletableFuture Processing in other thread... (2018)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Processing in other thread... (3027)
+CompletableFuture Processing in other thread... (4030)
 Hello World
 CompletableFuture End
 Main Thread End
@@ -601,10 +650,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -616,6 +667,7 @@ public static void main(String[] args) {
 
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {
@@ -627,7 +679,9 @@ public static void main(String[] args) {
 
     // Note: cf1 and cf2 are processing at the same time
     CompletableFuture<Void> cf3 = cf1.thenAcceptBoth(cf2, (x1, x2) -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         System.out.println(x1 + " " + x2);
+        System.out.println("CompletableFuture End");
     });
 
     // Busy waiting
@@ -643,17 +697,21 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
-CompletableFuture Processing in other thread... (5)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (4)
 Hello
-CompletableFuture Processing in other thread... (1031)
+CompletableFuture Processing in other thread... (1009)
 World
+CompletableFuture Processing in other thread... (2011)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
 Hello World
 CompletableFuture End
 Main Thread End
@@ -667,10 +725,11 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -682,6 +741,7 @@ public static void main(String[] args) {
 
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -693,7 +753,9 @@ public static void main(String[] args) {
 
     // Note: cf1 and cf2 are processing at the same time
     CompletableFuture<String> cf3 = cf1.applyToEither(cf2, x -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         System.out.println(x);
+        System.out.println("CompletableFuture End");
         return x;
     });
 
@@ -710,17 +772,22 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
 Hello
-CompletableFuture Processing in other thread... (1017)
-Hello
+CompletableFuture Processing in other thread... (1009)
+World
+CompletableFuture Processing in other thread... (2011)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+Hello World
 CompletableFuture End
 Main Thread End
 ```
@@ -733,10 +800,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -748,6 +817,7 @@ public static void main(String[] args) {
 
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -758,7 +828,11 @@ public static void main(String[] args) {
     });
 
     // Note: cf1 and cf2 are processing at the same time
-    CompletableFuture<Void> cf3 = cf1.acceptEither(cf2, System.out::println);
+    CompletableFuture<Void> cf3 = cf1.acceptEither(cf2, x -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
+        System.out.println(x);
+        System.out.println("CompletableFuture End");
+    });
 
     // Busy waiting
     // Do not end the main thread immediately,
@@ -773,16 +847,19 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 CompletableFuture Processing in other thread... (4)
 Hello
-CompletableFuture Processing in other thread... (1019)
+CompletableFuture Processing in other thread... (1010)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 Hello
 CompletableFuture End
 Main Thread End
@@ -796,10 +873,12 @@ public static void main(String[] args) {
     final long START_TIME = System.currentTimeMillis();
 
     System.out.println("Main Thread Start");
-    System.out.println("CompletableFuture Start");
+    System.out.println("Main Thread Id : " + Thread.currentThread());
 
     // Create a CompletableFuture
     CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Start");
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -811,6 +890,7 @@ public static void main(String[] args) {
 
     // Create a CompletableFuture
     CompletableFuture<String> cf2 = CompletableFuture.supplyAsync(() -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -822,7 +902,9 @@ public static void main(String[] args) {
 
     // Note: cf1 and cf2 are processing at the same time
     CompletableFuture<Void> cf3 = cf1.runAfterEither(cf2, () -> {
+        System.out.println("CompletableFuture Thread Id : " + Thread.currentThread());
         System.out.println("Any of CompletableFutures is done");
+        System.out.println("CompletableFuture End");
     });
 
     // Busy waiting
@@ -838,15 +920,19 @@ public static void main(String[] args) {
             e.fillInStackTrace();
         }
     }
-    System.out.println("CompletableFuture End");
     System.out.println("Main Thread End");
 }
 
 /* Output */
 Main Thread Start
+Main Thread Id : Thread[main,5,main]
 CompletableFuture Start
-CompletableFuture Processing in other thread... (5)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-5,5,main]
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
+CompletableFuture Processing in other thread... (4)
 Hello
+CompletableFuture Processing in other thread... (1017)
+CompletableFuture Thread Id : Thread[ForkJoinPool.commonPool-worker-19,5,main]
 Any of CompletableFutures is done
 CompletableFuture End
 Main Thread End
