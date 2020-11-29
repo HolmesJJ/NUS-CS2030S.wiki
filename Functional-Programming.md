@@ -6,11 +6,11 @@
 The **same input** will always get the **same output** **without** any significant **side effects**
 <br />
 The interactions with the **external environment** of the function are **all side effects**
-* Cannot perform I/O (`System.out.println();`)
-* Cannot throw exceptions
-* Cannot use `Random()` (**same input** will get **different output**)
-* Cannot send http request
-* Change the variables outside the function cannot affect the function
+* **Cannot** perform I/O (`System.out.println();`)
+* **Cannot** throw exceptions
+* **Cannot** use `Random()` (**same input** will get **different output**)
+* **Cannot** send http request
+* Change the variables outside the function **cannot** affect the function
 
 # Functor
 A functor is a **Generic Type** that contains a thing (also known as payload), and provides a **Constructor** (`make()`, also known as `of()`), and a `map()` method that transforms the payload.
