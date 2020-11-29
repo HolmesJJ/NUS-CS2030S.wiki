@@ -123,5 +123,3 @@ public class Lambda {
 
 With the Lambda expression, if the level is 1, the concatMessage method in the interface ILambda will be called, and then the string will be concatenated together. Otherwise, the concatMessage method in the interface ILambda will not be called, and the string will not be concatenated together.
 Therefore, Lambda expression can optimize the program to a certain extent.
-
-# Closure
