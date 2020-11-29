@@ -67,7 +67,7 @@ public static void main(String[] args) {
 [0, 4, 7, 1, 2, 8, 3, 9, 5, 6]
 ```
 
-## Memory model
+## Memory Model
 <img width="788" alt="upper_bounded_wildcard" src="https://user-images.githubusercontent.com/62185825/100535372-571b1880-3253-11eb-908c-1326952b57c9.png">
 
 
