@@ -717,7 +717,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### applyToEither
+### applyToEither()
 
 ```
 public static void main(String[] args) {
@@ -792,7 +792,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### acceptEither
+### acceptEither()
 
 ```
 public static void main(String[] args) {
@@ -865,7 +865,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### runAfterEither
+### runAfterEither()
 
 ```
 public static void main(String[] args) {
@@ -938,7 +938,7 @@ CompletableFuture End
 Main Thread End
 ```
 
-### runAfterBoth
+### runAfterBoth()
 
 ```
 public static void main(String[] args) {
